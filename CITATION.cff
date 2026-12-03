@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+title: "Full-Space Characteristic-2 Chowla Cancellation for Generic Four-Point and Higher-Order Square-Shift Tuples via 2-Adic Base-4 Automata, Normal-Surface Order-3 Reflection Theory, and a Universal Cartan-Coset Fourth-Moment Gap"
+message: "If you use this manuscript, the pure-Python verification suite, or the Lean 4.36 formalization, please cite this package."
+type: software
+authors:
+  - name: "CappuChira"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-04"
+keywords:
+  - Chowla conjecture
+  - function fields
+  - characteristic two
+  - Mobius function
+  - Frobenius splitting
+  - monodromy groups
+  - Fourier-Deligne transform
+  - Selberg sieve
+  - complex reflection groups
+  - Lean 4
+  - formal verification
+abstract: >-
+  Independently runnable manuscript and verification package (citing two proof
+  inputs from the pinned companion release fq-char2-full-chowla-collapse v1.1.1,
+  Zenodo DOI 10.5281/zenodo.24795303) proving unconditional full-space Chowla
+  cancellation over F_q[T] in characteristic 2 for generic actual square-shift
+  tuples (F + h_j^2) that are out of reach of the elementary Frobenius-split
+  machinery, accompanied by a pure-stdlib Python verification suite and a
+  Lean 4.36 repository verifying supporting algebraic, Cartan-Cauchy-Schwarz,
+  Selberg-Markov, Riemann-Hurwitz, base-4, and pinch theorems. For every
+  pairwise distinct four-tuple of square shifts over F_2[T], and more generally
+  whenever e_1(h) != 0 and J_4(h) != 0 (allowing arbitrary shift parameters
+  h_j = h_{00,j}^2 + T h_{01,j}^2), we prove full-space four-point cancellation
+  at the explicit rate O_{q,h,eps}(n^(-1/3528 + eps)), improved to
+  n^(-1/2312 + eps) for fourth-power shifts h_j^2 = h_{00,j}^4; the condition
+  J_4(h) != 0 is automatic whenever [F_q : F_2] is odd. For fourth-power shift
+  tuples of every even order 2s >= 4 satisfying an explicit modulus-3 Kummer
+  translation-freeness condition over the algebraic closure of F_q(T) we prove
+  rate n^(-1/(8(12s-7)^2) + eps). The proofs rest on an exact characteristic-2
+  cubic-sum 2-adic valuation calculus with a closed-form base-4 digit
+  automaton, a normal-surface specialization and order-3 complex reflection
+  argument with a direct Riemann-Hurwitz computation, a universal Cartan-coset
+  fourth-moment gap tau_4(K,f) >= 2 for every infinite compact irreducible
+  K in U(N), and a complete Double-Frobenius Plancherel global assembly using
+  an exact unweighted per-class Selberg upper-bound sieve q^(N-a)/G_{D_1}(B)
+  with class-constant local L^1 weights.

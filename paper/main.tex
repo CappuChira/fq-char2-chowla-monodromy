@@ -1,0 +1,1721 @@
+\documentclass[11pt,reqno]{amsart}
+
+\ifdefined\XeTeXrevision\else\ifdefined\luatexversion\else\usepackage[utf8]{inputenc}\fi\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\numberwithin{equation}{section}
+
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Ftwo}{\mathbb{F}_2}
+\newcommand{\Ffour}{\mathbb{F}_4}
+\newcommand{\Fqr}{\mathbb{F}_{2^r}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\G}{\mathbb{G}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Swan}{\operatorname{Swan}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\IC}{\operatorname{IC}}
+\newcommand{\Diag}{\operatorname{Diag}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Unip}{\operatorname{Unip}}
+\newcommand{\FT}{\operatorname{FT}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\bfh}{\mathbf{h}}
+\newcommand{\bfeta}{\boldsymbol{\eta}}
+\newcommand{\bfbeta}{\boldsymbol{\beta}}
+\newcommand{\bfeps}{\boldsymbol{\varepsilon}}
+
+\title[Full-Space Characteristic-$2$ Chowla Cancellation for Generic Tuples]{Full-Space Characteristic-$2$ Chowla Cancellation for Generic Four-Point and Higher-Order Tuples via $2$-Adic Base-$4$ Automata, Normal-Surface Order-$3$ Reflection Theory, and a Universal Cartan--Coset Fourth-Moment Gap}
+
+\author{CappuChira}
+
+\subjclass[2020]{11T55, 11N37, 11T06, 11L07, 14F20, 20G40}
+\keywords{Chowla conjecture, M\"obius function, function fields, characteristic two, Frobenius splitting, monodromy groups, Fourier--Deligne transform, Selberg sieve, complex reflection groups, Lean~4}
+
+\begin{document}
+
+\begin{abstract}
+We prove unconditional full-space Chowla cancellation over $\Fq[T]$ in characteristic~$2$ for generic \emph{square-shift} tuples $\prod_{j=1}^{2s}\mu(F+h_j^2)$ that are completely out of reach of the elementary Frobenius-split machinery, including \emph{every} pairwise distinct four-tuple of square shifts over $\Ftwo[T]$.
+Let $q = 2^r$ with $r \ge 1$ and let $\bfh = (h_1, h_2, h_3, h_4) \in \Fq[T]^4$ be pairwise distinct shift parameters (with arbitrary Frobenius splittings $h_j = h_{00,j}^2 + T h_{01,j}^2$, so the actual shifts $h_j^2$ are general perfect squares in $\Fq[T]$).  If $e_1(\bfh) = 0$ then $(h_1^2,h_2^2,h_3^2,h_4^2)$ is a square parallelogram and the companion elementary theory already gives cancellation at rate $O_{q,\bfh,\varepsilon}(n^{-1/4+\varepsilon})$.  If $e_1(\bfh) \neq 0$ and $J_4(\bfh) \neq 0$, we prove
+\[
+\frac{1}{q^n}\sum_{F \in \M_n(\Fq)} \prod_{j=1}^{4}\mu(F + h_j^2)
+\;\ll_{q,\bfh,\varepsilon}\; n^{-\kappa_4 + \varepsilon},
+\qquad \kappa_4 = \frac{1}{3528},
+\]
+unconditionally, and $J_4(\bfh) \neq 0$ is automatic for every distinct four-tuple whenever $r$ is odd.  When every shift parameter $h_j = h_{00,j}^2$ is itself a square---so the actual shifts $h_j^2 = h_{00,j}^4$ are fourth powers---the exponent improves to $\kappa_4^{\mathrm{sq}} = 1/2312$.
+The proof rests on three new ingredients.  First, an exact characteristic-$2$ cubic-sum $2$-adic valuation calculus, an exact Walsh congruence, and a closed-form base-$4$ digit automaton that produces a non-integral Frobenius trace for \emph{all} $D \in E^\times$; passing to an even absolute degree constant extension removes every small-modulus exception and yields prime density $\rho = 1$.  Second, a normal-surface specialization and order-$3$ complex reflection argument, corrected by a direct Riemann--Hurwitz computation and by the modulus-$3$ Kummer divisor condition over $\overline{\Fq(T)}$, which closes every fourth-power shift tuple ($h_j = h_{00,j}^2$, $\bfbeta = 0$) of even order $2s \ge 4$ satisfying the modulus-$3$ Kummer divisor condition over $\overline{\Fq(T)}$ (automatic for non-parallelogram $2s = 4$) and gives $\kappa_{2s}^{\mathrm{sq}} = 1/(8(12s-7)^2)$.  Third, a universal Cartan--coset fourth-moment gap $\tau_4(K,f) \ge 2$ for every infinite compact irreducible $K \subset U(N)$ and every normalizing $f$ with real traces, which converts infinite monodromy into a quantitative spectral gap with no classification of $K^\circ$.
+The global assembly replaces the naive Chinese-remainder equidistribution step by a uniform unweighted per-class Selberg upper-bound sieve on $D_2 \bmod D_1$ combined with class-constant local $L^1$ weights, preserving the exponents above exactly.
+We also give an honest computational census over $758$ exact spectra and a Lean~4.36 formalization of the supporting algebraic, Cartan Cauchy--Schwarz, Selberg--Markov, Riemann--Hurwitz, base-$4$ and exponent statements.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}
+\label{sec:intro}
+
+Let $q = 2^r$ ($r \ge 1$) be a power of two, \emph{including $q = 2$}, and let $\M_n(\Fq) \subset \Fq[T]$ denote the set of monic polynomials of degree~$n$, so that $|\M_n(\Fq)| = q^n$.
+The polynomial M\"obius function $\mu \colon \Fq[T] \to \{-1,0,1\}$ is defined by $\mu(F) = (-1)^{\omega(F)}$ when $F$ is nonzero and squarefree with $\omega(F)$ distinct monic irreducible factors, and $\mu(F) = 0$ otherwise.
+The function-field Chowla conjecture predicts that for every fixed tuple of pairwise distinct shifts $h_1,\dots,h_L \in \Fq[T]$,
+\begin{equation}
+\label{eq:chowla-def}
+\frac{1}{q^n}\sum_{F \in \M_n(\Fq)} \prod_{j=1}^{L}\mu(F + h_j) \;\longrightarrow\; 0
+\qquad (n \to \infty).
+\end{equation}
+
+In the large-$q$ limit ($n$ fixed, $q \to \infty$) Carmon~\cite{Carmon2015ChowlaChar2} proved~\eqref{eq:chowla-def} in characteristic~$2$ using the monodromy of Berlekamp's characteristic-$2$ discriminant~\cite{Berlekamp1976Char2Discriminant}.
+In the fixed-$q$ limit Sawin and Shusterman~\cite{SawinShusterman2022ChowlaTwinPrimes} proved binary Chowla and twin primes for odd prime powers satisfying $q > 685{,}090\,p^2$, and Sawin~\cite{SawinShusterman2024Acta} obtained estimates for factorization functions in squarefree progressions for sufficiently large fixed $q$ (with savings approaching square-root cancellation as $q$ grows).
+Because odd-characteristic quadratic reciprocity and the $p^2$ Frobenius-mimicry factor break down completely in characteristic~$2$, the fixed-$q$ unweighted Chowla problem for $q = 2^r$ has remained open outside the elementary Frobenius-split families treated in the companion release \texttt{fq-char2-full-chowla-collapse}.
+That companion theory handles every shift of degree $\le 1$, every four-point square parallelogram and every $2^d$-point square hypercube, but stalls on generic square-shift tuples such as $(0,1,T^2,T^4)$ (with parameters $(0,1,T,T^2)$) because the local Walsh spectrum is then non-integral and no polynomial root-count identity is available.
+
+The present paper closes the generic four-point square-shift problem unconditionally and, with an explicit modulus-$3$ Kummer condition over $\overline{\Fq(T)}$, the generic fourth-power shift problem in every even order.
+
+\subsection{Setting and notation}
+\label{sec:setting}
+
+Every polynomial $F \in \Fq[T]$ has the unique Frobenius splitting $F(T) = F_0(T)^2 + T F_1(T)^2$ with $F'(T) = F_1(T)^2$.
+For an \emph{actual square shift} $H_j = h_j^2$, where the \emph{shift parameter} $h_j \in \Fq[T]$ has its own Frobenius splitting
+\begin{equation}
+\label{eq:frob-split}
+h_j(T) \;=\; h_{00,j}(T)^2 + T\,h_{01,j}(T)^2,
+\end{equation}
+we have $F + h_j^2 = (F_0 + h_j)^2 + T F_1^2$ and hence $(F + h_j^2)' = F_1^2$ is \emph{independent of $j$}.  This shared derivative component $F_1$ is what enables Double-Frobenius localization and the $L^1$-Plancherel engine of Section~\ref{sec:sieve}.
+For a tuple $\bfh = (h_1,\dots,h_{2s}) \in \Fq[T]^{2s}$ of pairwise distinct shift parameters we write $\bfh^2 := (h_1^2,\dots,h_{2s}^2)$ for the corresponding tuple of actual square shifts, $\bfbeta := (h_{01,1},\dots,h_{01,2s}) \in \Fq[T]^{2s}$, and we call $\bfh$ a \emph{square-parameter} tuple (equivalently, $\bfh^2$ a \emph{fourth-power shift} tuple) when $\bfbeta = 0$, that is, when every $h_j = h_{00,j}^2$ is itself a square in $\Fq[T]$ so that $h_j^2 = h_{00,j}^4$.  General square shifts $h_j^2$ allow arbitrary $\bfbeta \neq 0$.
+We set
+\[
+\Delta(\bfh) \;:=\; \prod_{1 \le i < j \le 2s}(h_i + h_j) \;\in\; \Fq[T] .
+\]
+For a four-tuple $\bfh = (h_1,h_2,h_3,h_4) \in \Fq[T]^4$ we write $e_1(\bfh),e_2(\bfh),e_3(\bfh),e_4(\bfh) \in \Fq[T]$ for the elementary symmetric polynomials in $(h_1,h_2,h_3,h_4)$, and define the base-ring invariant
+\begin{equation}
+\label{eq:J4-base}
+J_4(\bfh) \;:=\; e_2(\bfh)^2 + e_1(\bfh)\,e_3(\bfh) \;\in\; \Fq[T] .
+\end{equation}
+For an irreducible $P \in \Fq[T]$ with $P \nmid \Delta(\bfh)$ we write $E := \Fq[T]/(P) = \F_{q_P}$, $q_P = q^{\deg P}$, $\alpha_j := h_{00,j} \bmod P$, $\beta_j := h_{01,j} \bmod P$, and we fix $\sigma \in E$ with $\sigma^4 = T \bmod P$.  Then
+\[
+\eta_j \;:=\; \alpha_j + \sigma^2 \beta_j \in E,
+\qquad \eta_j^2 \;=\; h_j \bmod P,
+\]
+and the $\eta_j$ are pairwise distinct because $P \nmid \Delta(\bfh)$.
+We write $Q(x) = \prod_{j=1}^{2s} (x + \eta_j) \in E[x]$, and for $s = 2$ we denote by $e_1(\bfeta),e_2(\bfeta),e_3(\bfeta),e_4(\bfeta) \in E$ the elementary symmetric polynomials of $\bfeta = (\eta_1,\eta_2,\eta_3,\eta_4)$, together with the reduced invariant
+\begin{equation}
+\label{eq:J4}
+J_4(\bfeta) \;:=\; e_2(\bfeta)^2 + e_1(\bfeta)\,e_3(\bfeta) \;\in\; E .
+\end{equation}
+Because $e_k(\bfeta)^2 = e_k(\bfh) \bmod P$ in characteristic~$2$, we have the exact reduction identities
+\begin{equation}
+\label{eq:J4-red}
+e_1(\bfeta)^2 \;=\; e_1(\bfh) \bmod P,
+\qquad
+J_4(\bfeta)^2 \;=\; J_4(\bfh) \bmod P .
+\end{equation}
+In particular, $e_1(\bfeta) \neq 0$ if and only if $P \nmid e_1(\bfh)$, and $J_4(\bfeta) \neq 0$ if and only if $P \nmid J_4(\bfh)$.
+The two exceptional strata for four-tuples are the \emph{square-parallelogram} locus $e_1(\bfh) = 0$ (equivalently $h_1^2 + h_2^2 + h_3^2 + h_4^2 = 0$) and the \emph{equianharmonic} locus $J_4(\bfh) = 0$.
+
+\subsection{The four-point theorem}
+\label{sec:fourpoint}
+
+\begin{theorem}[Unconditional full-space four-point square-shift Chowla in characteristic~$2$, $\kappa_4 = 1/3528$]
+\label{thm:main4pt}
+Let $q = 2^r$ ($r \ge 1$, including $q = 2$), let $\varepsilon > 0$, and let $\bfh = (h_1,h_2,h_3,h_4) \in \Fq[T]^4$ be pairwise distinct shift parameters (with arbitrary Frobenius splittings~\eqref{eq:frob-split}, allowing $\bfbeta \neq 0$).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $e_1(\bfh) = 0$, then $(h_1^2,h_2^2,h_3^2,h_4^2)$ is a square parallelogram and the companion elementary theory gives
+\begin{equation}
+\label{eq:parallelogram-rate}
+\frac{1}{q^n}\left|\sum_{F \in \M_n(\Fq)}\prod_{j=1}^{4}\mu(F + h_j^2)\right|
+\;\ll_{q,\bfh,\varepsilon}\; n^{-\frac14 + \varepsilon} .
+\end{equation}
+\item If $e_1(\bfh) \neq 0$ and $J_4(\bfh) \neq 0$, then for all $n \to \infty$ (even and odd)
+\begin{equation}
+\label{eq:kappa4}
+\frac{1}{q^n}\left|\sum_{F \in \M_n(\Fq)}\prod_{j=1}^{4}\mu(F + h_j^2)\right|
+\;\ll_{q,\bfh,\varepsilon}\; n^{-\kappa_4 + \varepsilon},
+\qquad \kappa_4 = \frac{1}{3528} .
+\end{equation}
+If in addition $\bfbeta = 0$---that is, every $h_j = h_{00,j}^2$ is itself a square so that the actual shifts $h_j^2 = h_{00,j}^4$ are fourth powers---the exponent improves to
+\begin{equation}
+\label{eq:kappa4sq}
+\kappa_4^{\mathrm{sq}} \;=\; \frac{1}{2312} .
+\end{equation}
+\end{enumerate}
+Moreover, whenever $r = [\Fq:\Ftwo]$ is odd, the condition $J_4(\bfh) \neq 0$ is automatic: $J_4(\bfh) \neq 0$ holds for \emph{every} pairwise distinct four-tuple $\bfh \in \Fq[T]^4$, including the parallelogram case $e_1(\bfh) = 0$ (whereas for even $r$, the $\Ffour$-parallelogram $(0,1,\omega,\omega^2)$ has $e_1 = 0$ and $J_4 = 0$).
+\end{theorem}
+
+\begin{remark}
+\label{rem:kappa-arith}
+The exponent $\kappa_4 = 1/3528$ is the value of the general formula $\kappa = \rho\delta/(8(M+1)^2)$ at prime density $\rho = 1$, spectral gap $\delta = \tau_4 - 1 = 1$, and worst-case $L^\infty$ budget $M = M_4 = 20$; the fourth-power shift case ($\bfbeta = 0$) uses $M_4^{\mathrm{sq}} = 16$ and gives $1/(8\cdot 17^2) = 1/2312$.  The factor $18$ separating the present exponent from the preliminary value $1/63504$ is exactly the product of the density doubling ($1/2 \to 1$) and the gap enlargement ($1/9 \to 1$).
+\end{remark}
+
+\begin{remark}
+\label{rem:chowla-shift-convention}
+All global correlations in Theorems~\ref{thm:main4pt}, \ref{thm:puresquare}, \ref{thm:witness} and Corollary~\ref{cor:evenmoments} use \emph{actual square shifts} $F + h_j^2$ with arbitrary shift parameters $h_j = h_{00,j}^2 + T h_{01,j}^2 \in \Fq[T]$.  Because $(F + h_j^2)' = F_1^2$ is independent of $j$, all $2s$ shifts share the exact same Frobenius derivative component $F_1$, which is required by Double-Frobenius localization and the $L^1$-Plancherel engine of Section~\ref{sec:sieve}.  The sub-case $\bfbeta = 0$ corresponds to square parameters $h_j = h_{00,j}^2$, hence fourth-power actual shifts $h_j^2 = h_{00,j}^4$, while general $\bfbeta \neq 0$ covers arbitrary square shifts such as $(0,1,T^2,T^4)$ (with parameters $(0,1,T,T^2)$).  By contrast, \emph{nonsquare} mixed actual shifts $F + h_j$ (where $(F + h_j)' = (F_1 + h_{01,j})^2 \neq F_1^2$) break the shared-$F_1$ factorization and remain outside the scope of this paper.
+\end{remark}
+
+\subsection{The universal Cartan--coset fourth-moment gap}
+\label{sec:cartan-intro}
+
+For an infinite compact subgroup $K \subset U(N)$ acting irreducibly on $\C^N$ and an element $f \in N_{U(N)}(K)$ normalizing $K$, write
+\[
+\tau_4(K,f) \;:=\; \int_K \bigl(\Tr(fk)\bigr)^4\,dk .
+\]
+The preliminary note proved $\tau_4(K,f) \ge 1 + 1/m \ge 1 + 1/N$, where $m$ is the number of $K^\circ$-isotypic components.  The following strengthening is the quantitative engine of Theorem~\ref{thm:main4pt}.
+
+\begin{theorem}[Universal Cartan--coset fourth-moment gap $\tau_4 \ge 2$]
+\label{thm:cartan}
+Let $K \subset U(N)$ be an infinite compact subgroup acting irreducibly on $V = \C^N$, and let $f \in U(N)$ normalize $K$ with $\Tr(fk) \in \R$ for all $k \in K$.  Let $K^\circ$ be the identity component and let $m$ be the number of $K^\circ$-isotypic components of $V$, so that $K/K^\circ$ permutes them transitively.  Then
+\begin{equation}
+\label{eq:tau4-two}
+\tau_4(K,f) \;\ge\; 2 .
+\end{equation}
+More precisely, writing $a_i(g) = |c_i(g)|^2$ for the Schur coefficients of $g = fk$ on the components it stabilizes,
+\begin{equation}
+\label{eq:tau4-cs}
+\E_g\sum_i a_i(g)^2 \;\ge\; \frac{\bigl(\E_g\sum_i a_i(g)\bigr)^2}{\E_g|\Fix(g)|} \;=\; 1,
+\end{equation}
+and the constant projection contributes a further $\E_g \sigma_2(g)^2 \ge 1$.
+The preliminary bound $\tau_4(K,f) \ge 1 + 1/m \ge 1 + 1/N$ is the intermediate inequality obtained before the constant projection is added, and is therefore recovered here.
+The bound is sharp: $\tau_4 = 2$ on $\SU(2)$ and on the odd coset $O(4)\setminus \SO(4)$.  It should be contrasted with the single-fiber value $3/2$ attached to one $\SO(2)$-fiber inside $O(2)$, which is not an arithmetic coset.
+\end{theorem}
+
+\begin{remark}
+\label{rem:ebadi}
+Ebadi~\cite{Ebadi2026bMoments} computes large-$q$ asymptotic leading coefficients for power moments---in particular for the absolute fourth moment with $n \ge 3$, $c_p = 2$ for odd $p$ and $c_2 = 3$---of one specific family of linearly constrained Kloosterman sheaves, and the companion papers~\cite{Ebadi2026aCohomology,Ebadi2026cStationaryPhase,Ebadi2026dRH} determine the associated monodromy groups and their Haar equidistribution.  Theorem~\ref{thm:cartan} is complementary and universal: it produces a quantitative fourth-moment gap for \emph{any} infinite compact irreducible $K \subset U(N)$ and \emph{any} arithmetic coset $fK$ with real traces, with no classification of $K^\circ$, no identification of the monodromy group and no large-$q$ hypothesis.  In particular it applies to the sheaves of Section~\ref{sec:core} of rank $N \le 12s-6$, for which no monodromy-group identification is available.  Where both approaches apply the values agree: our rigidity value $\tau_4 = 3$ (Remark~\ref{rem:d4}) matches the orthogonal asymptotic leading coefficient $c_2 = 3$ of~\cite{Ebadi2026bMoments}.
+Earlier universal results on small tensor powers and Larsen's alternative are due to Guralnick and Tiep~\cite{GuralnickTiep2005}; Katz and Tiep~\cite{FMS2025MomentsMonodromy} develop the exponential-sum moment and monodromy-group machinery, and explicit Sato--Tate group classifications in genus~$2$ appear in~\cite{FiteKedlayaRotgerSutherland2012SatoTateGenus2}.
+\end{remark}
+
+\begin{remark}
+\label{rem:d4}
+If $K \subset O(N)$ preserves a nondegenerate \emph{symmetric} bilinear form (orthogonal type) with $N \ge 3$ and $d_4 := \dim \End_K(V^{\otimes 2}) = 3$, then the three canonical summands $\mathbf{1}$ (dimension~$1$), $\bigwedge^2 V$ (dimension $N(N-1)/2$), and $\Sym^2_0 V$ (dimension $(N+2)(N-1)/2$) have pairwise distinct dimensions and multiplicity one, so every normalizing element $f$ fixes all three and $\tau_4(K,f) = 3$ identically on every arithmetic coset.  In the \emph{symplectic} case $K \subset \Sp(N)$ with $N \ge 4$ even and $d_4 = 3$, the roles of $\Sym^2$ and $\bigwedge^2$ reverse: the three canonical summands $\mathbf{1}$, $\bigwedge^2_0 V$ (dimension $(N-2)(N+1)/2$), and $\Sym^2 V$ (dimension $N(N+1)/2$) again have pairwise distinct dimensions, yielding $\tau_4(K,f) = 3$.  This is the rigidity lemma behind the empirical observations of $\E[g_P^4]$ near~$3$.
+\end{remark}
+
+\subsection{Higher-order fourth-power and general square-shift theorems}
+\label{sec:higher}
+
+\begin{theorem}[Higher-order $2s$-point fourth-power full-space Chowla]
+\label{thm:puresquare}
+Let $s \ge 2$ and let $\bfh = (h_1,\dots,h_{2s}) \in \Fq[T]^{2s}$ be pairwise distinct square-parameter shifts ($\bfbeta = 0$, i.e.\ $h_j = h_{00,j}^2$, so the actual shifts $h_j^2 = h_{00,j}^4$ are fourth powers).
+Let $Q_{\mathrm{gen}}(x) := \prod_{j=1}^{2s}(x + h_{00,j}) \in \Fq[T][x]$ and $A_{\mathrm{gen}}(x) := Q_{\mathrm{gen}}'(x)/Q_{\mathrm{gen}}(x) \in \Fq(T)(x)$, and assume that the modulus-$3$ Kummer divisor $\Div(A_{\mathrm{gen}}) \bmod 3$ has trivial translation stabilizer over the algebraic closure $\overline{\Fq(T)}$ of the function field.
+Then for all $n \to \infty$,
+\begin{equation}
+\label{eq:kappa2s-sq}
+\frac{1}{q^n}\left|\sum_{F \in \M_n(\Fq)}\prod_{j=1}^{2s}\mu(F + h_j^2)\right|
+\;\ll_{q,\bfh,s,\varepsilon}\; n^{-\kappa_{2s}^{\mathrm{sq}} + \varepsilon},
+\qquad \kappa_{2s}^{\mathrm{sq}} \;=\; \frac{1}{8(12s-7)^2} .
+\end{equation}
+For $s = 2$ and \emph{non-parallelogram} ($e_1(\bfh) \neq 0$) square-parameter four-tuples, the modulus-$3$ hypothesis is unnecessary: the rank of the middle-extension Kummer Fourier sheaf is then $r_A^{\mathrm{mid}} = 5$, and an imprimitive block system would have to have a number of blocks equal to a power of~$2$ dividing~$5$, hence exactly one block.  (Parallelogram four-tuples $e_1(\bfh) = 0$ have $r_A^{\mathrm{mid}} = 4$ and are already proved unconditionally at rate $n^{-1/4+\varepsilon}$ by Theorem~\ref{thm:main4pt}\textup{(i)}.)
+\end{theorem}
+
+\begin{remark}
+\label{rem:C1-counterexample}
+The modulus-$3$ hypothesis cannot be replaced by translation-freeness of the pole set.  Let $\omega \in \Ffour$ satisfy $\omega^2 + \omega + 1 = 0$ and put
+\[
+p(x) = \omega x^4 + x^3 + \omega, \qquad b(x) = p(x+1), \qquad Q(x) = p(x)\bigl(p(x)^3 + b(x)^3\bigr) .
+\]
+Then $\deg Q = 14$, $\deg Q' = 12$, $\gcd(Q,Q') = 1$, $Q$ is monic with $x^{13}$-coefficient $\omega$, and the root set of $Q$ is translation-free over the algebraic closure: comparison of $x^{12}$-coefficients restricts a period to $\delta^2 + \omega\delta = 0$, and the only nonzero candidate $\delta = \omega$ is excluded by $Q(x+\omega) + Q(x) = \omega x^8 + x^2 + x \neq 0$.  Nevertheless
+\[
+Q' = b^2\,(p'b + pb'), \qquad
+\frac{(Q'/Q)(x+1)}{(Q'/Q)(x)} \;=\; \left(\frac{p(x)}{b(x)}\right)^3 ,
+\]
+which exhibits a nontrivial order-$2$ Artin--Schreier self-twist of the middle-extension Kummer Fourier sheaf and hence a genuine two-block system.  This example lies in Case~\textup{(b)} of Proposition~\ref{prop:localmonodromy}, namely $3 \nmid m_\infty$, and is the reason Theorem~\ref{thm:puresquare} is stated with the modulus-$3$ condition over $\overline{\Fq(T)}$.
+\end{remark}
+
+\begin{theorem}[General square-shift $2s$-point witness criterion]
+\label{thm:witness}
+Let $s \ge 3$ and let $\bfh = (h_1,\dots,h_{2s}) \in \Fq[T]^{2s}$ be pairwise distinct shift parameters with $\bfbeta \neq 0$ (so the actual shifts $h_j^2$ are general squares).
+Put $q_0 = q$ if $\Ffour \subset \Fq$ and $q_0 = q^2$ otherwise, and let $\widetilde{\cC}_{\bfh}$ be the smooth projective model of $z^3 = A_0(x,T)$ over $K := \F_{q_0}(T^{1/2})$.
+Let $\cU_{\bfh}$ be the Frobenius-controllable good-reduction open locus of Definition~\ref{def:openlocus}: a prime $\mathfrak{p}$ of $K$ belongs to $\cU_{\bfh}$ when $\widetilde{\cC}_{\bfh}$ has good reduction at $\mathfrak{p}$, when the \'etale $2$-torsion $\chi_3$-eigenspace of $\Jac(\widetilde{\cC}_{\bfh})$ is unramified at $\mathfrak{p}$ and commutes with specialization to the special fiber $\widetilde{\cC}_{\bfh,\mathfrak{p}}$, and when the reduced deleted unramified fibers---including the fiber above infinity when $3 \mid m_\infty$---form finite \'etale boundary data controlled by the fixed finite Galois extension $\widetilde L_2/K$.
+Suppose that there exists a single even-degree prime $P_0 \nmid \Delta(\bfh)$ of $\Fq[T]$ whose associated prime $\mathfrak{p}_0$ of $K$ lies in $\cU_{\bfh}$ and satisfies $s_1(P_0) \not\equiv 0 \pmod 2$, where $s_1(P)$ is the cubic character sum attached to $\widetilde{\cC}_{\bfh}$ at $P$.  Then there is a set of even-degree primes of $\Fq[T]$ of strictly positive logarithmic density $\rho(\bfh) > 0$ on which the local monodromy is infinite for \emph{at least} two thirds of $D \in E_P^\times$ (leaving the remaining third undecided), and consequently
+\begin{equation}
+\label{eq:kappa2s-nonsq}
+\frac{1}{q^n}\left|\sum_{F \in \M_n(\Fq)}\prod_{j=1}^{2s}\mu(F + h_j^2)\right|
+\;\ll_{q,\bfh,s,\varepsilon}\; n^{-\kappa_{2s} + \varepsilon},
+\qquad \kappa_{2s} \;=\; \frac{\rho(\bfh)}{12(14s-7)^2} .
+\end{equation}
+In the case $\rho(\bfh) = 1/2$ this is $\kappa_{2s} = 1/(24(14s-7)^2)$.
+\end{theorem}
+
+\begin{remark}
+\label{rem:witness-honesty}
+The witness criterion is stated on an explicit open locus with special-fiber compatibility, not merely as $P_0 \nmid \Delta$.  It is not valid to infer the $2$-rank from the vanishing of a trace: the identity endomorphism of a two-dimensional space has trace zero in characteristic~$2$.  The $33/42$ curve families enumerated in the computational census produce degree-$4$, degree-$6$ and degree-$8$ witnesses empirically, but the curve-model specialization and boundary reduction are \emph{not} verified there; Theorem~\ref{thm:witness} formalizes exactly what must be checked.
+\end{remark}
+
+\subsection{Even moments and antipodal equidistribution}
+\label{sec:moments}
+
+For $L \ge 1$ pairwise distinct shift parameters $\bfh = (h_1,\dots,h_L) \in \Fq[T]^L$ and actual square shifts $\bfh^2 = (h_1^2,\dots,h_L^2)$, define for each monic irreducible $P \in \Fq[T]$ the local residue count
+\[
+\nu_{\bfh^2}(P) \;:=\; \#\bigl\{h_j^2 \bmod P : 1 \le j \le L\bigr\}
+\;=\; \#\bigl\{h_j \bmod P : 1 \le j \le L\bigr\}
+\;=\; \#\bigl\{h_j^2 \bmod P^2 : 1 \le j \le L\bigr\},
+\]
+the simultaneously squarefree set
+\[
+\M_n^{\mathrm{adm}}(\Fq;\bfh^2) \;:=\; \bigl\{F \in \M_n(\Fq) : \mu^2(F + h_j^2) = 1 \ \text{for all } 1 \le j \le L\bigr\},
+\qquad S_L(F) := \sum_{j=1}^{L}\mu(F + h_j^2).
+\]
+
+\begin{corollary}[Even moments and antipodal equidistribution, per-subset scope]
+\label{cor:evenmoments}
+Let $q = 2^r$ and let $\bfh = (h_1,\dots,h_L) \in \Fq[T]^L$ be pairwise distinct shift parameters satisfying the local admissibility condition
+\begin{equation}
+\label{eq:local-adm}
+\nu_{\bfh^2}(P) \;<\; |P|
+\qquad\text{for every monic irreducible } P \in \Fq[T].
+\end{equation}
+Assume that for every nonempty even subset $E \subset \{1,\dots,L\}$ at least one of the following holds:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $E$ has a nonzero translation period, that is, there is $\delta \in \Fq[T]\setminus\{0\}$ with $\{h_j : j \in E\} + \delta = \{h_j : j \in E\}$; or
+\item the sub-tuple $(h_j)_{j \in E}$ satisfies the hypotheses of Theorem~\ref{thm:main4pt}, Theorem~\ref{thm:puresquare} or Theorem~\ref{thm:witness}.
+\end{enumerate}
+Then $|\M_n^{\mathrm{adm}}(\Fq;\bfh^2)|/q^n = c_q(\bfh^2) + o(1)$ with $c_q(\bfh^2) := \prod_P(1 - \nu_{\bfh^2}(P)/|P|^2) > 0$, and for every integer $k \ge 1$ and all $n \to \infty$,
+\begin{equation}
+\label{eq:rademacher-moments}
+\frac{1}{|\M_n^{\mathrm{adm}}(\Fq;\bfh^2)|}
+\sum_{F \in \M_n^{\mathrm{adm}}(\Fq;\bfh^2)} S_L(F)^{2k}
+\;=\;
+\E\!\left[\left(\sum_{j=1}^{L}\varepsilon_j\right)^{2k}\right]
+\;+\; O_{q,\bfh,k,\varepsilon}\!\left(n^{-\kappa(L,k)+\varepsilon}\right),
+\end{equation}
+where $\varepsilon_1,\dots,\varepsilon_L$ are independent Rademacher signs, and every antipodal pair $\{\bfeps,-\bfeps\} \in \{\pm 1\}^L/\{\pm 1\}$ has exact limit density $2^{-(L-1)}$ inside $\M_n^{\mathrm{adm}}(\Fq;\bfh^2)$.
+Consequently, for all sufficiently large $n$ at least $2^{L-1}$ distinct sign patterns in $\{\pm 1\}^L$ are realized, and within each antipodal pair $\{\bfeps,-\bfeps\}$ at least one representative has upper density at least $2^{-L}$.
+\end{corollary}
+
+\begin{remark}
+\label{rem:admissibility-and-antipodal}
+Two clarifications are essential.  First, for \emph{un-squared} general shifts $(h_1,\dots,h_L)$, omitting a local admissibility hypothesis modulo $P^2$ makes the corollary false: over $\Ftwo[T]$ the un-squared four-tuple $\bfh = (0,1,T,T+1+T^2)$ has $e_1 = T^2 \neq 0$, $J_4 \neq 0$ (as $r = 1$ is odd), and every two-element subset admits a translation period, yet its residues modulo $T^2$ exhaust all four classes $\{0,1,T,T+1\}$, so for every $F \in \Ftwo[T]$ some $F + h_j$ is divisible by $T^2$ and $\M_n^{\mathrm{adm}} = \varnothing$.  For actual square shifts $h_j^2$, because $h_j^2 \bmod P^2$ depends only on $h_j \bmod P$, one already has $\#\{h_j^2 \bmod P^2\} = \nu_{\bfh^2}(P) \le |P| < |P|^2$ automatically, so $c_q(\bfh^2) > 0$; the stronger condition~\eqref{eq:local-adm} ensures in addition that no prime $P$ annihilates the $P \mid F_1$ slice.
+Second, the even-order correlations determine only the \emph{sum} $d_{\bfeps}(n) + d_{-\bfeps}(n) = 2^{-(L-1)} + o(1)$ for each antipodal pair $\{\bfeps,-\bfeps\}$, not the individual densities $d_{\bfeps}(n)$ and $d_{-\bfeps}(n)$; uniform mass on antipodal pairs is consistent with all mass sitting on one representative, so only $\max(\limsup d_{\bfeps}, \limsup d_{-\bfeps}) \ge 2^{-L}$ (hence at least $2^{L-1}$ distinct patterns) follows without odd-order correlations.
+\end{remark}
+
+\begin{remark}
+\label{rem:periodic-subsets}
+Case~\textup{(a)} is proved here in full generality, not only for $2^d$-hypercubes, and including the holed correlations $\prod_{j \in E}\mu(F+h_j^2)\prod_{\ell \notin E}\mu^2(F+h_\ell^2)$ required on $\M_n^{\mathrm{adm}}(\Fq;\bfh^2)$.  If $E$ has a nonzero translation period then the unholed local character is periodic in the corresponding direction, so its two-dimensional Walsh support is contained in a proper half-space; Parseval gives $\E[g_{P,E}] \le 1/\sqrt{2}$, and Proposition~\ref{prop:hole} shows that deleting the $|J| = L - |E|$ hole lines perturbs the $L^1$ average by at most $\sqrt{|J|/q_P} = O_L(q_P^{-1/2})$, which is absorbed by the unholed gap $1 - 1/\sqrt{2} > 0$ for all sufficiently large $q_P$.  It is important that this only yields an $L^1$ contraction: a periodic six-point tuple may still have a non-integral spectrum, and small Walsh support does not imply integrality.
+\end{remark}
+
+\subsection{Relation to recent fixed-$q$ and characteristic-$2$ work}
+\label{sec:priorart}
+
+Two 2026 preprints of Chen~\cite{Chen2026ShortIntervalsChar2,Chen2026Char2MobiusChowla} use the same characteristic-$2$ Frobenius splitting and a Stickelberger-type parity law, and treat two-point and four-point parallelogram correlations in characteristic~$2$.  The scopes are different and the difference is essential.  Chen's results concern \emph{short intervals} $f + P_{\le 2}$ around a fixed monic $f$ with $\deg f' \le 1$, and sums over monic $H$ of fixed degree; Theorems~\ref{thm:main4pt}--\ref{thm:witness} concern the \emph{full} monic space $\M_n(\Fq)$ for all $n \to \infty$.  Chen exhibits intervals on which $\mu(F+c) = \mu(F)$ for every constant $c$, and intervals for which four-point parallelogram sums do not cancel when $n \equiv 0 \pmod 4$ and $n \ge 8$; these are rigid short-interval phenomena and do not contradict full-space cancellation, because the summation set is different.  The Frobenius-splitting identity and the Stickelberger--Dal\'en--Swan--Berlekamp parity law~\cite{Dalen1955Stickelberger,Swan1962Factorization,Berlekamp1976Char2Discriminant,Berlekamp1967FactoringPolynomials} are independently discovered and now shared; we make no priority claim over them.
+
+In the fixed-$q$ setting, Klurman, Mangerel and Ter\"av\"ainen~\cite{KlurmanMangerelTeravainen2023LogChowla} prove logarithmic two-point Chowla in function fields for arbitrary finite fields $\Fq[T]$ (their Corollary~1.6), and their function-field Selberg sieve (Lemma~4.12) is the model for the uniform per-class sieve of Section~\ref{sec:sieve}.  Chatterjee~\cite{Chatterjee2026TruncatedMobius} proves the fixed-$q$ two-point Chowla conjecture for the \emph{truncated} M\"obius function $\mu_M$ over $\Fq[t]$ (excluding $q = 2$ and summing over degrees at most~$N$).  Fouvry, Shparlinski and Xi~\cite{FouvryShparlinskiXi2026} obtain power savings for \emph{short} M\"obius sums over $\F_p(X)$ below the P\'olya--Vinogradov threshold in odd characteristic.  Meilin~\cite{ArXiv240202480} proves fixed-$q$ orthogonality of the M\"obius function to polynomials over $\Fq[x]$ under the characteristic restriction $p > 2m$ for degree-$m$ forms.  As noted above, Carmon~\cite{Carmon2015ChowlaChar2} works in the large-$q$ (fixed-$n$) regime, while Sawin~\cite{SawinShusterman2024Acta} requires sufficiently large fixed $q$.  None of these results reaches the full space $\M_n(\Ftwo)$ in characteristic~$2$ for a generic four-tuple of square shifts.
+
+\subsection{Organization}
+\label{sec:org}
+
+Section~\ref{sec:core} establishes the cohomological core: the uniform $L^\infty$ bound, the corrected Airy slope computation, generic purity on an explicit open frequency locus, the relative stratification with uniform bad-locus and Betti bounds, non-circular geometric irreducibility and arithmetic self-duality, the three-diagonal-plane identity, the fourth- and sixth-moment pinches, and the exact Parseval hole-perturbation lemma.
+Section~\ref{sec:cartan} proves Theorem~\ref{thm:cartan}.
+Section~\ref{sec:route1a} proves Theorem~\ref{thm:main4pt} by the $2$-adic route, including the base-$4$ digit automaton and the even constant-field extension that yields $\rho = 1$.
+Section~\ref{sec:route1b} proves Theorem~\ref{thm:puresquare} by the normal-surface and order-$3$ reflection route, with the corrected generic-rank-$11$ calculation, proper-base-change argument, order-$3$ reflection-group list, corrected local characters and direct Riemann--Hurwitz computation, and proves Theorem~\ref{thm:witness}.
+Section~\ref{sec:sieve} performs the complete global assembly via Double-Frobenius $L^1$-Plancherel, Rankin smooth-divisor tails, and the uniform unweighted per-class Selberg sieve, derives all exponents, and proves Corollary~\ref{cor:evenmoments}.
+Section~\ref{sec:census} reports the computational census and the Lean~4.36 formalization.
+
+\section{Cohomological core: purity, Airy slope, uniform stratification}
+\label{sec:core}
+
+Throughout this section $q = 2^r$, $s \ge 1$, $\bfh = (h_1,\dots,h_{2s})$ is pairwise distinct, $P \nmid \Delta(\bfh)$ is irreducible, $E = \F_{q_P}$, $D \in E^\times$ and $\sigma \in E$ satisfies $\sigma^4 = T$.
+Write
+\[
+Q(x) := \prod_{j=1}^{2s}(x + \eta_j), \qquad
+A_0(x) := \frac{Q'(x)}{Q(x)} = \sum_{j=1}^{2s}\frac{1}{x+\eta_j}, \qquad
+A(x) := D^{-2}A_0(x).
+\]
+The rational function $A_0$ has $2s$ distinct simple poles and a zero set $Z(A) \subset \A^1_{\overline{\Ftwo}}\setminus\{\eta_1,\dots,\eta_{2s}\}$ of cardinality $z \le 2s-2$; writing $m_{x_0} = \ord_{x_0}(A)$ and $m_\infty = \ord_\infty(A)$ we have the exact divisor identity
+\begin{equation}
+\label{eq:divisor}
+\sum_{x_0 \in Z(A)} m_{x_0} + m_\infty \;=\; 2s, \qquad m_\infty \ge 2 .
+\end{equation}
+
+\subsection{The local two-dimensional Walsh coefficient}
+\label{sec:walsh-def}
+
+Under the invertible affine change of coordinates $x = a + \sigma^2 b$, $y = b + \sigma D$, with $w = u\sigma^2 + v$, the local character is
+\begin{equation}
+\label{eq:walsh}
+W(u,w) \;=\; \widehat{\chi}_{P,\bfh}(u,v)
+\;=\; \sum_{x \in E\setminus\{\eta_1,\dots,\eta_{2s}\}} \psi(ux)\,I_{0,w}(x),
+\end{equation}
+where $\psi(z) = (-1)^{\Tr_{E/\Ftwo}(z)}$ and
+\begin{equation}
+\label{eq:I0w}
+I_{0,w}(x) \;=\; \psi\bigl(w\sigma D + E_0^{(0)}(x)\bigr)
+\sum_{y \in E}\psi\bigl(A(x)y^3 + L_w(x)y\bigr),
+\qquad L_w(x) := w + B(x)^{1/2} + C_0(x).
+\end{equation}
+Here $B$ and $C_0$ are the partial-fraction coefficients of the quadratic and linear terms in the fiber variable and vanish identically in the square-parameter ($\bfbeta = 0$, fourth-power shift) case.
+We set $g_{P,\bfh}(u,v) := |W(u,w)|/q_P$ and
+\[
+U(E) \;:=\; E \setminus \bigl(\{\eta_1,\dots,\eta_{2s}\}\cup Z(A)\bigr).
+\]
+
+\subsection{The uniform $L^\infty$ bound}
+\label{sec:linfty}
+
+\begin{theorem}[Uniform $L^\infty$ bound, zero exceptional frequencies]
+\label{thm:linfty}
+For every $q = 2^r$, every $s \ge 1$, every pairwise distinct $\bfh$, every irreducible $P \nmid \Delta(\bfh)$ and every $(u,v) \in E^2$,
+\begin{equation}
+\label{eq:M2s}
+g_{P,\bfh}(u,v) \;\le\; M_{2s} := 14s - 8 .
+\end{equation}
+If $\bfbeta = 0$ (square parameters, i.e.\ fourth-power actual shifts $h_j^2 = h_{00,j}^4$) then $g_{P,\bfh}(u,v) \le M_{2s}^{\mathrm{sq}} := 12s - 8$.
+In particular $M_2 = 6$ and $M_2^{\mathrm{sq}} = 4$, while $M_4 = 20$ and $M_4^{\mathrm{sq}} = 16$.
+\end{theorem}
+
+\begin{proof}
+Let $U := \A^1_{\overline{\Ftwo}}\setminus(\{\eta_1,\dots,\eta_{2s}\}\cup Z(A))$ and let $\pi \colon U \times \A^1_y \to U$ be the projection.  Setting $\phi(x,y) := E_0^{(0)}(x) + A(x)y^3 + (B(x)^{1/2} + C_0(x))y$ and $F_{u,v}(x,y) := \phi(x,y) + ux + wy = ux + E_0^{(0)}(x) + A(x)y^3 + L_w(x)y$, the fiber phase is a polynomial of odd degree~$3$ in $y$, coprime to the characteristic, so $R^i\pi_!\cL_\psi(F_{u,v}) = 0$ for $i \neq 1$ and
+\[
+\cF_{u,v} := R^1\pi_!\cL_\psi(F_{u,v})
+\]
+is a lisse $\overline{\Q}_\ell$-sheaf of exact rank~$2$ on $U$, punctually pure of weight~$1$, whose trace at $x \in U(E)$ is $-\psi(ux)\psi(w\sigma D)\,I_{0,w}(x)$ (since $F_{u,v}(x,y) = ux + w\sigma D + E_0^{(0)}(x) + A(x)y^3 + L_w(x)y - w\sigma D$ and~\eqref{eq:I0w} includes the global constant factor $\psi(w\sigma D)$).
+
+\emph{Step 1: vanishing of $H^2_c$ and tameness at the poles.}  Fix $j$ and put $t = x + \eta_j$.  Shifting $y \mapsto y + \beta_j$ gives a leading term $y^3/(D^2 t)$.  Pulling back along the tamely ramified cubic cover $t = s^3$ and substituting $y = sz$ yields $z^3/D^2 + c_j + O(s)$, which is smooth and non-degenerate at $s = 0$.  Hence $\Swan_{\eta_j}(\cF_{u,v}) = 0$, and the tame inertia generator acts on $H^1_c(\A^1_z,\cL_\psi(z^3/D^2)) \cong H^1_c(\A^1_w,\cL_\psi(w/D^2)\otimes(\cK_{\chi_3}\oplus\cK_{\chi_3^2}))$ with eigenvalues $\{\zeta_3,\zeta_3^2\}$; there is no trivial character because $H^1_c(\A^1_w,\cL_\psi(w/D^2)) = 0$.  Thus $(\cF_{u,v})_{I_{\eta_j}} = 0$, and since $H^2_c(U,\cF_{u,v})$ is a quotient of $(\cF_{u,v})_{I_{\eta_j}}$ we obtain
+\begin{equation}
+\label{eq:H2-vanish}
+H^2_c(U,\cF_{u,v}) \;=\; 0
+\qquad\text{for every }(u,v)\in E^2 .
+\end{equation}
+
+\emph{Step 2: the corrected Airy slope computation.}  Let $\cA := R^1\pi_!\cL_\psi(z^3 + \lambda z)$ be the rank-$2$ Airy sheaf on $\A^1_\lambda$ in characteristic~$2$.
+To determine its slopes at infinity directly, pull back along the four-fold Artin--Schreier--Witt cover
+\[
+\pi_{\mathrm{ASW}} \colon \A^1_t \longrightarrow \A^1_\lambda, \qquad \lambda \;=\; t^4 + t ,
+\]
+whose Galois group is $\Ffour = \{t \mapsto t + c : c \in \Ffour\}$ and whose unique lower ramification break at infinity is~$1$ (since $v_{t^{-1}}((t+c)^{-1} - t^{-1}) = 2$ for every $c \in \Ffour^\times$).  Translating the integration variable $z = y + t^2$ and using $(y+t^2)^3 = y^3 + y^2t^2 + yt^4 + t^6$ and $(t^4+t)(y+t^2) = t^4y + t^6 + ty + t^3$ in characteristic~$2$, we obtain
+\[
+z^3 + \lambda z \;=\; y^3 + \bigl((yt)^2 + yt\bigr) + t^3 .
+\]
+Because the Artin--Schreier coboundary $(yt)^2 + yt$ has absolute trace zero, $\cL_\psi((yt)^2+yt)$ is trivial on $\A^2_{y,t}$, and proper base change yields the pullback isomorphism
+\begin{equation}
+\label{eq:airy-pullback}
+\pi_{\mathrm{ASW}}^*\cA \;\cong\; H^1_c\bigl(\A^1_y,\cL_\psi(y^3)\bigr) \otimes \cL_\psi(t^3),
+\end{equation}
+a constant rank-$2$ space tensored with an Artin--Schreier sheaf of exact slope~$3$ at $t = \infty$.  The Herbrand function of $\pi_{\mathrm{ASW}}$ at infinity is $\varphi(u) = u$ for $0 \le u \le 1$ and $\varphi(u) = 1 + (u-1)/4$ for $u \ge 1$.  Since the slope $3$ exceeds the ramification break~$1$ of $\pi_{\mathrm{ASW}}$, transitivity of the Herbrand function shows that both slopes of $\cA$ at $\lambda = \infty$ equal
+\[
+\varphi(3) \;=\; 1 + \frac{3 - 1}{4} \;=\; \frac32 ,
+\]
+and hence $\Swan_\infty(\cA) = 2 \cdot (3/2) = 3$.  (In particular $\cA_{I_\infty} = 0$, so $H^2_c(\A^1,\cA) = 0$ and Grothendieck--Ogg--Shafarevich gives $\dim H^1_c(\A^1,\cA) = 1$.)
+
+Moreover, the pullback~\eqref{eq:airy-pullback} shows that $\cA$ is trivialized on the tower $K(\lambda) \subset K(t) \subset K(t,w)$ defined by $t^4 + t = \lambda$ and $w^2 + w = t^3$.  For every $c \in \Ffour^\times$ one has $c^3 = 1$, hence $(t+c)^3 + t^3 = (c^2 t)^2 + (c^2 t) + 1$; lifting $\sigma_c(t) = t+c$ to $\tilde\sigma_c(w) = w + c^2 t + \alpha$ (with $\alpha^2 + \alpha = 1$) gives $\tilde\sigma_c^2(w) = w + 1$.  Thus $\Gal(K(t,w)/K(\lambda)) \cong Q_8$ (the quaternion group of order~$8$), whose unique minimal normal subgroup $\{\pm 1\} = \Gal(K(t,w)/K(t))$ acts as $-I$ on $\cL_\psi(t^3)$ and hence on $\cA$.  Consequently, for any $\lambda \in k((r))$, the local pullback $\lambda^*\cA$ has a nonzero wild-inertia invariant if and only if $\lambda^*\cA$ is unramified on wild inertia, which forces the intermediate Artin--Schreier extension $Y^2 + Y = \lambda$ (where $Y = t^2 + t$) to be unramified.
+
+\emph{Step 3: Frobenius pullback and Swan bounds.}  Pull back $\cF_{u,v}$ along the purely inseparable Frobenius morphism $\tilde x \mapsto x = \tilde x^2$; topological invariance of \'etale cohomology preserves all $\dim H^i_c$ and all Swan conductors.  Since $\Tr(B(\tilde x^2)y^2) = \Tr(B(\tilde x^2)^{1/2}y)$,
+\[
+F^*\cF_{u,v} \;\cong\; R^1\pi_!\cL_\psi\bigl(A(\tilde x^2)y^3 + L_{u,v}(\tilde x)y + E_0(\tilde x^2)\bigr),
+\qquad L_{u,v}(\tilde x) := B(\tilde x^2)^{1/2} + C(\tilde x^2).
+\]
+Rescaling $y = A(\tilde x^2)^{-1/3}z$ on the tame cubic cover identifies $F^*\cF_{u,v}$ locally with $\cL_\psi(E_0(\tilde x^2))\otimes\lambda^*\cA$, where $\lambda(\tilde x) = L_{u,v}(\tilde x)A(\tilde x^2)^{-1/3}$.  At $\tilde x_0 \in Z(A)^{1/2}$ we have $\ord_{\tilde x_0}(A(\tilde x^2)) = 2m_{x_0}$, so $\lambda$ has pole order at most $2m_{x_0}/3$, slope at most $m_{x_0}$, and
+\begin{equation}
+\label{eq:swan-zero}
+\Swan_{x_0}(\cF_{u,v}) \;\le\; 2m_{x_0} .
+\end{equation}
+At infinity, $\ord_\infty(A(\tilde x^2)) = 2m_\infty \ge 4$, so the Airy factor has slope at most $m_\infty$ and the twist $\cL_\psi(E_0(\tilde x^2)) \cong \cL_\psi(u^{1/2}\tilde x + O(1))$ has slope at most $1 < m_\infty$; hence
+\begin{equation}
+\label{eq:swan-inf}
+\Swan_\infty(\cF_{u,v}) \;\le\; 2m_\infty .
+\end{equation}
+When $\bfbeta = 0$ we have $B \equiv 0$, so $L_{u,v}(x) = C(x)$ directly and no Frobenius pullback is needed; all pole orders are halved and $\Swan_{x_0} \le m_{x_0}$, $\Swan_\infty \le m_\infty$.
+
+\emph{Step 4: Grothendieck--Ogg--Shafarevich and Weil~II.}  Summing~\eqref{eq:swan-zero}--\eqref{eq:swan-inf} over the complement of $U$ and using~\eqref{eq:divisor} gives $\sum_x\Swan_x(\cF_{u,v}) \le 4s$, or $\le 2s$ in the pure-square case.  Therefore
+\[
+\dim H^1_c(U,\cF_{u,v})
+\;=\; 2(2s + z - 1) + \sum_x \Swan_x(\cF_{u,v})
+\;\le\; 8s + 2z - 2
+\]
+and $\le 6s + 2z - 2$ in the pure-square case.  By Deligne's Weil~II~\cite{Deligne1980WeilII} the group $H^1_c(U,\cF_{u,v})$ is mixed of weights at most~$2$, so every Frobenius eigenvalue has modulus at most $q_P$.  Adding the at most $z$ points of $Z(A)(E)$, each contributing at most $q_P$, gives
+\[
+|W(u,w)| \;\le\; (8s + 3z - 2)q_P \;\le\; (14s-8)q_P,
+\]
+and $(12s-8)q_P$ in the pure-square case.  Dividing by $q_P$ proves~\eqref{eq:M2s}.
+\end{proof}
+
+\subsection{Generic purity of the one-dimensional pushforward}
+\label{sec:purity}
+
+The proof of Theorem~\ref{thm:linfty} bounds the weights from above.  For the fourth-moment expansion of Section~\ref{sec:fourthmoment} one needs the sharper statement that, away from an explicit exceptional frequency locus, $H^1_c(U,\cF_{u,v})$ is \emph{pure} of weight~$2$.
+
+\begin{proposition}[Generic purity]
+\label{prop:purity}
+There is an explicit exceptional locus $\cE_{\bfh,P} \subset E^2$ of cardinality at most $6s\,q_P = O_s(q_P)$ (more precisely, at most $(6s-4)q_P$ when $Z(A) \neq \varnothing$, and at most $2q_P$ otherwise) such that for every $(u,w) \in E^2\setminus\cE_{\bfh,P}$,
+\begin{equation}
+\label{eq:purity}
+H^1_c(U,\cF_{u,v}) \ \text{is pure of weight } 2 .
+\end{equation}
+Writing $\cF_{0,w} := R^1\pi_{y,!}\cL_\psi(E_0^{(0)}(x) + A(x)y^3 + L_w(x)y)$ on $U$ so that $\cF_{u,v} \cong \cL_\psi(ux)\otimes\cF_{0,w}$, the locus $\cE_{\bfh,P}$ is contained in the union of:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item for each $x_0 \in Z(A)$, at most $2m_{x_0}$ vertical lines $w = w_i$ (the roots of the explicit nonconstant Artin--Schreier-reduction polynomial $P_{x_0}(w)$ below of degree at most $2m_{x_0}$) outside which $\cF_{0,w}$ is wild at $x_0$ with $\cF_{0,w}^{I_{x_0}} = 0$, \emph{together with} the single vertical fiber-vanishing line $L_w(x_0) = 0$ (which need not be a root of $P_{x_0}(w)$ in general: for example over $\F_{16}$ with $\bfeta = (0,1,2,6)$, $\bfbeta = (1,0,0,0)$, $D = 1$ one has $L_w(x_0) = 0$ at $x_0 = 9$, $w = 7$ while $P_{x_0}(w) \neq 0$), outside which both $\cF_{0,w}^{I_{x_0}} = 0$ and $I_{0,w}(x_0) = 0$;
+\item the set $\cE_\infty := \{(u,w) \in E^2 : \cL_\psi(ux)\text{ embeds into }\cF_{0,w}|_{I_\infty}\}$, which contains at most two values of $u$ for each fixed $w \in E$ (and in particular captures $(u,w) = (0,0)$ whenever $\cF_{0,0}|_{I_\infty}$ has a trivial subrepresentation, such as for $Q(x) = x^6 + x + 1$ where $Q' = 1$, $Z(A) = \varnothing$, and $m_\infty = 6$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Weil~II~\cite{Deligne1980WeilII}, $H^1_c(U,\cF_{u,v})$ is mixed of weights at most~$2$.  The weight-$<2$ part is the image of the local invariants at the punctures of $U$, so purity is equivalent to the vanishing of $\cF_{u,v}^{I_x}$ for every $x \in \PP^1\setminus U$.
+Observe from~\eqref{eq:walsh}--\eqref{eq:I0w} that $I_{0,w}(x)$ depends only on $w$, so $\cF_{u,v} \cong \cL_\psi(ux)\otimes\cF_{0,w}$ on $U$.
+
+At a pole $\eta_j$ the factor $\cL_\psi(ux)$ is unramified and the tame inertia generator acts on $\cF_{0,w}$ with eigenvalues $\{\zeta_3,\zeta_3^2\}$, so $\cF_{u,v}^{I_{\eta_j}} = 0$ for all $(u,w) \in E^2$; this is Step~1 of Theorem~\ref{thm:linfty}.
+
+At a finite zero $x_0 \in Z(A)$, $\cL_\psi(ux)$ is unramified so $\cF_{u,v}^{I_{x_0}} \cong \cF_{0,w}^{I_{x_0}}$.  On the Frobenius pullback $\tilde x \mapsto x = \tilde x^2$ and the tame cubic cover $\tilde x - x_0^{1/2} = \tilde r^3$, the sheaf $\cF_{0,w}$ is locally isomorphic (up to the unramified twist $\cL_\psi(E_0^{(0)}(\tilde x^2))$) to $\lambda^*\cA$ with
+\[
+\lambda(\tilde r) \;=\; L_w(\tilde x)A(\tilde x^2)^{-1/3} \;=\; \sum_{j \le 2m_{x_0}} c_j(w)\,\tilde r^{-j},
+\]
+where each $c_j(w) = \alpha_j w + \beta_j$ is affine in $w$ and the leading coefficient satisfies $\alpha_{2m_{x_0}} \neq 0$.  Write $2m_{x_0} = 2^k d$ with $d \ge 1$ odd and $k \ge 1$.  Under Artin--Schreier reduction modulo $\wp(\overline{\Ftwo}((\tilde r)))$, the reduced coefficient of $\tilde r^{-d}$ is $R_d(w) := \sum_{i=0}^{k} c_{2^i d}(w)^{2^{-i}}$, so
+\[
+P_{x_0}(w) \;:=\; R_d(w)^{2^k} \;=\; \bigl(\alpha_{2m_{x_0}} w + \beta_{2m_{x_0}}\bigr) + \sum_{i=0}^{k-1} \bigl(\alpha_{2^i d} w + \beta_{2^i d}\bigr)^{2^{k-i}} \;\in\; \overline{\Ftwo}[w]
+\]
+has degree at most $2^k \le 2m_{x_0}$ and formal derivative $P_{x_0}'(w) = \alpha_{2m_{x_0}} \neq 0$, hence is nonconstant and vanishes for at most $2m_{x_0}$ values of $w$.  Whenever $P_{x_0}(w) \neq 0$, the Artin--Schreier extension $Y^2 + Y = \lambda(\tilde r)$ is ramified (with break at least~$d \ge 1$); by the $Q_8$-monodromy criterion established in Step~2 of Theorem~\ref{thm:linfty}, wild inertia at $x_0$ acts nontrivially on $\lambda^*\cA$ and contains $-I$, forcing $(\lambda^*\cA)^{P_{x_0}} = 0$ and hence $\cF_{u,v}^{I_{x_0}} = 0$.  Adjoining the unique solution $w$ of the affine linear equation $L_w(x_0) = w + B(x_0)^{1/2} + C_0(x_0) = 0$ adds at most one further vertical line per $x_0 \in Z(A)$; outside $\{P_{x_0}(w)=0\} \cup \{L_w(x_0)=0\}$ we have both $\cF_{u,v}^{I_{x_0}} = 0$ and $I_{0,w}(x_0) = 0$.  Summing over $x_0 \in Z(A)$ via~\eqref{eq:divisor} (which gives $\sum_{x_0 \in Z(A)} m_{x_0} \le 2s - 2$, hence $|Z(A)| \le 2s-2$) yields at most $\sum_{x_0 \in Z(A)} (2m_{x_0}+1) \le 6s - 6$ exceptional vertical lines.
+
+At infinity, $\cF_{u,v}^{I_\infty} = (\cL_\psi(ux)\otimes\cF_{0,w})^{I_\infty}$ is nonzero if and only if $\cL_\psi(ux)^\vee \cong \cL_\psi(ux)$ embeds into $\cF_{0,w}|_{I_\infty}$ (using $\cL_\psi(ux)^\vee \cong \cL_\psi(ux)$ in characteristic~$2$).  For distinct $u_1 \neq u_2$ in $E$, the tensor product $\cL_\psi((u_1+u_2)x)$ has slope $1 > 0$ at infinity and is therefore nontrivial on $I_\infty$, so the characters $\{\cL_\psi(ux)|_{I_\infty}\}_{u \in E}$ are pairwise non-isomorphic.  Because $\rank \cF_{0,w} = 2$, for each fixed $w \in E$ there are at most two values of $u \in E$ for which $\cL_\psi(ux)$ occurs in $\cF_{0,w}|_{I_\infty}$.  Hence $|\cE_\infty| \le 2q_P$, without needing any slope-equality assumption on $\cF_{0,w}|_{I_\infty}$.
+
+Combining the finite zeros and infinity, outside $\cE_{\bfh,P}$ all local invariants vanish, so $H^1_c(U,\cF_{u,v})$ equals the intermediate cohomology and is pure of weight~$2$, and $I_{0,w}(x_0) = 0$ for every $x_0 \in Z(A)(E)$.  Moreover $|\cE_{\bfh,P}| \le (6s-4)q_P < 6s\,q_P = O_s(q_P)$.
+\end{proof}
+
+\subsection{Relative stratification and uniform error}
+\label{sec:strat}
+
+Let $\cT_s \subset \A^{4s+1}_{\Ftwo}$ be the fixed finite-type parameter scheme parametrizing $t = (\bfeta,\bfbeta,D)$ with $\prod_{i<j}(\eta_i+\eta_j) \neq 0$ and $D \neq 0$.  Over $\cT_s$ let $j \colon \cU_0 = \{(x,y,t) \in \A^2_{x,y}\times\cT_s : \prod_{j=1}^{2s}(x+\eta_j) \neq 0\} \hookrightarrow \A^2_{x,y}\times\cT_s$ with universal input phase $\phi(x,y) = E_0^{(0)}(x) + A(x)y^3 + (B(x)^{1/2} + C_0(x))y$ (so adding the $2$D Fourier kernel $ux + wy$ recovers $F_{u,v}(x,y)$), let $\mathcal{K} := \FT_{\psi/\cT_s}(j_!\cL_\psi(\phi))[2](1)$ be the shifted relative Fourier--Deligne transform on $\A^2_{u,w}\times\cT_s$, and for each point $t_P \in \cT_s(E)$ write
+\[
+\cG_{t_P} := \mathcal{K}\big|_{\A^2_{u,w}\times\{t_P\}} \;=\; \FT_\psi\bigl(j_!\cL_\psi(\phi_{t_P})\bigr)[2](1),
+\qquad
+\cH_{t_P} := \cG_{t_P}\big|_{V_{t_P}}[-2],
+\]
+where $V_{t_P} \subset \A^2_{u,w}$ is the dense open surface on which $\cH_{t_P}$ is lisse.
+
+\begin{proposition}[Relative stratification, uniform bad-locus and Betti bounds]
+\label{prop:strat}
+There exist constants $D(s)$ and $C(s)$, depending only on $s$ and independent of $q$ and $P$, such that for every $t_P \in \cT_s(E)$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item the complement $\A^2_{u,w} \setminus V_{t_P}$ is contained in the zero locus of a nonzero polynomial in $(u,w)$ of degree at most $D(s)$, and consequently
+\begin{equation}
+\label{eq:badlocus}
+\bigl|(\A^2\setminus V_{t_P})(E)\bigr| \;\le\; D(s)\,q_P ;
+\end{equation}
+\item in particular $q_P > D(s)$ implies $V_{t_P}(E) \neq \varnothing$, and $q_P > 2D(s)$ guarantees a point of $V_{t_P}(E)$ in any prescribed half-plane of $E^2$;
+\item for every $i \ge 0$, the cohomology dimensions $\dim H^i_c(V_{t_P}, \cH_{t_P}\otimes\cH_{t_P}^\vee)$ and $\dim H^i_c(V_{t_P}, \cH_{t_P}^{\otimes 4})$ are bounded by $C(s)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Deligne's constructibility and generic base-change theorems (SGA~$4\frac12$, \emph{Th.\ finitude}~\cite{Extra_SGA4halfCohomologieEtale}; see also~\cite{Extra_Katz2001LFunctionsMonodromy}), $\mathcal{K}$ is constructible on $\A^2_{u,w}\times\cT_s$, and since $\cT_s$ is of finite type over $\Ftwo$ there exists a finite stratification $\cT_s = \bigsqcup_{\alpha=1}^{M} S_\alpha$ by locally closed subschemes $S_\alpha$ such that on each stratum $S_\alpha$:
+(a) there is a Zariski-open subset $\mathcal{V}_\alpha \subset \A^2_{u,w}\times S_\alpha$, dense in every geometric fiber over $S_\alpha$, on which $\cH_\alpha := \mathcal{H}^{-2}(\mathcal{K}|_{\mathcal{V}_\alpha})$ is lisse and commutes with arbitrary base change $t \in S_\alpha$ (so $V_t \supset \mathcal{V}_{\alpha,t}$);
+(b) the closed complement $Z_\alpha := (\A^2_{u,w}\times S_\alpha)\setminus\mathcal{V}_\alpha$ is defined by a finitely generated ideal whose generators have $(u,w)$-degrees bounded by a constant $D_\alpha$; and
+(c) after refining the finite stratification $\{S_\alpha\}$ once more by \emph{Th.\ finitude}, the relative pushforwards $Rf_{\alpha,!}(\cH_\alpha\otimes\cH_\alpha^\vee)$ and $Rf_{\alpha,!}(\cH_\alpha^{\otimes 4})$ along $f_\alpha \colon \mathcal{V}_\alpha \to S_\alpha$ have lisse cohomology sheaves on $S_\alpha$ and commute with arbitrary base change $t \in S_\alpha$.
+
+Taking $D(s) := \max_{1\le\alpha\le M} D_\alpha$ and $C(s)$ to be the maximum over $\alpha \in \{1,\dots,M\}$ and $i \ge 0$ of the fiber ranks of $R^i f_{\alpha,!}(\cH_\alpha\otimes\cH_\alpha^\vee)$ and $R^i f_{\alpha,!}(\cH_\alpha^{\otimes 4})$ yields constants depending only on $s$.  For any $t_P \in S_\alpha(E)$, density of $\mathcal{V}_{\alpha,t_P}$ implies that at least one generator of $\mathcal{I}(Z_\alpha)$ specializes to a nonzero polynomial of degree at most $D(s)$ vanishing on $\A^2_{u,w}\setminus V_{t_P}$; a nonzero bivariate polynomial of degree at most $D(s)$ has at most $D(s)q_P$ zeros in $E^2$, proving~\eqref{eq:badlocus}.  Part~\textup{(ii)} is immediate from~\eqref{eq:badlocus} and $|E^2| = q_P^2$, and part~\textup{(iii)} follows from the constancy of Betti numbers on each stratum $S_\alpha$.
+\end{proof}
+
+\subsection{Geometric irreducibility and arithmetic self-duality}
+\label{sec:irreducibility}
+
+\begin{proposition}[Non-circular irreducibility and self-duality]
+\label{prop:irred}
+The sheaf $\cH_{t_P}$ is geometrically irreducible and arithmetically self-dual, and its generic rank satisfies
+\begin{equation}
+\label{eq:rank-lower}
+N := \rank(\cH_{t_P}) \;=\; \dim H^1_c(U,\cF_{u,v}) \;\ge\; 2(2s-1) .
+\end{equation}
+In particular $N \ge 6$ for every $s \ge 2$.  Moreover, if $G_{\mathrm{geom}}(\cH_{t_P})$ is finite, then $G_{\mathrm{arith}}(\cH_{t_P})$ is also finite.
+\end{proposition}
+
+\begin{proof}
+We establish geometric irreducibility \emph{first}, without assuming self-duality.  Because $\cH_{t_P}$ is lisse and pure of weight~$0$ on $V_{t_P}$ (by Proposition~\ref{prop:purity} and the Tate twist $(1)$ in $\cG_{t_P}$), the tensor product $\cH_{t_P}\otimes\cH_{t_P}^\vee$ is lisse and pure of weight~$0$ on $V_{t_P}$, and $\cH_{t_P}$ is geometrically semisimple by Deligne's Weil~II~\cite{Deligne1980WeilII}.  For every integer $n \ge 1$ let $E_n = \F_{q_P^n}$ and write $t_{\cH,n}(u,w) := \Tr(\Frob_{E_n,(u,w)} \mid \cH_{t_P})$.  On $V_{t_P}(E_n) \setminus \cE_{\bfh,P}(E_n)$ one has $|t_{\cH,n}(u,w)| = |W_{E_n}(u,w)|/q_P^n$.  By exact two-dimensional Parseval on $E_n^2$,
+\[
+\frac{1}{q_P^{2n}} \sum_{(u,w) \in E_n^2} \left|\frac{W_{E_n}(u,w)}{q_P^n}\right|^2 \;=\; 1 - \frac{2s}{q_P^n} .
+\]
+By Theorem~\ref{thm:linfty}, Proposition~\ref{prop:purity} and Proposition~\ref{prop:strat}, the complement of $V_{t_P}(E_n)\setminus\cE_{\bfh,P}(E_n)$ in $E_n^2$ has cardinality at most $(D(s) + 6s)q_P^n$, and on every point of $E_n^2$ we have $|W_{E_n}/q_P^n| \le M_{2s}$ (and $|t_{\cH,n}| \le N \le M_{2s}$ on $V_{t_P}(E_n)$ by punctual purity of weight~$0$).  Removing this bad locus therefore changes the normalized sum by $O_s(q_P^{-n})$, giving
+\[
+\frac{1}{q_P^{2n}} \sum_{(u,w) \in V_{t_P}(E_n)} |t_{\cH,n}(u,w)|^2 \;=\; 1 + O_s(q_P^{-n}) .
+\]
+On the other hand, Grothendieck--Lefschetz applied to $\cH_{t_P}\otimes\cH_{t_P}^\vee$ on $V_{t_P}$, together with Weil~II (which bounds the weights of $H^i_c(V_{t_P},\cH_{t_P}\otimes\cH_{t_P}^\vee)$ by~$i$ for $i \le 3$) and the uniform Betti bound of Proposition~\ref{prop:strat}\textup{(iii)}, yields
+\[
+\frac{1}{q_P^{2n}} \sum_{(u,w) \in V_{t_P}(E_n)} |t_{\cH,n}(u,w)|^2
+\;=\; \Tr\Bigl(\Frob_E^n \mid H^4_c\bigl(V_{t_P},\cH_{t_P}\otimes\cH_{t_P}^\vee\bigr)(2)\Bigr) + O_s(q_P^{-n/2}) .
+\]
+Let $\alpha_1,\dots,\alpha_d$ be the eigenvalues of $\Frob_E$ on $H^4_c(V_{t_P},\cH_{t_P}\otimes\cH_{t_P}^\vee)(2) \cong \End_{G_{\mathrm{geom}}}(\cH_{t_P})$; all $\alpha_j$ have modulus~$1$ by purity.  Comparing the two formulas gives $\sum_{j=1}^d \alpha_j^n \to 1$ as $n \to \infty$.  For any unit-modulus candidate $\beta \in S^1$, the Ces\`aro average
+\[
+m(\beta) \;:=\; \lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} \overline{\beta}^{\,n} \sum_{j=1}^{d} \alpha_j^n
+\]
+equals the multiplicity of $\beta$ among $\{\alpha_1,\dots,\alpha_d\}$.  Since $\sum_{j=1}^d \alpha_j^n \to 1$, we have $m(1) = 1$ and $m(\beta) = 0$ for every $\beta \in S^1\setminus\{1\}$.  Hence $d = \sum_{\beta} m(\beta) = 1$, i.e.
+\[
+\dim\End_{G_{\mathrm{geom}}}(\cH_{t_P}) \;=\; 1,
+\]
+which, together with geometric semisimplicity, proves that $\cH_{t_P}$ is geometrically irreducible.
+
+We now deduce arithmetic self-duality.  Because $\cH_{t_P}$ is geometrically irreducible, it is arithmetically irreducible (hence semisimple), and its Frobenius traces $t_{\cH,n}(u,w) \in \R$ are real at all closed points of $V_{t_P}$ (since $\psi$ and $\chi_{P,\bfh}$ are real-valued in characteristic~$2$).  Thus $\cH_{t_P}$ and $\cH_{t_P}^\vee$ are semisimple lisse sheaves with identical Frobenius traces at every closed point, so Chebotarev's density theorem gives $\cH_{t_P} \cong \cH_{t_P}^\vee$ arithmetically.
+
+For the rank bound~\eqref{eq:rank-lower}, Grothendieck--Ogg--Shafarevich applied in Theorem~\ref{thm:linfty} at a generic point $(u,w) \in V_{t_P}\setminus\cE_{\bfh,P}$ with $z \ge 0$ gives $N = \dim H^1_c(U,\cF_{u,v}) \ge 2(2s-1)$.
+
+Finally, suppose $K := G_{\mathrm{geom}}(\cH_{t_P})$ is finite.  Because $K \triangleleft G_{\mathrm{arith}}$ is normal, $G_{\mathrm{arith}}$ acts on the finite group $K$ by conjugation, so the centralizer $C := C_{G_{\mathrm{arith}}}(K)$ has finite index in $G_{\mathrm{arith}}$.  By geometric irreducibility and Schur's lemma, every element of $C$ acts on $\cH_{t_P}$ as a scalar $\lambda I$; arithmetic self-duality preserves a nondegenerate bilinear form on $\cH_{t_P}$, forcing $\lambda^2 = 1$, i.e.\ $C \subset \{\pm I\}$.  Hence $G_{\mathrm{arith}}$ is finite.
+\end{proof}
+
+\subsection{Exact three-diagonal-plane identity, fourth moments and pinches}
+\label{sec:fourthmoment}
+
+\begin{proposition}[Exact three-diagonal-plane identity]
+\label{prop:diag}
+Let $|S| = q_P(q_P - 2s)$.  In $H_4 = \{p_1+p_2+p_3+p_4 = 0\} \subset (E^2)^4$, the complement of the pairwise-distinct locus is $D_{12}\cup D_{13}\cup D_{14}$ and all pairwise intersections equal $D_{\mathrm{all}} = \{p_1=p_2=p_3=p_4\}$.  Consequently
+\begin{equation}
+\label{eq:diag}
+\Diag(P,\bfh)
+\;=\; \frac{3|S|^2 - 2|S|}{q_P^4}
+\;=\; 3\Bigl(1 - \frac{2s}{q_P}\Bigr)^2 - \frac{2}{q_P^2}\Bigl(1 - \frac{2s}{q_P}\Bigr) .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In characteristic~$2$, $p_1+p_2+p_3+p_4 = 0$ implies that any equality $p_i = p_j$ forces the complementary pair to be equal, which gives the stated union of three diagonal planes.  Inclusion--exclusion with $|D_{ij}| = |S|^2$ and $|D_{\mathrm{all}}| = |S|$ gives $3|S|^2 - 2|S|$, and dividing by $q_P^4$ gives~\eqref{eq:diag}.
+\end{proof}
+
+\begin{proposition}[Uniform fourth-moment expansion]
+\label{prop:fourthmoment}
+There is a constant $C(s)$, independent of $q$ and $P$, such that for every $P \nmid \Delta(\bfh)$,
+\begin{equation}
+\label{eq:fourthmoment}
+\E_{u,v}\bigl[g_{P,\bfh}(u,v)^4\bigr]
+\;=\; \tau_4(P,\bfh) + O_s\bigl(q_P^{-1/2}\bigr),
+\qquad
+\tau_4(P,\bfh) := \Tr\Bigl(\Frob_E \mid \End_{G_{\mathrm{geom}}}(\cH_{t_P}\otimes\cH_{t_P})\Bigr) .
+\end{equation}
+Moreover $\tau_4(P,\bfh) \ge 1$, and $\tau_4(P,\bfh) = 1$ implies that $G_{\mathrm{geom}}(\cH_{t_P})$ is finite and that $t_{\cH}(u,w) \in \{\pm 1\}$ for every $(u,w) \in V_{t_P}(E)$.
+\end{proposition}
+
+\begin{proof}
+Apply Grothendieck--Lefschetz, Deligne's constructibility theorem~\cite{Extra_SGA4halfCohomologieEtale} and Weil~II~\cite{Deligne1980WeilII} directly to $H^i_c(V_{t_P},\cH_{t_P}^{\otimes 4})$, which supplies the \emph{full} fourth moment on $V_{t_P}(E)$: the lower groups $H^i_c$ ($i \le 3$) are mixed of weights at most~$i$ and contribute $O_s(q_P^{-1/2})$ by the uniform Betti bound of Proposition~\ref{prop:strat}\textup{(iii)}, while $H^4_c(V_{t_P},\cH_{t_P}^{\otimes 4})(2) \cong \End_{G_{\mathrm{geom}}}(\cH_{t_P}\otimes\cH_{t_P})$ (using arithmetic self-duality $\cH_{t_P} \cong \cH_{t_P}^\vee$ from Proposition~\ref{prop:irred}) contributes $\tau_4(P,\bfh)$.  The complement of $V_{t_P}(E)\setminus\cE_{\bfh,P}(E)$ in $E^2$ has size at most $(D(s)+6s)q_P$ and contributes at most $(D(s)+6s)M_{2s}^4 q_P^{-1} = O_s(q_P^{-1})$ by Theorem~\ref{thm:linfty}, Proposition~\ref{prop:purity} and~\eqref{eq:badlocus}.  This proves~\eqref{eq:fourthmoment}.  In the Parseval decomposition $\E[g^4] = \Diag(P,\bfh) + \Sigma_{\mathrm{off}}$ of Proposition~\ref{prop:diag}, the off-diagonal sum $\Sigma_{\mathrm{off}}$ is then obtained by subtracting the explicit diagonal contribution $\Diag(P,\bfh)$ from the full fourth moment.
+
+To identify $\tau_4(P,\bfh)$ with the compact-coset integral $\tau_4(K,f)$ of Theorem~\ref{thm:cartan}, fix an isomorphism $\iota \colon \overline{\Q}_\ell \xrightarrow{\sim} \C$.  By Proposition~\ref{prop:irred}, $\cH_{t_P}$ is pure of weight~$0$, geometrically irreducible, and arithmetically self-dual ($\cH_{t_P} \cong \cH_{t_P}^\vee$), so $G_{\mathrm{arith}}(\C) \subset \GL_N(\C)$ preserves a nondegenerate bilinear form ($O(N,\C)$ or $\Sp(N,\C)$) and is reductive, with $\Tr(g) = \Tr(g^{-1})$ for every $g \in G_{\mathrm{arith}}(\C)$.  Choosing a maximal compact subgroup $K_{\mathrm{arith}} \subset G_{\mathrm{arith}}(\C)$ (conjugate into $U(N)$) and setting $K := K_{\mathrm{arith}} \cap G_{\mathrm{geom}}(\C)$ (which is Zariski-dense in $G_{\mathrm{geom}}(\C)$, irreducible on $\C^N$, and infinite if and only if $G_{\mathrm{geom}}(\cH_{t_P})$ is infinite), the coset $\Frob_E G_{\mathrm{geom}}(\C)$ meets $K_{\mathrm{arith}}$ in a coset $fK \subset K_{\mathrm{arith}} \subset U(N)$ normalizing $K$.  Since every $g \in fK$ lies in both $U(N)$ and $G_{\mathrm{arith}}(\C)$, we have $\overline{\Tr(g)} = \Tr(g^*) = \Tr(g^{-1}) = \Tr(g)$, so $\Tr(g) \in \R$ for all $g \in fK$.  Moreover $G_{\mathrm{geom}}(\C)$ and $K$ have the same invariants in every tensor power of $\C^N$, and $\Frob_E$ acts identically to $f$ on $\End_{G_{\mathrm{geom}}}((\C^N)^{\otimes 2}) = ((\C^N)^{\otimes 2}\otimes((\C^N)^\vee)^{\otimes 2})^K$, so Peter--Weyl gives $\tau_4(P,\bfh) = \int_K |\Tr(fk)|^4\,d\mu_K(k) = \tau_4(K,f)$.  In particular Theorem~\ref{thm:cartan} applies whenever $G_{\mathrm{geom}}(\cH_{t_P})$ is infinite, giving $\tau_4(P,\bfh) \ge 2$.
+
+Non-negativity of $\tau_4 - 1$ follows by decomposing $\cH_{t_P}\otimes\cH_{t_P} = \mathbf{1}\oplus\bigoplus_\alpha W_\alpha\otimes M_\alpha$ under $G_{\mathrm{geom}}$, which gives
+\[
+\tau_4(P,\bfh)
+\;=\; 1 + \sum_{\substack{\alpha \\ \Frob_E(W_\alpha)\cong W_\alpha}}
+\bigl|\Tr(\Frob_E\mid M_\alpha)\bigr|^2
+\;\ge\; 1 .
+\]
+If $\tau_4 = 1$, Cauchy--Schwarz on $G_{\mathrm{geom}}$ forces $\Tr(\Frob_E g) \in \{\pm 1\}$ for all $g$; continuity then makes $\Tr(\Frob_E h)$ constant on the identity component, so the orthogonal projection onto $V^{K^\circ}$ is nonzero, and Clifford's theorem forces $K^\circ = \{I\}$.  Hence $G_{\mathrm{geom}}$ is finite, Proposition~\ref{prop:irred} makes $G_{\mathrm{arith}}$ finite, and the traces lie in $\{\pm 1\}$.
+\end{proof}
+
+\begin{proposition}[Fourth- and sixth-moment $L^1$ pinches]
+\label{prop:pinch}
+Let $X$ be a finite nonempty set, let $M \ge 0$ and let $g \colon X \to [0,M]$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The pointwise identity
+\[
+(M+1)^2(t-1)^2 - (t^2-1)^2 \;=\; (t-1)^2(M-t)(t+M+2) \;\ge\; 0
+\]
+gives
+\begin{equation}
+\label{eq:pinch-exact}
+\bigl(\E[g^4]-1\bigr) + \bigl((M+1)^2+2\bigr)\bigl(1-\E[g^2]\bigr)
+\;\le\; 2(M+1)^2\bigl(1-\E[g]\bigr) .
+\end{equation}
+Consequently, whenever $\E[g^2] \le 1$,
+\begin{equation}
+\label{eq:pinch}
+\E[g] \;\le\; 1 - \frac{\E[g^4]-1}{2(M+1)^2} .
+\end{equation}
+\item For every $r > 0$ the quartic
+\[
+Q_r(t) := (t-r)^2(M-t)(t+M+2r)
+\]
+is nonnegative on $[0,M]$ and yields the sharp parametric bound
+\begin{equation}
+\label{eq:chebyshev}
+\E[g] \;\le\; \frac{(M^2 + 2rM + 3r^2)\E[g^2] + r^2M(M+2r) - \E[g^4]}{2r(M+r)^2} .
+\end{equation}
+At $r = 1$ this is exactly~\eqref{eq:pinch-exact}.
+\item With no $L^\infty$ hypothesis (i.e.\ for any $g \colon X \to [0,\infty)$) satisfying $\E[g^2] \le 1$, if $g \equiv 1$ then $\E[g] = 1$, and otherwise $\E[g^6] - \E[g^4] - \E[g^2] + 1 > 0$ and
+\begin{equation}
+\label{eq:sixth}
+\E[g] \;\le\; 1 - \frac{\bigl(\E[g^4] - 2\E[g^2] + 1\bigr)^2}{4\bigl(\E[g^6] - \E[g^4] - \E[g^2] + 1\bigr)} .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~\textup{(i)} is the displayed factorization followed by taking expectations and rearranging; note that the coefficient of $1-\E[g^2]$ is $+((M+1)^2+2) > 0$, so $\E[g^2] < 1$ strictly strengthens the pinch.  Part~\textup{(ii)} is the truncated moment problem for the Chebyshev system $\{1,t,t^2,t^4\}$ on $[0,M]$; the extremal certificate has a double root at $t = r$ and a simple root at $t = M$, and expanding $Q_r$ gives~\eqref{eq:chebyshev}.
+For part~\textup{(iii)}, the case $g \equiv 1$ is trivial.  If $g \not\equiv 1$, then $\E[(g^2+1)(g^2-1)^2] = \E[g^6] - \E[g^4] - \E[g^2] + 1 > 0$.  Applying Cauchy--Schwarz to $(g^2-1)^2 = |g-1|\cdot(g+1)|g^2-1|$, using $(g+1)^2 \le 2(g^2+1)$ and the hypothesis $\E[g^2] \le 1$ (which gives $\E[(g-1)^2] = \E[g^2] - 2\E[g] + 1 \le 2(1-\E[g])$), we obtain
+\[
+\bigl(\E[g^4] - 2\E[g^2] + 1\bigr)^2
+\;\le\; \E[(g-1)^2]\cdot 2\E\bigl[(g^2+1)(g^2-1)^2\bigr]
+\;\le\; 4(1 - \E[g])\bigl(\E[g^6] - \E[g^4] - \E[g^2] + 1\bigr),
+\]
+and dividing by the positive denominator yields~\eqref{eq:sixth}.
+\end{proof}
+
+\subsection{The hole-perturbation lemma}
+\label{sec:hole}
+
+\begin{proposition}[Exact Parseval hole-perturbation]
+\label{prop:hole}
+Let $I \subset \{1,\dots,L\}$ have even size $|I| = 2s \ge 2$ and let $J = \{1,\dots,L\}\setminus I$.  Let $\chi_{P,I;\bfh}$ be the local character of
+\[
+\Bigl(\prod_{j \in I}\mu(F+h_j^2)\Bigr)\Bigl(\prod_{\ell \in J}\mu^2(F+h_\ell^2)\Bigr)
+\]
+at $P \nmid \Delta(\bfh)$, and let $\chi_{P,I}$ be the corresponding unholed character for $\prod_{j \in I}\mu(F+h_j^2)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $A_I(\eta_\ell) \neq 0$ for every $\ell \in J$, then Dickson's theorem on the degree-$3$ fiber sum gives $|I_{0,w}(\eta_\ell)| \le 2\sqrt{q_P}$, and hence
+\begin{equation}
+\label{eq:hole-linf}
+\bigl|g_{P,I;\bfh}(u,v) - g_{P,I}(u,v)\bigr|
+\;\le\; \frac{2|J|}{\sqrt{q_P}}
+\qquad\text{for every }(u,v)\in E^2 .
+\end{equation}
+\item In every case (with no hypothesis on $A_I(\eta_\ell)$),
+\begin{equation}
+\label{eq:hole-l2}
+\bigl\|g_{P,I;\bfh} - g_{P,I}\bigr\|_{L^1(E^2)}
+\;\le\; \bigl\|g_{P,I;\bfh} - g_{P,I}\bigr\|_{L^2(E^2)}
+\;\le\; \sqrt{\frac{|J|}{q_P}} ,
+\end{equation}
+where the $L^1$ and $L^2$ norms are normalized by $|E^2| = q_P^2$.
+\item Always $\|g_{P,I;\bfh}\|_\infty \le M_{2s} + |J|$ and $\E[g_{P,I;\bfh}^4] = \E[g_{P,I}^4] + O_L(q_P^{-1/2})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $P \nmid \Delta(\bfh)$, the $\eta_\ell$ ($\ell \in J$) are pairwise distinct and disjoint from $\{\eta_j : j \in I\}$, so $\chi_{P,I;\bfh}$ and $\chi_{P,I}$ agree on $E^2$ except on the $|J|$ deleted lines $\{a + \sigma^2 b = \eta_\ell : \ell \in J\}$, where $\chi_{P,I;\bfh}$ vanishes and $|\chi_{P,I}| = 1$.
+
+For part~\textup{(i)}, the signed normalized difference is $\Delta_{\mathrm{sig}}(u,w) = q_P^{-1}\sum_{\ell \in J} I_{0,w}(\eta_\ell)\psi(u\eta_\ell)$.  When $A_I(\eta_\ell) \neq 0$, the fiber sum $I_{0,w}(\eta_\ell)$ is a nondegenerate cubic exponential sum over $E$, so $|I_{0,w}(\eta_\ell)| \le 2\sqrt{q_P}$ by Dickson's/Weil's bound, giving~\eqref{eq:hole-linf}.
+
+For part~\textup{(ii)}, apply full two-dimensional Parseval directly to $\chi_{P,I;\bfh} - \chi_{P,I}$ on $E^2$: since the difference is supported on the $|J|q_P$ points of the $|J|$ deleted lines and has modulus~$1$ at each such point,
+\[
+\|\Delta_{\mathrm{sig}}\|_{L^2(E^2)}^2
+\;=\; \frac{1}{q_P^2}\sum_{(a,b)\in E^2}\bigl|\chi_{P,I;\bfh}(a,b) - \chi_{P,I}(a,b)\bigr|^2
+\;=\; \frac{|J|\,q_P}{q_P^2}
+\;=\; \frac{|J|}{q_P} .
+\]
+By the reverse triangle inequality $\bigl||z_1| - |z_2|\bigr| \le |z_1 - z_2|$ and Cauchy--Schwarz, $\|g_{P,I;\bfh} - g_{P,I}\|_{L^1} \le \|g_{P,I;\bfh} - g_{P,I}\|_{L^2} \le \|\Delta_{\mathrm{sig}}\|_{L^2} = \sqrt{|J|/q_P}$, proving~\eqref{eq:hole-l2}.
+
+For part~\textup{(iii)}, the trivial bound $|I_{0,w}(\eta_\ell)| \le q_P$ gives $|\Delta_{\mathrm{sig}}(u,w)| \le |J|$ and hence $\|g_{P,I;\bfh}\|_\infty \le M_{2s} + |J|$.  Then $|g_{P,I;\bfh}^4 - g_{P,I}^4| \le 4(M_{2s}+|J|)^3|g_{P,I;\bfh} - g_{P,I}|$, so taking expectations and applying~\eqref{eq:hole-l2} yields $\E[g_{P,I;\bfh}^4] = \E[g_{P,I}^4] + O_L(q_P^{-1/2})$.
+\end{proof}
+
+\begin{remark}
+\label{rem:hole-constant}
+The exact constant~$1$ in~\eqref{eq:hole-l2} comes directly from full two-dimensional Parseval on the $|J|q_P$ deleted points and holds unconditionally, even when $A_I(\eta_\ell) = 0$ (where the fiber sum $I_{0,w}(\eta_\ell)$ can reach $q_P$).  In Theorems~\ref{thm:main4pt}, \ref{thm:puresquare} and~\ref{thm:witness} one has $J = \varnothing$, so no hole perturbation enters.  For the holed correlations of Corollary~\ref{cor:evenmoments}, the $O_L(q_P^{-1/2})$ perturbation in~\eqref{eq:hole-l2} is absorbed by the unholed $L^1$ gap $1 - c_P > 0$ for all sufficiently large $q_P$, while part~\textup{(iii)} supplies the uniform $L^\infty$ budget $M_{2s} + |J|$.
+\end{remark}
+
+\section{The universal Cartan--coset fourth-moment gap}
+\label{sec:cartan}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cartan}]
+Let $K^\circ$ be the identity component of $K$.  Since $K$ is infinite, compact and acts faithfully and irreducibly, $\dim K^\circ \ge 1$.  By Clifford's theorem,
+\[
+V\big|_{K^\circ} \;=\; \bigoplus_{i=1}^{m} V_i,
+\qquad V_i \cong W_i\otimes M_i,
+\]
+where the $W_i$ are pairwise non-isomorphic irreducible representations of $K^\circ$, the $V_i$ are permuted transitively by $K/K^\circ$, and every $W_i$ is nontrivial.
+
+Fix $g = fk \in fK$ and let $\Fix(g) \subset \{1,\dots,m\}$ be the set of components stabilized by $g$.  Schur's lemma gives $g|_{V_i} = \phi_i(g)\otimes B_i(g)$ with $\phi_i(g) \in U(W_i)$ and $B_i(g) \in U(M_i)$.  Put $c_i(g) := \Tr_{M_i}(B_i(g))$.  Then for all $h \in K^\circ$,
+\[
+F_g(h) := \Tr_V(gh) \;=\; \sum_{i \in \Fix(g)} c_i(g)\,\chi_i^g(h) \;\in\; \R .
+\]
+By Schur orthogonality of matrix coefficients of pairwise non-isomorphic irreducibles,
+\[
+\|\chi_i^g\|_{L^2(K^\circ)}^2 \;=\; 1,
+\qquad
+\sigma_2(g) := \int_{K^\circ}F_g(h)^2\,dh
+\;=\; \sum_{i \in \Fix(g)}|c_i(g)|^2 .
+\]
+
+Choose a positive-definite inner product on $\Lie(K^\circ)$ invariant under the compact group $\overline{\langle K, f\rangle}$ (averaging over $K$ and over the compact abelian closure of $\langle f\rangle$ in $N_{U(N)}(K)/K$), restrict it to a maximal torus $\mathfrak{t}$, and dualize to an inner product on $i\mathfrak{t}^*$.  Because all maximal tori are conjugate and $K$ permutes the $W_i$ transitively, every $W_i$ has the same maximal weight norm $R > 0$.  Strict Euclidean convexity implies that the weights of $W_i$ of norm $R$ are exactly the Weyl orbit of the highest weight $\Lambda_i$, each with multiplicity one, and that these orbits are disjoint for $i \neq j$.  In $W_j\otimes W_k$ every weight has norm at most $2R$, with equality only when $j = k$ and both weights are the same maximal-norm weight.  Hence the Cartan component
+\[
+W_{2\Lambda_i} \subset W_i\otimes W_i
+\]
+has multiplicity one in $W_i\otimes W_i$ and multiplicity zero in every $W_j\otimes W_k$ with $(j,k) \neq (i,i)$; moreover $W_{2\Lambda_i} \not\cong \mathbf{1}$ because $\|2\Lambda_i\| = 2R > 0$.
+
+Because $\phi_i(g)\otimes\phi_i(g)$ intertwines $\rho_i\otimes\rho_i$ with its $g$-conjugate and $g$ induces an isometry of $i\mathfrak{t}^*$ preserving the maximal-norm sphere, $\phi_i(g)\otimes\phi_i(g)$ preserves $W_{2\Lambda_i}$ as a unitary operator $\Phi_i(g)$.  The orthogonal projection of $F_g(h)^2$ onto the $W_{2\Lambda_i}$-isotypic component therefore has $L^2(K^\circ)$-norm squared exactly $|c_i(g)|^4$.  Since $F_g$ is real, the projection of $F_g^2$ onto $\mathbf{1}$ is $\sigma_2(g)$.  Peter--Weyl orthogonality of $\{\mathbf{1}\}\cup\{W_{2\Lambda_i} : i \in \Fix(g)\}$ and Cauchy--Schwarz give
+\[
+\sigma_4(g) := \int_{K^\circ}F_g(h)^4\,dh
+\;\ge\; \sigma_2(g)^2 + \sum_{i\in\Fix(g)}|c_i(g)|^4 .
+\]
+
+Now average over the finite quotient $Q = K/K^\circ$.  Because $K$ permutes the isotypic components transitively, on every fixed arithmetic coset
+\[
+\E_g|\Fix(g)| \;=\; 1 ,
+\qquad
+\E_g\sum_i a_i(g) \;=\; 1,
+\qquad a_i(g) := |c_i(g)|^2 .
+\]
+Therefore Cauchy--Schwarz in the form
+\[
+\E_g\sum_i a_i(g)^2
+\;\ge\;
+\frac{\bigl(\E_g\sum_i a_i(g)\bigr)^2}{\E_g|\Fix(g)|}
+\]
+gives $\E_g\sum_i a_i(g)^2 \ge 1$, while the constant projection contributes $\E_g\sigma_2(g)^2 \ge (\E_g\sigma_2(g))^2 = 1$.  Adding,
+\[
+\tau_4(K,f) \;=\; \E_Q\bigl[\sigma_4(fk)\bigr]
+\;\ge\; \E_Q\bigl[\sigma_2(fk)^2\bigr] + \E_Q\sum_i a_i(fk)^2
+\;\ge\; 2 .
+\]
+Sharpness on $\SU(2)$ and on the odd coset $O(4)\setminus\SO(4)$ follows because there $m = 1$ and both inequalities are equalities.  The value $3/2$ quoted for $O(2)$ is the ratio on a single $\SO(2)$-fiber and is not an arithmetic coset value.
+\end{proof}
+
+\begin{remark}
+\label{rem:cartan-semisimple}
+If $K^\circ$ is semisimple then every nontrivial irreducible $W_i$ has dimension at least~$2$, so $m \le N/2$.  For the sheaves of Section~\ref{sec:core}, Deligne's Weil~II Corollary~1.3.9~\cite{Deligne1980WeilII} gives semisimplicity of the geometric monodromy identity component, so the classical bound $\tau_4 \ge 1 + 2/N$ of the preliminary note is recovered a fortiori.  The strengthened inequality~\eqref{eq:tau4-two} does not require semisimplicity.
+\end{remark}
+
+\section{Route 1A: $2$-adic congruences, the base-$4$ automaton and \texorpdfstring{$\rho=1$}{rho = 1}}
+\label{sec:route1a}
+
+\subsection{Exact characteristic-$2$ cubic sums}
+\label{sec:cubicsums}
+
+\begin{lemma}[Exact $2$-adic valuations of characteristic-$2$ cubic sums]
+\label{lem:cubic}
+Let $E = \F_{2^d}$ with $d \ge 2$, let $a \in E^\times$, $b \in E$, and put
+\[
+S_3(a,b) \;:=\; \sum_{y \in E}\psi(ay^3 + by).
+\]
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $d = 2m+1$ is odd, then $\gcd(3,2^d-1) = 1$, $a^{-1/3} \in E^\times$ exists, and
+\[
+S_3(a,b) \;=\;
+\begin{cases}
+\pm 2^{m+1} & \text{if } \Tr_E(1 + b a^{-1/3}) = 0,\\
+0 & \text{if } \Tr_E(1 + b a^{-1/3}) = 1 .
+\end{cases}
+\]
+\item If $d = 2m$ is even, then $3 \mid 2^d-1$, and
+\begin{itemize}
+\item if $a \notin (E^\times)^3$ then $S_3(a,b) \in \{+2^m,-2^m\}$ for every $b \in E$;
+\item if $a \in (E^\times)^3$ then $S_3(a,b) \in \{0,+2^{m+1},-2^{m+1}\}$;
+\item at $b = 0$ one has the exact identity
+\begin{equation}
+\label{eq:S3-b0}
+S_3(a,0) \;=\; -(-2)^m\bigl(\chi_3(a) + \overline{\chi_3}(a)\bigr) .
+\end{equation}
+\end{itemize}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Polarizing,
+\[
+S_3(a,b)^2
+\;=\; \sum_{t \in E}\psi(at^3+bt)\sum_{y\in E}\psi\bigl(((at)^{1/2} + at^2)y\bigr).
+\]
+The inner sum equals $2^d$ exactly when $t = 0$ or $at^3 = 1$, and is $0$ otherwise.
+
+For odd $d = 2m+1$ the equation $at^3 = 1$ has the unique root $t = a^{-1/3}$, so
+\[
+S_3(a,b)^2 \;=\; 2^d\bigl(1 + \psi(1 + ba^{-1/3})\bigr) \;\in\; \{0,2^{2m+2}\},
+\]
+which gives part~\textup{(i)}.
+
+For even $d = 2m$, if $a \notin (E^\times)^3$ the equation $at^3 = 1$ has no root and $S_3(a,b)^2 = 2^{2m}$.  If $a \in (E^\times)^3$, the three roots $t_1,t_2,t_3$ satisfy $t_1+t_2+t_3 = 0$ and $\psi(1) = (-1)^{2m} = 1$, so $\prod_{j=1}^3\psi(bt_j) = 1$ and $1 + \sum_{j=1}^3\psi(bt_j) \in \{0,4\}$; hence $S_3(a,b)^2 \in \{0,2^{2m+2}\}$.
+
+For the sign in~\eqref{eq:S3-b0}, the base case $d = 2$ is the cubic Gauss sum over $\Ffour$, which equals $2$ in the normalization used here; the general even degree then follows from the Hasse--Davenport lift $g(\chi; \F_{q^n}) = (-1)^{n-1}g(\chi;\F_q)^n$, which supplies the factor $(-1)^m$ in $(-2)^m$.
+\end{proof}
+
+\subsection{Exact $2$-adic Walsh congruences}
+\label{sec:walsh-congruences}
+
+\begin{proposition}[Exact $2$-adic Walsh congruences]
+\label{prop:walsh2adic}
+Let $d = \deg_{\Ftwo}P = r\deg P$ and assume $d \ge 3$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $d = 2m+1$ is odd, then for every $(u,w) \in E^2$,
+\begin{equation}
+\label{eq:congr-odd}
+W(u,w) \;\equiv\; 2^{m+1}\Bigl(c_0 + \Tr_E\bigl(w\,S_{-1/3}(A;E)\bigr)\Bigr)
+\pmod{2^{m+2}},
+\qquad
+S_{-1/3}(A;E) := \sum_{x \in U(E)}A(x)^{-1/3} \in E .
+\end{equation}
+The constant $c_0$ may depend on $\bfbeta$, whereas the coefficient $S_{-1/3}(A;E)$ of $w$ is independent of $\bfbeta$.  Whenever $S_{-1/3}(A;E) \neq 0$, exactly half of all $(u,w) \in E^2$ satisfy $v_2(W(u,w)) = m+1 < 2m+1 = v_2(q_P)$.
+\item If $d = 2m$ is even with $d \ge 4$, define
+\[
+N_{\mathrm{nc}}(A;E) := \#\{x \in U(E) : A(x) \notin (E^\times)^3\},
+\qquad
+X_{\mathrm{nc}}(A;E) := \sum_{\substack{x \in U(E)\\ A(x)\notin (E^\times)^3}} x .
+\]
+Then for every $(u,w) \in E^2$,
+\begin{equation}
+\label{eq:congr-even}
+W(u,w) \;\equiv\; 2^m N_{\mathrm{nc}}(A;E) \pmod{2^{m+1}},
+\end{equation}
+and whenever $N_{\mathrm{nc}}(A;E)$ is even,
+\begin{equation}
+\label{eq:congr-even2}
+\frac{W(u,w) - W(0,w)}{2^{m+1}}
+\;\equiv\; \Tr_E\bigl(u\,X_{\mathrm{nc}}(A;E)\bigr) \pmod 2 .
+\end{equation}
+Hence if $N_{\mathrm{nc}}$ is odd then all $q_P^2$ points $(u,w)$ satisfy $v_2(W) = m < 2m$, and if $N_{\mathrm{nc}}$ is even but $X_{\mathrm{nc}} \neq 0$ then exactly half of them satisfy $v_2(W) = m+1 < 2m$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $x \in Z(A)(E)$ the cubic term vanishes and the fiber sum is $0$ or $\pm 2^d$.  These contributions vanish modulo $2^{m+2}$ when $d = 2m+1 \ge 3$, because $2m+1 \ge m+2$ is equivalent to $m \ge 1$; and they vanish modulo $2^{m+2}$ when $d = 2m \ge 4$, because $2m \ge m+2$ is equivalent to $m \ge 2$.  These are exactly the two modulus conditions in the statement.
+
+For odd $d = 2m+1$, Lemma~\ref{lem:cubic}\textup{(i)} gives
+\[
+I_{0,w}(x) \;\equiv\; 2^{m+1}\bigl(1 + \Tr_E(1 + L_w(x)A(x)^{-1/3})\bigr) \pmod{2^{m+2}} .
+\]
+Since $\psi(ux) \equiv 1 \pmod 2$ and $L_w(x) = w + B(x)^{1/2} + C_0(x)$ is affine in $w$, summing over $x \in U(E)$ isolates the linear coefficient $S_{-1/3}(A;E)$, which is independent of $\bfbeta$ because $A = D^{-2}A_0$ depends only on $\bfeta$; the remaining constant $c_0$ may depend on $\bfbeta$ through $B$ and $C_0$.
+
+For even $d = 2m$, Lemma~\ref{lem:cubic}\textup{(ii)} shows $I_{0,w}(x) \equiv 0 \pmod{2^{m+1}}$ when $A(x) \in (E^\times)^3$ and $I_{0,w}(x) = s_w(x)2^m$ with $s_w(x) \in \{\pm 1\}$ otherwise.  Using the exact integer identity $\psi(ux) = 1 - 2\Tr_E(ux)$ and reducing modulo $2^{m+1}$ gives~\eqref{eq:congr-even}.  Subtracting $W(0,w)$ kills every cube term modulo $2^{m+2}$ and leaves
+\[
+\sum_{A(x)\notin (E^\times)^3}\bigl(-2^{m+1}s_w(x)\Tr_E(ux)\bigr)
+\;\equiv\; 2^{m+1}\Tr_E\bigl(uX_{\mathrm{nc}}(A;E)\bigr) \pmod{2^{m+2}},
+\]
+which is~\eqref{eq:congr-even2}.
+\end{proof}
+
+\subsection{The base-$4$ digit automaton}
+\label{sec:base4}
+
+\begin{proposition}[Exact base-$4$ digit automaton]
+\label{prop:base4}
+Let $s = 2$, let $P \nmid \Delta(\bfh)e_1(\bfh)J_4(\bfh)$ have even absolute degree $d = r\deg P = 2m \ge 4$, so that $q_P = 4^m$, and put
+\[
+x_0 := \sqrt{e_3(\bfeta)/e_1(\bfeta)} \in E,
+\qquad
+\widetilde e_2 := e_2(\bfeta) + e_1(\bfeta)x_0 \in E^\times .
+\]
+Then $\widetilde e_2^{\,2} = J_4(\bfeta) \neq 0$ and $\widetilde e_2^{\,4} = J_4(\bfeta)^2 = J_4(\bfh) \bmod P \neq 0$, and with
+\[
+S_0 := \sum_{x\in U(E)}A_0(x)^{(q_P-1)/3},\quad
+S_1 := \sum_{x\in U(E)}(x+x_0)A_0(x)^{(q_P-1)/3},\quad
+S_2 := \sum_{x\in U(E)}(x+x_0)A_0(x)^{2(q_P-1)/3},
+\]
+one has the exact closed forms
+\begin{equation}
+\label{eq:base4}
+S_0 = \bigl(e_1\widetilde e_2^{\,2}\bigr)^{(q_P-1)/3} \neq 0,
+\qquad
+S_1 = e_1^{(q_P-1)/3}\bigl(\widetilde e_2^{\,2}\bigr)^{(4^{m-1}-1)/3}Q(x_0)^{2\cdot 4^{m-1}} \neq 0,
+\qquad
+S_2 = 0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Shift $y = x + x_0$, so that $Q(y+x_0) = y^4 + e_1y^3 + \widetilde e_2y^2 + \widetilde e_4$ with $\widetilde e_4 = Q(x_0) \neq 0$, and $Q'(y+x_0) = e_1y^2$.  Put
+\[
+H(y) := y\,Q(y+x_0) = y^5 + e_1y^4 + \widetilde e_2y^3 + \widetilde e_4y ,
+\]
+whose support exponents are $\{1,3,4,5\}$.  On $U(E)$ one has $Q(y+x_0)^{-(4^m-1)/3} = Q(y+x_0)^{2(4^m-1)/3}$, so
+\[
+e_1^{-(4^m-1)/3}S_0
+\;=\; \sum_{y\in E}H(y)^{2(4^m-1)/3}
+\;=\; \sum_{y\in E}\prod_{j=0}^{m-1}\bigl(H(y)^2\bigr)^{4^j} .
+\]
+Because $\deg = \frac{10}{3}(4^m-1) < 4(4^m-1)$ and every exponent of $y$ in $H(y)^2$ is even, the odd multiples $k = 1,3$ of $4^m-1$ vanish identically, leaving only $k = 2$:
+\[
+[z^{4^m-1}]\prod_{j=0}^{m-1}\widetilde H(z)^{4^j},
+\qquad
+\widetilde H(z) = z^5 + e_1^2z^4 + \widetilde e_2^{\,2}z^3 + \widetilde e_4^{\,2}z .
+\]
+In base~$4$ one has $4^m-1 = (3,3,\dots,3)_4$.  Among the available digits $d \in \{1,3,4,5\}$ the unique digit congruent to $3$ modulo~$4$ is $d = 3$, and it leaves carry~$0$.  Hence the unique path is $d_0 = \dots = d_{m-1} = 3$, giving
+\[
+\prod_{j=0}^{m-1}\bigl(\widetilde e_2^{\,2}\bigr)^{4^j}
+\;=\; \bigl(\widetilde e_2^{\,2}\bigr)^{(4^m-1)/3} .
+\]
+
+For $S_1$, multiplying by $y$ makes all exponents odd, leaving $k = 1$ and $k = 3$.  For $k = 1$ the target exponent is
+\[
+2\cdot 4^{m-1} - 1 \;=\; (3,\dots,3,1)_4
+\]
+from low to high, with the unique path $d_0 = \dots = d_{m-2} = 3$, $d_{m-1} = 1$, giving $(\widetilde e_2^{\,2})^{(4^{m-1}-1)/3}(\widetilde e_4^{\,2})^{4^{m-1}}$.  For $k = 3$ the target exponent is
+\[
+6\cdot 4^{m-1} - 2 ,
+\]
+whose base-$4$ units digit is $2$ whenever $m \ge 2$, because $6\cdot 4^{m-1} \equiv 0 \pmod 4$.  Since no available digit is congruent to $2$ modulo~$4$, this term has no path and vanishes.  This is the reason the base-$4$ representation of $6\cdot4^{m-1}-2$ must not be written with a digit $5$.
+
+For $S_2$,
+\[
+e_1^{-2(4^m-1)/3}S_2 \;=\; \sum_{y\in E}y\,H(y)^{(4^m-1)/3}
+\]
+has degree $1 + \frac53(4^m-1)$, which is strictly less than $2(4^m-1)$ exactly when $m \ge 2$.  Only $k = 1$ remains, with target exponent $4^m-2 = (2,3,\dots,3)_4$; again no available digit is congruent to $2$ modulo~$4$, so $S_2 = 0$ identically.
+\end{proof}
+
+\begin{remark}
+\label{rem:m1}
+The hypothesis $m \ge 2$ is necessary.  At $m = 1$, that is, over $\Ffour$, four distinct points of the field must be the whole field, so $e_1 = 0$ and the tuple is a parallelogram; the automaton is then outside its scope.  The same restriction $m \ge 2$ is required for the strict degree bound in the $S_2$ computation.
+\end{remark}
+
+\subsection{Automatic non-vanishing of $J_4$}
+\label{sec:J4}
+
+\begin{proposition}[Automatic non-vanishing of $J_4$]
+\label{prop:J4}
+Let $K = \F_{2^r}(T)$ and let $\bfh = (h_1,h_2,h_3,h_4) \in K^4$ be pairwise distinct, with $J_4(\bfh) := e_2(\bfh)^2 + e_1(\bfh)e_3(\bfh)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $J_4(\bfh)$ is invariant under simultaneous translation $(h_1,\dots,h_4) \mapsto (h_1+c,\dots,h_4+c)$.
+\item If $e_1(\bfh) \neq 0$ and $J_4(\bfh) = 0$, then $K$ contains a primitive cube root of unity.  In particular, if $r = [\Fq:\Ftwo]$ is odd then $J_4(\bfh) \neq 0$ for every non-parallelogram four-tuple.
+\item If $e_1(\bfh) = 0$, then after translation the tuple is $(0,a,b,a+b)$ with $a,b \neq 0$, $a \neq b$, and
+\begin{equation}
+\label{eq:J4-parallelogram}
+J_4(\bfh) \;=\; \bigl(a^2 + ab + b^2\bigr)^2 .
+\end{equation}
+Whenever $r$ is odd one has $a^2 + ab + b^2 \neq 0$ and hence $J_4(\bfh) \neq 0$.  By contrast, when $r$ is even, $\Ffour \subset \F_{2^r}$ and the parallelogram $(0,1,\omega,\omega^2)$ (with $\omega^2 + \omega + 1 = 0$) satisfies $e_1 = 0$ and $J_4(0,1,\omega,\omega^2) = 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~\textup{(i)} is a direct calculation in characteristic~$2$.
+
+For part~\textup{(ii)}, assume $e_1(\bfh) \neq 0$ and $J_4(\bfh) = 0$.  Put
+\[
+x_0 \;:=\; \sqrt{e_3(\bfh)/e_1(\bfh)} .
+\]
+This element need not lie in $K$, so we work in the purely inseparable extension $K(x_0)$.  Translating $Q_{\bfh}(x) := \prod_{j=1}^4(x+h_j)$ by $x_0$ gives
+\[
+Q_{\bfh}(y + x_0) \;=\; y^4 + e_1(\bfh)y^3 + \widetilde e_4 ,
+\]
+where $\widetilde e_4 = Q_{\bfh}(x_0) \neq 0$ because the $h_j$ are distinct (so $Q_{\bfh}$ is separable, while $Q_{\bfh}'(x_0) = 0$).  The inverted roots $w_i = (h_i + x_0)^{-1}$ satisfy $\sum_i w_i = 0$ and $\sum_{i<j} w_i w_j = 0$, hence $(w_2+w_1)^3 = (w_3+w_1)^3$ in characteristic~$2$.  Thus
+\[
+\omega \;:=\; \frac{w_3+w_1}{w_2+w_1}
+\]
+is a primitive cube root of unity in $K(x_0)$, satisfying $\omega^2+\omega+1 = 0$.  The polynomial $X^2+X+1$ is separable, so $\omega$ is separable over $K$ and therefore already lies in $K$.  If $r$ is odd then $\Ffour \not\subset \F_{2^r}$, a contradiction.  This proves part~\textup{(ii)}.
+
+For part~\textup{(iii)}, a four-tuple with $e_1(\bfh) = 0$ can be translated to $(0,a,b,a+b)$ with $a,b \neq 0$ and $a \neq b$.  Then $e_1 = 0$,
+\[
+e_2 = ab + a(a+b) + b(a+b) = a^2 + ab + b^2,
+\]
+and $e_3 = ab(a+b)$.  Therefore $J_4(\bfh) = e_2^2 + e_1e_3 = (a^2+ab+b^2)^2$, proving~\eqref{eq:J4-parallelogram}.  Factoring $a^2 + ab + b^2 = a^2(1 + (b/a) + (b/a)^2)$ shows that it vanishes if and only if $b/a$ is a primitive cube root of unity in $K$, which is impossible when $r$ is odd and is realized by $(0,1,\omega,\omega^2)$ over $\Ffour$ when $r$ is even.
+\end{proof}
+
+\subsection{Complete $D$-coverage and the constant-field extension}
+\label{sec:rho1}
+
+\begin{proposition}[Non-integrality for all $D$ and prime density $\rho = 1$]
+\label{prop:rho1}
+Let $s = 2$, let $\bfh$ satisfy $e_1(\bfh) \neq 0$ and $J_4(\bfh) \neq 0$, and let $P \nmid \Delta(\bfh)e_1(\bfh)J_4(\bfh)$ be irreducible.  Then
+\begin{equation}
+\label{eq:Ggeom-inf}
+\bigl|G_{\mathrm{geom}}(\cH_{P,D,\bfh})\bigr| \;=\; \infty
+\qquad\text{for every }D \in E^\times .
+\end{equation}
+Consequently the set of good primes has logarithmic density $\rho = 1$.
+\end{proposition}
+
+\begin{proof}
+Fix any irreducible $P \nmid \Delta(\bfh)e_1(\bfh)J_4(\bfh)$ and any $D \in E^\times$.  Regardless of the initial degree $d = r\deg P$, choose a finite constant extension $E' = \F_{q_P^k}$ of $E$ whose absolute degree $[E':\Ftwo] = 2m'$ is \emph{even} and satisfies both $m' \ge 2$ and
+\[
+|E'| \;>\; 2\bigl(D(2) + 12\bigr),
+\]
+where $D(2)$ is the uniform bad-locus degree bound of Proposition~\ref{prop:strat} and $6s = 12$ dominates the purity exceptional-locus constant of Proposition~\ref{prop:purity} at $s = 2$.  Replacing $E$ by $E'$ leaves the geometric monodromy group $G_{\mathrm{geom}}(\cH_{t_P})$ unchanged.
+
+Over $E'$, we have $e_1(\bfeta) \neq 0$ and $J_4(\bfeta) \neq 0$ by~\eqref{eq:J4-red}, so Proposition~\ref{prop:base4} applies with $q_{E'} = 4^{m'}$ ($m' \ge 2$).  Set $\xi := D^{-2(|E'|-1)/3} \in \Ffour^\times$.  Proposition~\ref{prop:base4} gives
+\[
+N_{\mathrm{nc}}(D^{-2}A_0;E') \bmod 2 \;=\; \xi S_0 + \xi^2S_0^2 \;=\; \Tr_{\Ffour/\Ftwo}(\xi S_0) \;\in\; \Ftwo,
+\]
+and
+\[
+X_{\mathrm{nc}}(D^{-2}A_0;E') + x_0N_{\mathrm{nc}}(D^{-2}A_0;E') \;=\; \xi S_1 \;\neq\; 0 .
+\]
+If $N_{\mathrm{nc}}(D^{-2}A_0;E')$ is odd, then Proposition~\ref{prop:walsh2adic}\textup{(ii)} (specifically~\eqref{eq:congr-even}) gives $v_2(W_{E'}(u,w)) = m' < 2m' = v_2(|E'|)$ on all of $(E')^2$.  If $N_{\mathrm{nc}}(D^{-2}A_0;E')$ is even, then the term $x_0 N_{\mathrm{nc}}$ vanishes in characteristic~$2$, so $X_{\mathrm{nc}} = \xi S_1 \neq 0$, and~\eqref{eq:congr-even2} gives $v_2(W_{E'}(u,w)) = m'+1 < 2m' = v_2(|E'|)$ on a half-plane of $(E')^2$ of exact cardinality $|E'|^2/2$.
+
+In either case, the set of $(u,w) \in (E')^2$ with $v_2(W_{E'}(u,w)) < v_2(|E'|)$ has size at least $|E'|^2/2$.  By Propositions~\ref{prop:purity} and~\ref{prop:strat}, the complement of $V_{t_P}(E')\setminus\cE_{\bfh,P}(E')$ in $(E')^2$ has size at most $(D(2) + 12)|E'| < |E'|^2/2$, so there exists a point $(u,w) \in V_{t_P}(E')\setminus\cE_{\bfh,P}(E')$ with $W_{E'}(u,w)/|E'| \notin \Z$.  Because $(u,w) \notin \cE_{\bfh,P}(E')$, Proposition~\ref{prop:purity}\textup{(i)} guarantees both $\cF_{0,w}^{I_{x_0}} = 0$ and $L_w(x_0) \neq 0$, hence $I_{0,w}(x_0) = 0$ for every $x_0 \in Z(A)(E')$, while $H^1_c(U,\cF_{u,v})$ is pure of weight~$2$.  Together with the even Fourier shift $[2]$ (which adds $(-1)^{-2} = +1$ to $(-1)^1\cdot(-1)^1 = +1$ from $R^1\pi_{y,!}$ and $H^1_c(U,\cdot)$) and the global fiber phase $\psi_{E'}(w\sigma D) \in \{\pm 1\}$ of~\eqref{eq:I0w} (which pulls out across $x \in U(E')$, since it is independent of $x$), Grothendieck--Lefschetz gives
+\[
+\Tr\bigl(\Frob_{E',(u,w)} \mid \cH_{t_P}\bigr) \;=\; \frac{\psi_{E'}(w\sigma D)\,W_{E'}(u,w)}{|E'|} \;\in\; \Q \setminus \Z ,
+\]
+which is independent of sign for non-integrality and leaves $g_{P,\bfh}(u,w)^4 = \Tr(\Frob_{E',(u,w)}\mid\cH_{t_P})^4$ unaffected; in particular this trace is not an algebraic integer.  Consequently $G_{\mathrm{arith}}(\cH_{t_P}|_{E'})$ cannot be finite.  By the final assertion of Proposition~\ref{prop:irred} (passing to the centralizer of $G_{\mathrm{geom}}$ in $G_{\mathrm{arith}}$ and applying Schur's lemma and arithmetic self-duality), finiteness of $G_{\mathrm{geom}}(\cH_{t_P}|_{E'})$ would force finiteness of $G_{\mathrm{arith}}(\cH_{t_P}|_{E'})$.  Therefore $|G_{\mathrm{geom}}(\cH_{t_P})| = |G_{\mathrm{geom}}(\cH_{t_P}|_{E'})| = \infty$, proving~\eqref{eq:Ggeom-inf}.
+
+Since the only primes excluded are the divisors of the fixed nonzero polynomial $\Delta(\bfh)e_1(\bfh)J_4(\bfh) \in \Fq[T]$, the good primes have density $\rho = 1$.
+\end{proof}
+
+\begin{remark}
+\label{rem:qP8}
+The constant-field extension is what removes the four small-modulus exceptions found in the census: at $q_P = 8$ (degree~$3$ over $\Ftwo$), the spectra of the tuples \texttt{4pt-B} and \texttt{4pt-E} at $P = T^3+T+1$ and of \texttt{4pt-B} and \texttt{4pt-D} at $P = T^3+T^2+1$ are integral over $\F_8$, but each becomes non-integral after passing to the quadratic constant extension $\F_{64} = \F_{4^3}$, where the closed forms $S_0 \neq 0$, $S_1 \neq 0$, $S_2 = 0$ hold with $m' = 3$ (note that $q_{E'} = 64$ corresponds to $m' = 3$ over $\Ftwo$, i.e.\ absolute degree $2m' = 6$, and likewise to $m = 3$ for degree-$3$ primes over $\Ffour$, whereas $m = 2$ corresponds to $q_P = 16$).  Explicit evaluation over $\F_{64}$ with the actual $\bfbeta$-vectors confirms $3{,}088$ non-integral frequencies for the two mixed-parameter samples and $3{,}152$ for the two square-parameter samples.  No prime needs to be discarded.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:main4pt}}
+\label{sec:proof-main4pt}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main4pt}]
+Part~\textup{(i)} is the companion elementary theorem for square parallelograms ($e_1(\bfh) = 0 \iff h_1^2 + h_2^2 + h_3^2 + h_4^2 = 0$, Theorem~1.2(i) of~\cite{CompanionChar2Collapse2026}).
+
+For part~\textup{(ii)}, Proposition~\ref{prop:rho1} gives $|G_{\mathrm{geom}}(\cH_{P,D,\bfh})| = \infty$ for every $P \nmid \Delta(\bfh)e_1(\bfh)J_4(\bfh)$ and every $D \in E^\times$.  By the compact-coset identification of Proposition~\ref{prop:fourthmoment}, Theorem~\ref{thm:cartan} applies directly and gives $\tau_4(P,D;\bfh) \ge 2$ (gap $\delta := \tau_4 - 1 \ge 1$) for every such $P$ and $D$.  By Proposition~\ref{prop:fourthmoment},
+\[
+\E_{u,v}\bigl[g_{P,\bfh}^4\bigr] \;=\; \tau_4(P,D;\bfh) + O(q_P^{-1/2}) \;\ge\; \frac32
+\]
+for all sufficiently large $q_P \ge Q_0$, so $\E[g_P^4] - 1 \ge \delta/2 = 1/2$.  Since $\E[g_P^2] = 1 - 4/q_P \le 1$, Proposition~\ref{prop:pinch}\textup{(i)} with $M = M_4 = 20$ gives
+\[
+c_P \;:=\; \E_{u,v}\bigl[g_{P,\bfh}\bigr]
+\;\le\; 1 - \frac{\E[g_P^4]-1}{2(M_4+1)^2}
+\;\le\; 1 - \frac{1}{4(M_4+1)^2}
+\]
+uniformly for all $D \in E^\times$ and all $P \nmid \Delta(\bfh)e_1(\bfh)J_4(\bfh)$ with $q_P \ge Q_0$.  The same computation with $M = M_4^{\mathrm{sq}} = 16$ applies in the square-parameter (fourth-power shift) case $\bfbeta = 0$.  The good primes have density $\rho = 1$ by Proposition~\ref{prop:rho1}, and the global assembly of Theorem~\ref{thm:global-assembly} in Section~\ref{sec:sieve} yields the exponent $\kappa = \rho(1-c)/2 = \rho\delta/(8(M+1)^2)$ with $\delta = 1$, namely
+\[
+\kappa_4 \;=\; \frac{1}{8\cdot 21^2} \;=\; \frac{1}{3528},
+\qquad
+\kappa_4^{\mathrm{sq}} \;=\; \frac{1}{8\cdot 17^2} \;=\; \frac{1}{2312} .
+\]
+(Choosing $\E[g_P^4] - 1 \ge 1 - \eta$ with $\eta \to 0$ would even double these exponents at the cost of an $\eta$-dependent prime threshold; we retain the uniform threshold $3/2$ to match the explicit arithmetic constants in Section~\ref{sec:census}.)  The automatic non-vanishing of $J_4(\bfh)$ for odd $r$ is Proposition~\ref{prop:J4}.
+\end{proof}
+
+\section{Routes 1B and 1C: normal surfaces, order-$3$ reflections and Frobenius loci}
+\label{sec:route1b}
+
+\subsection{Simplicity and the corrected normal-surface specialization}
+\label{sec:normal-surface}
+
+Let $j \colon U_0 = (\A^1_x\setminus\{\eta_j\})\times\A^1_y \hookrightarrow \A^2_{x,y}$ and let
+\[
+\cG_{t_P} \;=\; j_{V,!*}\bigl(\cH_{t_P}[2]\bigr).
+\]
+Along each deleted line $x = \eta_j$ the phase has a simple pole for all $y \neq 0$, so $R^ij_*\cL_\psi(\phi_{t_P})$ vanishes on $\{x = \eta_j,\,y\neq 0\}$.  Hence the kernel of $j_!\cL[2] \twoheadrightarrow j_{!*}\cL[2]$ is supported at most at the $2s$ isolated points $(\eta_j,0)$.  Under the perverse equivalence $\FT_\psi$ a nonzero skyscraper at $(\eta_j,0)$ would produce a rank-one subsheaf $\cL_\psi(\eta_ju)$ of $\cH_{t_P}$ on $V_{t_P}$, contradicting the geometric irreducibility of Proposition~\ref{prop:irred}.  Therefore $\cG_{t_P}$ is a simple middle-extension perverse sheaf on $\A^2_{u,w}$.
+
+\begin{proposition}[Corrected normal-surface specialization]
+\label{prop:normal-surface}
+Suppose that $G_{\mathrm{geom}}(\cH_{t_P})$ is finite.  Let $\bar\pi \colon \widetilde X \to \A^2_{u,w}$ be the normalization of $\A^2_{u,w}$ in the function field of a finite \'etale Galois cover trivializing $\cH_{t_P}$.  Let $L \subset \A^2_{u,w}$ be any line, and let $L^\circ$ be $L$ with the images of the singular points of $\widetilde X$ and finitely many further points removed.  Then
+\begin{equation}
+\label{eq:pbC}
+\bigl(i_L^*\bar\pi_*\IC_{\widetilde X}\bigr)\big|_{L^\circ}
+\;\cong\;
+\bigl(\bar\pi_{L^\circ,*}\overline{\Q}_\ell\bigr)[2]
+\end{equation}
+has finite geometric monodromy.  No finite-\'etale section hypothesis on $L$ is required, and $L$ is allowed to lie entirely inside the ramification divisor.
+\end{proposition}
+
+\begin{proof}
+Because $\widetilde X$ is a normal surface, its singular locus is zero-dimensional.  Removing from $L$ the images of those singular points leaves a line $L^\circ$ whose reduced preimage lies in the smooth locus of $\widetilde X$, where $\IC_{\widetilde X} = \overline{\Q}_\ell[2]$.  Proper base change then gives~\eqref{eq:pbC} without any \'etaleness assumption on the restriction map; in particular the argument is not the false assertion that a reduced preimage inside a smooth source is automatically finite \'etale, as the example $w = z^2 + uz$ at $u = 0$ shows.
+
+At the generic point of $L$, $\bar\pi_{L,*}\overline{\Q}_\ell$ is the permutation representation on the finite set of geometric points of the fiber.  Nilpotent structure and purely inseparable parts do not create additional \'etale geometric points.  Removing finitely many further points therefore produces a local system with finite monodromy, which is enough to pass to subquotients.
+\end{proof}
+
+\begin{remark}
+\label{rem:w0-rankdrop}
+The need for Proposition~\ref{prop:normal-surface} is concrete, even when generic ranks match.  Consider a square-parameter ($\bfbeta = 0$) non-parallelogram four-tuple ($e_1 \neq 0$), for which $A$ has four simple poles, a single double finite zero $x_0$ ($m_{x_0} = 2$), and $m_\infty = 2$ (so $2(2s + z - 1) = 8$).
+At a general point $(u,w)$ with $u \neq 0$ and $w \neq 0$, pass at the double finite zero to the tame cubic parameter $x - x_0 = r^3$ (no Frobenius pullback is needed because $B \equiv 0$); the Airy parameter is $\lambda(r) = c r^{-2} + O(r)$ with $c \neq 0$.  Because $b^4 + b = O(r)$ admits a regular power-series solution $b \in r\,\overline{\Ftwo}[[r]]$, removing the $O(r)$ tail changes $\lambda^*\cA$ only by an unramified twist, and Frobenius invariance reduces $c r^{-2} = (c^{1/2}r^{-1})^2$ to a simple pole in $r$, giving slope $3/2$ upstairs and slope $1/2$ downstairs, hence $\Swan_{x_0}(\cF_{u,v}) = 2\cdot(1/2) = 1$ (not~$2$).
+At infinity, the Airy factor similarly has slope $1/2$ downstairs while for generic $u \neq 0$ the twist $\cL_\psi(ux)$ has slope~$1 > 1/2$, contributing $\Swan_\infty(\cF_{u,v}) = 2$.  The generic plane rank is therefore $8 + 1 + 2 = 11$.
+On the line $w = 0$ with $u \neq 0$, the finite zero becomes tame ($\Swan_{x_0} = 0$), the twist $\cL_\psi(ux)$ at infinity still contributes $\Swan_\infty = 2$, so $\dim H^1_c(U,\cF_{u,0}) = 8 + 2 = 10$, and the zero $x_0$ contributes a one-dimensional skyscraper image $\cL_\psi(x_0 u)$ in $\cH^{-2}$; the generic rank on $w = 0$ is thus $8 + 2 + 1 = 11$ as well.
+Crucially, equal ranks ($11 = 11$) do \emph{not} establish lissity of $\cH_{t_P}$ along $w = 0$ (the local monodromy at $x_0$ jumps from wild slope $1/2$ to tame plus a skyscraper); Proposition~\ref{prop:normal-surface} bypasses lissity entirely through proper base change on the normalization $\widetilde X$ and the generic-point permutation representation of $\bar\pi_{L,*}\overline{\Q}_\ell$.
+\end{remark}
+
+\subsection{Identification of the Kummer Fourier sheaf}
+\label{sec:kummer-ft}
+
+Let $i_L \colon L = \{w = 0\} \hookrightarrow \A^2_{u,w}$ and let $p_1 \colon \A^2_{x,y} \to \A^1_x$ be the projection.  In the square-parameter ($\bfbeta = 0$) case we have $B \equiv C_0 \equiv E_0^{(0)} \equiv 0$, so $\phi_{t_P}(x,y) = A(x)y^3$.  By compatibility of the Fourier--Deligne transform with restriction to $L = \{w = 0\}$ and pushforward along $p_1$ (\cite{Laumon1987FourierTransform}, \S1.2.2), we have a canonical isomorphism in $D^b_c(\A^1_u,\overline{\Q}_\ell)$:
+\[
+i_L^*\cG_{t_P}[-1]
+\;\cong\;
+\FT_{\psi,\A^1_x\to\A^1_u}(M)(1),
+\qquad
+M \;:=\; Rp_{1,!}\bigl(j_{U_0,!}\cL_\psi(A(x)y^3)\bigr)[2] .
+\]
+Write $j_U \colon U \hookrightarrow \A^1_x$ and $i_Z \colon Z(A) \hookrightarrow \A^1_x$ (the stalk of $M$ vanishes on $\{\eta_1,\dots,\eta_{2s}\}$).  On $U$, $R^1 p_{1,!}\cL_\psi(A(x)y^3) \cong (\cK_{\chi_3}(A)\oplus\cK_{\overline{\chi_3}}(A))(-1/2)$ in degree~$1$ (and all other $R^i p_{1,!}$ vanish), so $j_U^* M \cong (\cK_{\chi_3}(A)\oplus\cK_{\overline{\chi_3}}(A))(-1/2)[1]$ is perverse on $U$.  On $Z(A)$, $A(x_0) = 0$ gives $R^2 p_{1,!}\overline{\Q}_\ell = \overline{\Q}_\ell(-1)$ in degree~$2$, so $i_Z^* M \cong \overline{\Q}_\ell(-1)[0]$ is perverse on $Z(A)$.  The open--closed localization distinguished triangle on $\A^1_x$ is therefore a short exact sequence in $\mathrm{Perv}(\A^1_x)$:
+\[
+0 \longrightarrow j_{U,!}\bigl(\cK_{\chi_3}(A)\oplus\cK_{\overline{\chi_3}}(A)\bigr)(-1/2)[1]
+\longrightarrow M
+\longrightarrow i_{Z,*}\overline{\Q}_\ell(-1)[0]
+\longrightarrow 0 .
+\]
+Because the one-dimensional Fourier--Deligne transform $\FT_{\psi,\A^1}$ is exact on perverse sheaves, applying $\FT_{\psi,\A^1}(\cdot)(1)$ gives a short exact sequence in $\mathrm{Perv}(\A^1_u)$:
+\[
+0 \longrightarrow \FT_{\psi,\A^1}\!\bigl(j_{U,!}(\cK_{\chi_3}(A)\oplus\cK_{\overline{\chi_3}}(A))[1]\bigr)(1/2)
+\longrightarrow i_L^*\cG_{t_P}[-1]
+\longrightarrow \bigoplus_{x_0 \in Z(A)} \cL_\psi(x_0 u)[1]
+\longrightarrow 0 .
+\]
+Furthermore, in $\mathrm{Perv}(\A^1_x)$ the canonical map $j_{U,!}\cK_{\chi_3}(A)[1] \twoheadrightarrow j_{U,!*}\cK_{\chi_3}(A)[1]$ is an epimorphism (whose kernel is supported on $\A^1_x\setminus U$), so $\FT_{\psi,\A^1}(j_{U,!}\cK_{\chi_3}(A)[1]) \twoheadrightarrow \FT_{\psi,\A^1}(j_{U,!*}\cK_{\chi_3}(A)[1])$ is an epimorphism in $\mathrm{Perv}(\A^1_u)$.  Restricting to $\G_{m,u}$ and taking $\cH^{-1}$ (which is exact on lisse sheaves shifted by $[1]$ and identifies $\cH^{-1}(i_L^*\cG_{t_P}[-1]) = \cH^{-2}(i_L^*\cG_{t_P})$) proves that the geometrically irreducible lisse sheaf
+\begin{equation}
+\label{eq:Mmid}
+\cM_A^{\mathrm{mid}}
+\;:=\;
+\FT_{\psi,\A^1}\bigl(j_{U,!*}\cK_{\chi_3}(A)[1]\bigr)\big|_{\G_{m,u}}[-1]
+\end{equation}
+is a subquotient of $\cH^{-2}(i_L^*\cG_{t_P})|_{\G_{m,u}}$ (up to the constant half-Tate twist $(1/2)$).
+
+\subsection{Rank, local monodromy and the reflection-group list}
+\label{sec:reflections}
+
+\begin{proposition}[Rank and local monodromy]
+\label{prop:localmonodromy}
+Let $\Sigma_A := \{\eta_1,\dots,\eta_{2s}\}\cup Z_{\mathrm{ram}}(A)$, where
+\[
+Z_{\mathrm{ram}}(A) := \{x_0 \in Z(A) : 3 \nmid m_{x_0}\}.
+\]
+Then all singularities of $j_{U,!*}\cK_{\chi_3}(A)$ are tame, and
+\begin{equation}
+\label{eq:rmid}
+r_A^{\mathrm{mid}} := \rank\bigl(\cM_A^{\mathrm{mid}}\bigr)
+\;=\; 2s + |Z_{\mathrm{ram}}(A)| .
+\end{equation}
+At infinity,
+\begin{equation}
+\label{eq:Iinf}
+\cM_A^{\mathrm{mid}}\big|_{I_\infty}
+\;\cong\;
+\bigoplus_{\alpha \in \Sigma_A}
+\cL_\psi(\alpha u)\otimes\cK_{\chi_3^{-\ord_\alpha(A)}}(u) ,
+\end{equation}
+with the inverse Kummer character $\chi_3^{-\ord_\alpha(A)}$ in coordinate $u$ (arising from scaling $s = u(x-\alpha)$ in the local Gauss sum).  The summand with $\alpha = 0$ (when $0 \in \Sigma_A$) is \emph{tame of slope zero} (and can be nontrivial on tame inertia), and every summand with $\alpha \neq 0$ has slope~$1$; in particular all slopes at infinity are at most~$1$.
+At $u = 0$ exactly one of the following occurs:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item if $3 \mid m_\infty$, then $\cM_A^{\mathrm{mid}}|_{I_0}$ contains a nontrivial unipotent Jordan block $\Unip(2)$;
+\item if $3 \nmid m_\infty$, then
+\[
+\cM_A^{\mathrm{mid}}\big|_{I_0}
+\;\cong\;
+\mathbf{1}^{\oplus(r_A^{\mathrm{mid}}-1)} \oplus \cK_{\chi_3^{m_\infty}}(u),
+\]
+so the tame inertia generator acts as an order-$3$ complex pseudoreflection $\diag(\zeta_3^{\pm 1},1,\dots,1)$.
+\end{enumerate}
+In particular, $r_A^{\mathrm{mid}} \ge 5$ whenever $2s \ge 6$ or whenever $2s = 4$ and $e_1(\bfh) \neq 0$ (non-parallelogram four-tuples, where $Q'(x) = e_1(x+x_0)^2$ gives $Z_{\mathrm{ram}}(A) = \{x_0\}$ with $m_{x_0} = 2$ and $r_A^{\mathrm{mid}} = 5$; by contrast, parallelogram four-tuples have $e_1 = 0$, $Q'$ a nonzero constant, $Z(A) = \varnothing$, and $r_A^{\mathrm{mid}} = 4$).
+\end{proposition}
+
+\begin{proof}
+The rank formula~\eqref{eq:rmid} and the stationary-phase decomposition~\eqref{eq:Iinf} are Grothendieck--Ogg--Shafarevich together with Laumon's stationary phase, Theorem~2.4.3 of~\cite{Laumon1987FourierTransform} (note that at $x = \alpha$, substituting $t = x - \alpha$ and $s = ut$ scales $\chi_3^{\ord_\alpha(A)}(t) = \chi_3^{-\ord_\alpha(A)}(u)\chi_3^{\ord_\alpha(A)}(s)$, producing the inverse character in $u$).  The dichotomy at $u = 0$ is Theorem~7.5.4(6)--(7) of Katz's \emph{Exponential Sums and Differential Equations}~\cite{Katz1990ExponentialSumsDifferentialEquations}, with the local character computed directly near $x = \infty$: there $A(x)$ has a zero of order $m_\infty$, so $\chi_3(A(x)) \sim \chi_3(x^{-m_\infty})$, and substituting $x = s/u$ gives $\chi_3((s/u)^{-m_\infty}) = \chi_3^{m_\infty}(u)\chi_3^{-m_\infty}(s)$, producing $\cK_{\chi_3^{m_\infty}}(u)$ at $u = 0$ (which remains an order-$3$ complex pseudoreflection since $3 \nmid m_\infty$).  The slope statement at infinity follows directly from~\eqref{eq:Iinf}: if $0 \in \Sigma_A$, the $\alpha = 0$ summand is the tame Kummer sheaf $\cK_{\chi_3^{-\ord_0(A)}}(u)$ of slope~$0$, and every nonzero $\alpha \in \Sigma_A$ contributes an Artin--Schreier factor $\cL_\psi(\alpha u)$ of slope~$1$.  The final rank bound is the computation in the statement.
+\end{proof}
+
+\begin{proposition}[Primitive finite groups and order-$3$ reflections]
+\label{prop:reflections}
+Let $r \ge 5$ and let $G \subset \GL_r(\C)$ be a finite primitive irreducible group containing an order-$3$ complex pseudoreflection.  Then no such $G$ exists.
+\end{proposition}
+
+\begin{proof}
+Let $N$ be the normal closure in $G$ of the order-$3$ pseudoreflections.  Clifford theory gives a single isomorphism type for the irreducible constituents of the restriction to $N$, and the fact that a pseudoreflection has a unique nontrivial eigenvalue forces the multiplicity to be one; hence $N$ is irreducible.  If $N$ preserved a nontrivial block system, an order-$3$ pseudoreflection could not move any block, because a $3$-cycle of blocks of dimension $d \ge 1$ has fixed space of codimension $2d \ge 2$; if all the generators fixed every block, irreducibility would fail.  Thus $N$ is primitive.  This rules out the imprimitive families $G(m,p,n)$ in the classification of~\cite{Dickson1901LinearGroups}.
+
+By the Shephard--Todd classification~\cite{ShephardTodd1954FiniteUnitaryReflectionGroups}, together with Mitchell's determination of the primitive collineation groups containing homologies~\cite{Mitchell1914PrimitiveCollineationGroups}, the primitive finite irreducible groups generated by \emph{order-$3$} complex reflections are strictly the five exceptional groups
+\[
+G_4 \subset \GL_2(\C),\quad
+G_5 \subset \GL_2(\C),\quad
+G_{20} \subset \GL_2(\C),\quad
+G_{25} \subset \GL_3(\C),\quad
+G_{32} \subset \GL_4(\C)
+\]
+(all of rank $\le 4$; restricting specifically to order-$3$ generators excludes higher-order low-rank groups such as $G_{16} \subset \GL_2(\C)$, which is generated by order-$5$ reflections), and in rank $r \ge 5$ every primitive finite complex reflection group is generated by reflections of order~$2$ (indeed contains no reflection of order~$\ge 3$).  Because $N \subset \GL_r(\C)$ is a primitive finite irreducible group generated by order-$3$ pseudoreflections in rank $r \ge 5$, no such $N$---and hence no such $G$---exists.
+\end{proof}
+
+\subsection{Direct Riemann--Hurwitz and the linearized Artin--Schreier conclusion}
+\label{sec:rh}
+
+\begin{proposition}[Break-$\le 1$ covers]
+\label{prop:rh}
+Let $\pi \colon X \to \G_{m,u}$ be a connected finite \'etale cover of degree $k \ge 2$ over an algebraically closed field of characteristic~$2$, and suppose that the associated permutation representation has upper ramification breaks at most~$1$ at infinity and is unramified at $u = 0$.  Then $k = 2^a$ for some $a \ge 1$, the Galois closure is an elementary abelian $2$-group, $X$ is a rational curve with a single point at infinity, and $\pi$ is a linearized Artin--Schreier cover.
+\end{proposition}
+
+\begin{proof}
+Let $\widetilde X \to \PP^1_u$ be the smooth projective Galois closure of $\pi$, with Galois group $G$ and genus $g$.  Since $\pi$ is unramified over $\A^1_u = \G_{m,u} \cup \{0\}$, $\widetilde X \to \PP^1_u$ is ramified only over $\infty$.  Let $e := |G_0|$ be the ramification index at a point of $\widetilde X$ above $\infty$ (so there are $|G|/e$ points above $\infty$), let $G_0 \supset G_1 \supset G_2 \supset \cdots$ be the lower ramification filtration, and let $t := [G_0 : G_1]$ be the tame index (so $|G_1| = e/t$).
+Let $u_{\max} := \max\{i \ge 0 : G_i \neq \{1\}\}$, so Hilbert's different formula gives
+\[
+d_\infty \;=\; (e - 1) + \sum_{i=1}^{u_{\max}} (|G_i| - 1) .
+\]
+Because every upper ramification break is at most~$1$, the Herbrand function satisfies $\varphi(u_{\max}) = \frac{1}{e}\sum_{i=1}^{u_{\max}} |G_i| \le 1$.  If $u_{\max} \le t$, then $|G_i| \le |G_1| = e/t$ for all $i \ge 1$ yields $\sum_{i=1}^{u_{\max}}(|G_i|-1) \le u_{\max}(e/t - 1) \le t(e/t - 1) = e - t$.  If $u_{\max} \ge t$, then $\sum_{i=1}^{u_{\max}}(|G_i|-1) = e\,\varphi(u_{\max}) - u_{\max} \le e - t$.  In both cases
+\[
+d_\infty \;\le\; (e - 1) + (e - t) \;=\; 2e - 1 - t .
+\]
+The Riemann--Hurwitz formula for $\widetilde X \to \PP^1_u$ (accounting for all $|G|/e$ points above $\infty$) therefore yields
+\[
+-2 \;\le\; 2g - 2
+\;=\; -2|G| + \frac{|G|}{e}\,d_\infty
+\;\le\; -2|G| + \frac{|G|}{e}(2e - 1 - t)
+\;=\; -\frac{|G|}{e}(1+t)
+\;\le\; -2 .
+\]
+Hence every inequality is an equality: $g = 0$, $|G| = e$, $t = 1$, and $d_\infty = 2e - 2$.  From $t = 1$ we have $G = G_0 = G_1$, and from $2e - 2 = d_\infty = (e-1) + (e-1) + \sum_{i=2}^{u_{\max}}(|G_i|-1)$ we obtain $|G_2| = 1$, i.e.\ $G_2 = \{1\}$.  Thus $G = G_1/G_2$ is an elementary abelian $2$-group of order $2^b$ acting freely on $\widetilde X \setminus \{\infty\} \cong \A^1$ by translations in an affine coordinate, so $X = \widetilde X/H$ is a rational curve with a single point at infinity, $k = [G:H] = 2^a$, and $\pi$ is a linearized Artin--Schreier cover.  (The same conclusion is available in Chapter~1, ``Breaks and Swan Conductors'', pp.~12--25, of Katz's \emph{Gauss Sums, Kloosterman Sums, and Monodromy Groups}~\cite{Katz1988GaussSumsKloostermanMonodromy}; the proof above is self-contained.)
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:puresquare}}
+\label{sec:proof-puresquare}
+
+\begin{proof}[Proof of Theorem~\ref{thm:puresquare}]
+First we verify that the hypothesis over $\overline{\Fq(T)}$ specializes to $\overline{\Fq}$ outside finitely many primes.  Let $S := \operatorname{Spec}\Fq[T][(\Delta(\bfh)\,\operatorname{lc}(Q_{\mathrm{gen}}'))^{-1}]$ and set $d_0 := \lfloor 4s/3 \rfloor$.  Over any geometric point $\bar s \to S$, a nonzero translation $\delta \in k(\bar s)^\times$ stabilizes $\Div(A_{\bar s}) \bmod 3$ if and only if $A_{\bar s}(x+\delta)/A_{\bar s}(x) \in (k(\bar s)(x)^\times)^3$, equivalently there exist nonzero polynomials $u, v \in k(\bar s)[x]$ of degree at most $d_0$ (since in lowest terms $3\deg u, 3\deg v \le \deg(Q_{\bar s}'(x+\delta)Q_{\bar s}(x)) \le 4s - 2$) satisfying
+\[
+Q_{\bar s}'(x+\delta)\,Q_{\bar s}(x)\,v(x)^3 \;=\; Q_{\bar s}'(x)\,Q_{\bar s}(x+\delta)\,u(x)^3
+\]
+(absorbing any nonzero scalar into $u^3$ over the algebraically closed field $k(\bar s)$).  Note that $u = 0$ forces $v = 0$ and vice versa because $Q_{\bar s}$ and $Q_{\bar s}'$ are nonzero on $S$.  Equating coefficients of $x^k$ ($0 \le k \le 4s + 3d_0$) therefore cuts out a closed subscheme $\mathcal{W} \subset \G_{m,\delta}\times\PP^{2d_0+1}_{(u,v)}\times S$ whose geometric fiber over $\bar s$ is nonempty if and only if $\Div(A_{\bar s})\bmod 3$ has a nontrivial translation stabilizer over $k(\bar s)$.  By Chevalley's theorem, the image $\pi(\mathcal{W}) \subset S$ is constructible.  By hypothesis, the generic point $\overline{\Fq(T)}$ of $S$ does not lie in $\pi(\mathcal{W})$, so $\pi(\mathcal{W})$ is finite.  Thus there is a finite set of primes $\mathcal{B}_{\bfh}$ such that for every irreducible $P \notin \mathcal{B}_{\bfh}$, $P \nmid \Delta(\bfh)$ and $\Div(A_P)\bmod 3$ has trivial translation stabilizer over $\overline{\Fq}$.
+
+Now fix any $P \notin \mathcal{B}_{\bfh}$ and $D \in E^\times$, and suppose for contradiction that $G_{\mathrm{geom}}(\cH_{t_P})$ is finite.  By Proposition~\ref{prop:normal-surface} the specialization to $L = \{w = 0\}$ has finite geometric monodromy, and by Section~\ref{sec:kummer-ft} the sheaf $\cM_A^{\mathrm{mid}}$ of~\eqref{eq:Mmid} is a subquotient of $\cH^{-2}(i_L^*\cG_{t_P})|_{\G_{m,u}}$, so $G_{\mathrm{geom}}(\cM_A^{\mathrm{mid}})$ is finite.
+
+If $3 \mid m_\infty$, Proposition~\ref{prop:localmonodromy}\textup{(a)} gives a nontrivial unipotent Jordan block at $I_0$, which has infinite order in $\GL_r(\overline{\Q}_\ell)$, a contradiction.  Thus $3 \nmid m_\infty$, and Proposition~\ref{prop:localmonodromy}\textup{(b)} shows that the tame inertia generator $\gamma_0 \in I_0$ acts as an order-$3$ complex pseudoreflection $\diag(\zeta_3^{\pm 1},1,\dots,1)$.  For $s = 2$ and $e_1(\bfh) = 0$, Theorem~\ref{thm:main4pt}\textup{(i)} already gives the stronger rate $n^{-1/4+\varepsilon}$; in all remaining cases ($2s \ge 6$, or $2s = 4$ with $e_1(\bfh) \neq 0$), Proposition~\ref{prop:localmonodromy} gives $r_A^{\mathrm{mid}} \ge 5$, so Proposition~\ref{prop:reflections} rules out the primitive case.
+
+It remains to rule out imprimitivity.  Suppose $G_{\mathrm{geom}}(\cM_A^{\mathrm{mid}})$ is finite and imprimitive, so $\cM_A^{\mathrm{mid}} \cong \pi_*\cN$ for a connected finite \'etale cover $\pi \colon X \to \G_{m,u}$ of degree $k \ge 2$, corresponding to a block decomposition $V = \bigoplus_{b=1}^{k} V_b$ with $\dim V_b = d := r_A^{\mathrm{mid}}/k \ge 1$.  Because the tame inertia generator $\gamma_0 \in I_0$ has order~$3$, any nontrivial orbit of $\gamma_0$ on the $k$ blocks would be a $3$-cycle $(V_{b_1},V_{b_2},V_{b_3})$, on whose direct sum $\gamma_0$ has eigenvalues $\{1,\zeta_3,\zeta_3^2\}$ each of multiplicity $d$, giving a fixed space of codimension at least $2d \ge 2$.  This contradicts the fact that $\gamma_0$ is a pseudoreflection (fixed space of codimension~$1$).  Hence $\gamma_0$ fixes every block, so $I_0$ acts trivially on the permutation representation of $\pi$, i.e.\ $\pi$ is unramified at $u = 0$.
+Because $\cM_A^{\mathrm{mid}}|_{I_\infty}$ is a sum of characters of slope at most~$1$ by~\eqref{eq:Iinf}, the wild inertia group $I_\infty^{(>1)}$ acts trivially, and Proposition~\ref{prop:rh} shows that $\pi$ is a linearized Artin--Schreier cover of degree $k = 2^a$ ($a \ge 1$).
+
+For $s = 2$ with $e_1(\bfh) \neq 0$, we already have a contradiction with no modulus-$3$ hypothesis: $k = 2^a \ge 2$ would have to divide $r_A^{\mathrm{mid}} = 5$, which is impossible.  For general $s \ge 2$, the linearized Artin--Schreier cover yields a self-twist
+\[
+\cM_A^{\mathrm{mid}} \;\cong\; \cM_A^{\mathrm{mid}}\otimes\cL_\psi(\delta u)
+\]
+for some nonzero $\delta \in \overline{\Fq}^\times$, and applying $\FT_\psi^{-1}$ gives
+\[
+\frac{A(x+\delta)}{A(x)} \;\in\; \bigl(\overline{\Fq}(x)^\times\bigr)^3 .
+\]
+Comparing divisors modulo~$3$ shows that $\delta \neq 0$ stabilizes $\Div(A_P)\bmod 3$ over $\overline{\Fq}$, contradicting $P \notin \mathcal{B}_{\bfh}$.
+
+Thus $|G_{\mathrm{geom}}(\cH_{P,D,\bfh})| = \infty$ for every $P \notin \mathcal{B}_{\bfh}$ and every $D \in E^\times$.  Theorem~\ref{thm:cartan} gives $\tau_4 \ge 2$, hence $\delta = 1$, and the good-prime density is $\rho = 1$.  With $M_{2s}^{\mathrm{sq}} = 12s-8$, Theorem~\ref{thm:global-assembly} in Section~\ref{sec:sieve} gives
+\[
+\kappa_{2s}^{\mathrm{sq}}
+\;=\; \frac{\rho\delta}{8(M_{2s}^{\mathrm{sq}}+1)^2}
+\;=\; \frac{1}{8(12s-7)^2} .
+\]
+\end{proof}
+
+\subsection{Route 1C: the Frobenius-controllable open locus}
+\label{sec:route1c}
+
+\begin{definition}[Frobenius-controllable good-reduction locus]
+\label{def:openlocus}
+Let $\widetilde{\cC}_{\bfh}$ be the smooth projective model of $z^3 = A_0(x,T)$ over $K = \F_{q_0}(T^{1/2})$, let
+\[
+V_2 \;:=\; \Jac(\widetilde{\cC}_{\bfh})[2](\overline K)[\chi_3]
+\]
+be the $\chi_3$-eigenspace of the \'etale $2$-torsion, and let $B_{\bfh}$ denote the reduced $0$-dimensional scheme of triple fibers of $z^3 = A_0(x,T)$ above all deleted unramified punctures (including the point at infinity when $3 \mid m_\infty$).  Let $\widetilde L_2/K$ be the Galois closure over $\Fq(T^{1/2})$ of the compositum of the splitting field of $V_2$ with the splitting field of $B_{\bfh}$ (and, when $r = [\Fq:\Ftwo]$ is even, adjoin the constant quadratic extension $\F_{q^2}/\Fq$ to $\widetilde L_2$).  A prime $\mathfrak{p}$ of $K$ belongs to $\cU_{\bfh}$ when:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\widetilde{\cC}_{\bfh}$ has good reduction $\widetilde{\cC}_{\bfh,\mathfrak{p}}$ at $\mathfrak{p}$ (extending to a smooth projective curve over $\mathcal{O}_{K,\mathfrak{p}}$);
+\item $V_2$ is unramified at $\mathfrak{p}$ and \emph{commutes with specialization}: the specialization map induces a $\Gal(\overline{k(\mathfrak{p})}/k(\mathfrak{p}))$-equivariant isomorphism
+\[
+V_2 \;\xrightarrow{\;\sim\;}\; \Jac(\widetilde{\cC}_{\bfh,\mathfrak{p}})[2]\bigl(\overline{k(\mathfrak{p})}\bigr)[\chi_3] ;
+\]
+\item the deleted unramified boundary extends to a \emph{finite \'etale} scheme $\mathcal{B}_{\bfh}$ over $\mathcal{O}_{K,\mathfrak{p}}$ whose special fiber $\mathcal{B}_{\bfh,\mathfrak{p}}$ consists of the reduced deleted unramified triple fibers of $z^3 = A_0(x) \bmod \mathfrak{p}$, so that the Frobenius action on both $V_2$ and $H^0_{\mathrm{\acute{e}t}}(\mathcal{B}_{\bfh,\mathfrak{p}},\Ftwo)[\chi_3]$ is determined by the Frobenius conjugacy class $[\Frob_{\mathfrak{p}}] \subset \Gal(\widetilde L_2/K)$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Mod-$2$ Hasse--Witt Chebotarev criterion]
+\label{prop:chebotarev}
+Let $\bfh$ be a $2s$-tuple with $2s \ge 6$ and $\bfbeta \neq 0$.  If there exists an even-degree prime $P_0 \nmid \Delta(\bfh)$ of $\Fq[T]$ whose associated prime $\mathfrak{p}_0$ of $K$ lies in $\cU_{\bfh}$ and satisfies $s_1(P_0) \not\equiv 0 \pmod 2$, then there is a set of even-degree primes $P$ of $\Fq[T]$ of strictly positive logarithmic density $\rho(\bfh) > 0$ on which $s_1(P) \not\equiv 0 \pmod 2$, and for each such $P$ \emph{at least} two thirds of $D \in E_P^\times$ satisfy
+\[
+N_{\mathrm{nc}}(D^{-2}A_0;E_P)
+\;\equiv\; \Tr_{\Ffour/\Ftwo}\bigl(\xi s_1(P)\bigr)
+\;=\; 1 \pmod 2 .
+\]
+\end{proposition}
+
+\begin{proof}
+For any prime $\mathfrak{p} \in \cU_{\bfh}$ with residue field $E_{\mathfrak{p}} = \F_{q_{\mathfrak{p}}}$ ($3 \mid q_{\mathfrak{p}}-1$), counting points on the smooth projective curve $\widetilde{\cC}_{\bfh,\mathfrak{p}}$ weighted by $\chi_3$ and subtracting the finite \'etale boundary $\mathcal{B}_{\bfh,\mathfrak{p}}$ yields the exact eigenspace trace formula
+\[
+s_1(\mathfrak{p})
+\;=\; -\Tr\Bigl(\Frob_{\mathfrak{p}} \mid H^1_{\mathrm{\acute{e}t}}\bigl(\widetilde{\cC}_{\bfh,\mathfrak{p}},\overline{\Q}_\ell\bigr)[\chi_3]\Bigr)
+\;-\; \Tr\Bigl(\Frob_{\mathfrak{p}} \mid H^0_{\mathrm{\acute{e}t}}\bigl(\mathcal{B}_{\bfh,\mathfrak{p}},\overline{\Q}_\ell\bigr)[\chi_3]\Bigr) .
+\]
+By Definition~\ref{def:openlocus}\textup{(ii)}--\textup{(iii)}, the specialization isomorphism for the \'etale $2$-torsion $\chi_3$-eigenspace and the finite \'etaleness of $\mathcal{B}_{\bfh}$ over $\mathcal{O}_{K,\mathfrak{p}}$ imply that reducing modulo~$2$ in $\Z[\zeta_3]/(2) \cong \Ffour$ expresses $s_1(\mathfrak{p}) \bmod 2$ as the difference of the mod-$2$ Frobenius traces on $V_2$ and $H^0_{\mathrm{\acute{e}t}}(B_{\bfh,\overline K},\Ftwo)[\chi_3]$.  Hence $s_1(\mathfrak{p}) \bmod 2 \in \Ffour$ depends solely on the Frobenius conjugacy class $[\Frob_{\mathfrak{p}}] \subset \Gal(\widetilde L_2/K)$.
+
+Let $C_0 \subset \Gal(\widetilde L_2/K)$ be the union of conjugacy classes (under $\Gal(\widetilde L_2/\Fq(T^{1/2}))$) on which this mod-$2$ trace difference is nonzero; $C_0$ is nonempty because $[\Frob_{\mathfrak{p}_0}] \in C_0$.  Note that the purely inseparable extension $\Fq(T^{1/2})/\Fq(T)$ induces a degree- and norm-preserving bijection on primes.
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Odd $r$ ($q_0 = q^2$):} The extension $K/\Fq(T^{1/2})$ is a constant quadratic extension.  By the function-field Chebotarev density theorem over $K$, the set of primes $\mathfrak{p} \in \cU_{\bfh}$ of $K$ with $[\Frob_{\mathfrak{p}}] \in C_0$ has positive logarithmic density $\delta_K > 0$: $\sum_{\deg\mathfrak{p}\le y,\,[\Frob_{\mathfrak{p}}]\in C_0} |\mathfrak{p}|^{-1} = \delta_K \log y + O(1)$.  Primes $\mathfrak{p}$ of $K$ lying over odd-degree primes $P$ of $\Fq[T]$ are inert with $|\mathfrak{p}| = |P|^2$, so their reciprocal-norm sum $\sum_{P\text{ odd}} |P|^{-2} < \infty$ converges.  Every remaining prime $\mathfrak{p}$ lies over an even-degree prime $P$ of $\Fq[T]$ (degree $2d$), which splits into two conjugate primes $\mathfrak{p}_1,\mathfrak{p}_2$ of $K$ of degree $d$ and the same norm $|\mathfrak{p}_i| = |P| = q^{2d}$; fixing one $\Fq$-embedding $\F_{q^2} \hookrightarrow E_P$ identifies $s_1(\mathfrak{p}_1)$ with $s_1(P)$, while passing to the conjugate prime $\mathfrak{p}_2$ applies the nontrivial $\F_{q^2}/\Fq$-Galois automorphism (replacing $\chi_3$ by $\overline{\chi_3} = \chi_3^2$, so $s_1(\mathfrak{p}_2) = \overline{s_1(\mathfrak{p}_1)}$, and reducing modulo~$2$ in $\Z[\zeta_3]/(2) \cong \Ffour$ to the Frobenius conjugate $s_1(\mathfrak{p}_1)^2$), which preserves \emph{nonvanishing}: $s_1(\mathfrak{p}_1) \not\equiv 0 \pmod 2 \iff s_1(\mathfrak{p}_2) \not\equiv 0 \pmod 2 \iff s_1(P) \not\equiv 0 \pmod 2$.  Because $C_0$ is $\Gal(\widetilde L_2/\Fq(T^{1/2}))$-conjugation-stable, $\mathfrak{p}_1$ and $\mathfrak{p}_2$ belong to $C_0$ simultaneously.  Dividing by this $2$-to-$1$ count yields
+\[
+\sum_{\substack{\deg P \le y,\; 2\mid\deg P \\ s_1(P)\not\equiv 0\pmod 2}} \frac{1}{|P|}
+\;=\; \frac{\delta_K}{2}\log y + O(1),
+\]
+giving positive logarithmic density $\rho(\bfh) = \delta_K/2 > 0$.
+\item \emph{Even $r$ ($q_0 = q$):} Here $K = \Fq(T^{1/2})$ and $\F_{q^2} \subset \widetilde L_2$.  Because $\deg P_0$ is even, $\Frob_{\mathfrak{p}_0}$ fixes $\F_{q^2}$, so restricting $C_0$ to the coset $\Gal(\widetilde L_2 / \F_{q^2}(T^{1/2}))$ selects strictly even-degree primes $P$ of $\Fq[T]$ with $s_1(P) \not\equiv 0 \pmod 2$, and Chebotarev's theorem over $K$ yields positive logarithmic density $\rho(\bfh) > 0$.
+\end{itemize}
+Finally, for any such even-degree prime $P$ with $s_1(P) \not\equiv 0 \pmod 2$, as $D$ ranges over $E_P^\times$ the cubic character $\xi = D^{-2(q_P-1)/3}$ ranges uniformly over $\Ffour^\times$, so $\Tr_{\Ffour/\Ftwo}(\xi s_1(P)) = 1$ for exactly two of the three values of $\xi$, giving $N_{\mathrm{nc}}(D^{-2}A_0;E_P) \equiv 1 \pmod 2$ for two thirds of $D \in E_P^\times$ (while the remaining one third is left undecided).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:witness}]
+Proposition~\ref{prop:chebotarev} supplies a set of even-degree primes of logarithmic density $\rho(\bfh) > 0$ for which at least two thirds of $D \in E_P^\times$ have $N_{\mathrm{nc}}$ odd, and hence $v_2(W(u,w)) = m < 2m = v_2(q_P)$ on all of $E_P^2$ by~\eqref{eq:congr-even}.  For every sufficiently large $q_P > D(s) + 6s$, Propositions~\ref{prop:purity} and~\ref{prop:strat} guarantee a point $(u,w) \in V_{t_P}(E_P)\setminus\cE_{\bfh,P}(E_P)$, where $\Tr(\Frob_{E_P,(u,w)}\mid\cH_{t_P}) = \psi_{E_P}(w\sigma D)W(u,w)/q_P \in \Q\setminus\Z$ is non-integral; hence $G_{\mathrm{arith}}$ is infinite, and by Proposition~\ref{prop:irred} so is $G_{\mathrm{geom}}$.  Theorem~\ref{thm:cartan} then gives $\tau_4 \ge 2$ for those $D$, and for all sufficiently large $q_P$ Proposition~\ref{prop:fourthmoment} and Proposition~\ref{prop:pinch}\textup{(i)} give $c_P \le 1 - \frac{1}{4(M_{2s}+1)^2}$ for at least two thirds of $D \in E_P^\times$ (bounding the remaining undecided third trivially by $1$).  Averaging the class-constant local $L^1$ bound over $D \in E_P^\times$ gives
+\[
+\overline c_P \;\le\; \frac{2c_P + 1}{3},
+\qquad
+1 - \overline c_P \;\ge\; \frac{2}{3}(1 - c_P) \;\ge\; \frac{2}{3}\cdot\frac{\delta}{4(M_{2s}+1)^2} .
+\]
+With $\delta = 1$ and $M_{2s} = 14s - 8$, Theorem~\ref{thm:global-assembly} in Section~\ref{sec:sieve} yields
+\[
+\kappa_{2s}
+\;=\; \frac{\rho(\bfh)}{2}\cdot\frac{2}{3}\cdot\frac{1}{4(14s-7)^2}
+\;=\; \frac{\rho(\bfh)}{12(14s-7)^2} .
+\]
+\end{proof}
+
+\section{Global assembly via Double-Frobenius Plancherel and a uniform Selberg sieve}
+\label{sec:sieve}
+
+\subsection{Why naive Chinese-remainder equidistribution fails}
+\label{sec:crt-failure}
+
+Fix $c_0 \in \Fq^\times$, $D_1$, $G_0$ and $H$, and write $F_1 = c_0 D_1 D_2 G_0 H$.  For $P \mid D_1$,
+\[
+D_P^2 \;\equiv\; c_0 D_1' D_2 G_0 H \pmod P .
+\]
+If $D_2$ ranged over \emph{all} monic polynomials of the prescribed degree $N$ and were conditioned only on $\gcd(D_2,D_1) = 1$, the Chinese remainder theorem would give exact equidistribution of $D_2 \bmod D_1$ as soon as $N \ge \deg D_1$.  The actual $D_2$ must be $y$-rough and carries squarefree and coprimality conditions, and a degree inequality alone does not make these conditions independent of the residue class.
+
+A concrete failure occurs over $\Ftwo[T]$ with $\deg D_1 = 4$ and $D_1$ irreducible, $y = 4$ and $\deg D_2 = 9$.  Every admissible $y$-rough $D_2$ of degree~$9$ is irreducible, and there are $56$ of them, which cannot be equidistributed among the $15$ unit classes modulo $D_1$, even though $4 \le 13/3$.
+
+\subsection{The exact unweighted per-class Selberg upper bound}
+\label{sec:selberg}
+
+\begin{proposition}[Uniform unweighted Selberg sieve per unit class]
+\label{prop:selberg}
+Let $D_1 \in \Fq[T]$ be monic squarefree of degree $a = \deg D_1 \ge 0$, let $N > a$, let $y \ge 1$, and let $c \in (\Fq[T]/D_1)^\times$ be any unit residue class modulo $D_1$.  Put
+\begin{equation}
+\label{eq:sieve-support}
+B \;:=\; \left\lfloor \frac{N-a}{2} \right\rfloor ,
+\qquad
+P_{y,D_1} \;:=\; \prod_{\substack{\deg P \le y \\ P \nmid D_1}} P ,
+\end{equation}
+and
+\begin{equation}
+\label{eq:GB}
+G_{D_1}(B) \;:=\; \sum_{\substack{d \mid P_{y,D_1} \\ \deg d \le B}}\prod_{P \mid d}\frac{1}{|P|-1},
+\qquad
+G_{D_1}(y) \;:=\; \sum_{d \mid P_{y,D_1}}\prod_{P \mid d}\frac{1}{|P|-1}
+\;=\; \prod_{\substack{\deg P \le y \\ P \nmid D_1}}\Bigl(1 - \frac{1}{|P|}\Bigr)^{-1} .
+\end{equation}
+Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every pair of divisors $d,e \mid P_{y,D_1}$ with $\deg d, \deg e \le B$, the least common multiple $[d,e]$ is coprime to $D_1$ and satisfies
+\[
+\deg\bigl([d,e]\bigr) \;\le\; \deg d + \deg e \;\le\; 2B \;\le\; N - a ,
+\]
+so the count of $D_2 \in \M_N(\Fq)$ with $D_2 \equiv c \pmod{D_1}$ and $[d,e] \mid D_2$ equals $q^{N-a}/|[d,e]|$ \emph{exactly}.  Consequently the unweighted $y$-rough count in the class $c$ satisfies
+\begin{equation}
+\label{eq:selberg-unweighted}
+S(N;D_1,c,y)
+\;:=\; \#\bigl\{D_2 \in \M_N(\Fq) : D_2 \equiv c \pmod{D_1},\; (D_2, P_{y,D_1}) = 1\bigr\}
+\;\le\; \frac{q^{N-a}}{G_{D_1}(B)} .
+\end{equation}
+\item The truncated Selberg denominator satisfies the Markov lower bound
+\begin{equation}
+\label{eq:markov}
+\frac{G_{D_1}(B)}{G_{D_1}(y)} \;\ge\; 1 - \frac{y}{B} \;\ge\; \frac12
+\qquad\text{whenever } B \ge 2y .
+\end{equation}
+\item Whenever $B \ge 2y$ and $D_1$ is $y$-smooth,
+\begin{equation}
+\label{eq:selberg}
+S(N;D_1,c,y)
+\;\le\; 2\,q^{N-a}\prod_{\substack{\deg P \le y \\ P \nmid D_1}}\Bigl(1 - \frac{1}{|P|}\Bigr)
+\;=\; \frac{2\,q^N}{\phi(D_1)}\prod_{\deg P \le y}\Bigl(1 - \frac{1}{|P|}\Bigr) .
+\end{equation}
+In particular, if $W \colon (\Fq[T]/D_1)^\times \to [0,\infty)$ is any nonnegative weight that is \emph{constant on each unit residue class} modulo $D_1$, then factoring $W(c)$ outside~\eqref{eq:selberg} before summing over $c \in (\Fq[T]/D_1)^\times$ gives
+\begin{equation}
+\label{eq:selberg-weighted}
+\sum_{\substack{D_2 \in \M_N(\Fq) \\ D_2\ y\text{-rough}}} W(D_2 \bmod D_1)
+\;\le\;
+2\,q^N \prod_{\deg P \le y}\Bigl(1 - \frac{1}{|P|}\Bigr)
+\cdot \frac{1}{\phi(D_1)}\sum_{c \in (\Fq[T]/D_1)^\times} W(c) .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For part~\textup{(i)}, let $\lambda_d$ be real Selberg sieve weights supported on $d \mid P_{y,D_1}$ with $\deg d \le B$ and $\lambda_1 = 1$ (see Klurman, Mangerel and Ter\"av\"ainen~\cite{KlurmanMangerelTeravainen2023LogChowla}, Lemma~4.12).  Because $c \in (\Fq[T]/D_1)^\times$, any $D_2 \equiv c \pmod{D_1}$ is automatically coprime to $D_1$, so $(D_2, P_{y,D_1}) = 1$ is equivalent to $D_2$ being $y$-rough.  Expanding the nonnegative majorant gives
+\begin{align*}
+S(N;D_1,c,y)
+&\;\le\; \sum_{\substack{D_2 \in \M_N(\Fq) \\ D_2 \equiv c \pmod{D_1}}}\Bigl(\sum_{d \mid (D_2,P_{y,D_1})}\lambda_d\Bigr)^2 \\
+&\;=\; \sum_{\substack{d,e \mid P_{y,D_1} \\ \deg d,\deg e \le B}}\lambda_d\lambda_e
+\,\#\bigl\{D_2 \in \M_N(\Fq) : D_2 \equiv c \pmod{D_1},\; [d,e] \mid D_2\bigr\} .
+\end{align*}
+Since $[d,e] \mid P_{y,D_1}$ is coprime to $D_1$ and $\deg([d,e]) \le \deg d + \deg e \le 2B \le N - a$, the Chinese remainder theorem gives the exact count $q^{N-a}/|[d,e]|$ with zero remainder.  Standard Selberg diagonalization of $\sum_{d,e}\lambda_d\lambda_e/|[d,e]|$ yields the exact minimum $1/G_{D_1}(B)$, proving~\eqref{eq:selberg-unweighted}.
+
+For part~\textup{(ii)}, normalize the summands in~\eqref{eq:GB} to a product probability measure $\nu$ on the divisors $d \mid P_{y,D_1}$.  Under $\nu$ each prime $P \mid P_{y,D_1}$ divides $d$ independently with probability
+\[
+\frac{(|P|-1)^{-1}}{1 + (|P|-1)^{-1}} \;=\; \frac{1}{|P|},
+\]
+so the expected total degree satisfies
+\[
+\E_\nu[\deg d]
+\;=\; \sum_{\substack{\deg P \le y \\ P \nmid D_1}}\frac{\deg P}{|P|}
+\;\le\; \sum_{j=1}^{y} j\,\pi_q(j)\,q^{-j}
+\;\le\; \sum_{j=1}^{y} j\cdot\frac{1}{j}
+\;=\; y ,
+\]
+using the elementary prime-count \emph{inequality} $\pi_q(j)q^{-j} \le 1/j$ (since $j\pi_q(j) \le q^j$ for every $j \ge 1$).  Markov's inequality gives $\nu(\deg d > B) \le y/B$, and therefore $G_{D_1}(B)/G_{D_1}(y) = \nu(\deg d \le B) \ge 1 - y/B$, which is~\eqref{eq:markov}.
+
+For part~\textup{(iii)}, combining~\eqref{eq:selberg-unweighted} and~\eqref{eq:markov} gives the first inequality in~\eqref{eq:selberg}; because $D_1$ is squarefree and $y$-smooth, $\prod_{P \mid D_1}(1 - |P|^{-1}) = \phi(D_1)/|D_1| = \phi(D_1)q^{-a}$, giving the equality in~\eqref{eq:selberg}.  Finally, because $W(c) \ge 0$ is constant on each unit class $c \in (\Fq[T]/D_1)^\times$, summing $W(c)\,S(N;D_1,c,y)$ over all $c \in (\Fq[T]/D_1)^\times$ and applying~\eqref{eq:selberg} term-by-term yields~\eqref{eq:selberg-weighted}.
+\end{proof}
+
+\begin{remark}
+\label{rem:selberg-sanity}
+Over $\Ftwo[T]$ with $D_1 = T^4 + T + 1$ ($a = 4$), $N = 12$ and $y = 2$, one has $B = \lfloor(12-4)/2\rfloor = 4 = 2y$, $P_{2,D_1} = T(T+1)(T^2+T+1)$ of degree~$4$, $G_{D_1}(4) = G_{D_1}(2) = 16/3$, and $q^{N-a} = 256$ monics per unit class; the unweighted bound~\eqref{eq:selberg-unweighted} gives $q^{N-a}/G_{D_1}(B) = 256/(16/3) = 48$, matching the exact count of $48$ $2$-rough monics in every unit class ($48 \le 48$).  Note also that~\eqref{eq:selberg-weighted} relies specifically on $W$ being \emph{class-constant} modulo $D_1$; arbitrary prime-factor weights of $D_2$ do not factor outside~\eqref{eq:selberg}.
+\end{remark}
+
+\subsection{Complete global assembly and the exponent formula}
+\label{sec:exponents}
+
+We now assemble the local bounds into a complete global full-space theorem (building on the Double-Frobenius localization identity of~\cite{CompanionChar2Collapse2026}) covering both unholed correlations (Theorems~\ref{thm:main4pt}, \ref{thm:puresquare} and~\ref{thm:witness}) and holed correlations (Corollary~\ref{cor:evenmoments}).
+
+\begin{theorem}[Global Double-Frobenius Plancherel and Selberg assembly]
+\label{thm:global-assembly}
+Let $q = 2^r$, let $\bfh = (h_1,\dots,h_L) \in \Fq[T]^L$ be pairwise distinct shift parameters, let $I \subset \{1,\dots,L\}$ have even cardinality $|I| = 2s \ge 2$, and set $J := \{1,\dots,L\}\setminus I$.
+Suppose that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item there is a uniform $L^\infty$ constant $M \ge 1$ such that $\|g_{P,I;\bfh}^{(D)}\|_\infty \le M$ for every irreducible $P \nmid \Delta(\bfh)$ and every $D \in E_P^\times$;
+\item there is a set $\mathcal{P}_{\mathrm{good}}$ of monic irreducibles $P \nmid \Delta(\bfh)$ of logarithmic density $\rho \in (0,1]$ (i.e.\ $\sum_{\deg P \le y,\, P \in \mathcal{P}_{\mathrm{good}}} |P|^{-1} = \rho\log y + O(1)$), a threshold $d_0 \ge 1$, and a constant $\bar c \in (0,1)$ such that for every $P \in \mathcal{P}_{\mathrm{good}}$ with $\deg P \ge d_0$, the $D$-averaged local $L^1$ norm satisfies
+\begin{equation}
+\label{eq:avg-l1-hyp}
+\overline{c}_P \;:=\; \frac{1}{|P|-1}\sum_{D \in E_P^\times}\E_{u,v}\bigl[g_{P,I;\bfh}^{(D)}(u,v)\bigr] \;\le\; \bar c \;<\; 1 .
+\end{equation}
+\end{enumerate}
+Then for every $\varepsilon > 0$ and all $n \to \infty$ (both even and odd),
+\begin{equation}
+\label{eq:global-assembly}
+\frac{1}{q^n}\left|\sum_{F \in \M_n(\Fq)}\Bigl(\prod_{j \in I}\mu(F + h_j^2)\Bigr)\Bigl(\prod_{\ell \in J}\mu^2(F + h_\ell^2)\Bigr)\right|
+\;\ll_{q,\bfh,L,\varepsilon}\; n^{-\kappa + \varepsilon},
+\qquad \kappa \;=\; \frac{\rho(1 - \bar c)}{2} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $m := \lfloor n/2 \rfloor$ and $F = F_0^2 + T F_1^2 \in \M_n(\Fq)$.  For even $n = 2m$ we have $F_0 \in \M_m(\Fq)$ and $F_1 \in \Fq[T]_{<m}$; for odd $n = 2m+1$ we have $F_1 \in \M_m(\Fq)$ and $F_0 \in \Fq[T]_{\le m}$.  Fix $\varepsilon > 0$, choose $\varepsilon_0 > 0$ with $\varepsilon_0 \ln M < \varepsilon/2$, and set for all sufficiently large $m$:
+\[
+K_0 := \lceil 2\log_q m \rceil,
+\qquad
+R := \varepsilon_0 \ln m,
+\qquad
+y := \lfloor m/R \rfloor,
+\qquad
+h^* := \bigl\lfloor \rho(1-\bar c)\log_q y - R\log_q M \bigr\rfloor .
+\]
+For any nonzero $F_1$, factor $F_1 = c_0 M_1 H$ uniquely with $c_0 \in \Fq^\times$, $H$ monic squarefull of degree $h$, and $M_1$ monic squarefree coprime to $H$ of degree $d - h$, where $d := \deg F_1 = m - k$ ($k = 0$ when $n$ is odd).  Further factor $M_1 = D_1 D_2 G_0$ with $G_0 := \gcd(M_1,\Delta(\bfh))$ (so $\deg G_0 \le \deg\Delta(\bfh)$),
+\[
+D_1 \;:=\; \prod_{\substack{P \mid M_1,\; P \nmid \Delta(\bfh) \\ \deg P \le y}} P,
+\qquad
+D_2 \;:=\; \prod_{\substack{P \mid M_1,\; P \nmid \Delta(\bfh) \\ \deg P > y}} P ,
+\]
+so $\omega(D_2) \le m/y \le R + 1$.  Let $D_{\mathrm{sm}}^{\mathrm{all}}(F_1) := \prod_{P \mid F_1,\,\deg P \le y} P$ be the squarefree product of all small-degree primes dividing $F_1$ (so $D_1 \mid D_{\mathrm{sm}}^{\mathrm{all}}(F_1)$), and set
+\[
+L_k \;:=\; \left\lfloor \frac{m - k - h^* - \deg\Delta(\bfh) - 4y - 1}{2} \right\rfloor .
+\]
+For sufficiently large $m$ we have $L_k \ge 0.45 m$, and simultaneously $L_k \le \lfloor m/2 \rfloor - k$ (for even $n$) and $L_k \le \lfloor(m-1)/2\rfloor$ (for odd $n$).
+Partition $F_1$ into four exhaustive regions.
+
+\emph{Region~I ($F_1 = 0$ or $k > K_0$; even $n$ only).}  There are at most $q^{m-K_0}$ such $F_1$ and $q^m$ choices of $F_0$, contributing at most $q^{-K_0} \le m^{-2}$ after dividing by $q^{2m}$.
+
+\emph{Region~II ($0 \le k \le K_0$ and $h = \deg H > h^*$).}  Since the number of monic squarefull polynomials of degree $h$ is at most $(1 - q^{-1/2})^{-1}q^{h/2} = O_q(q^{h/2})$, summing over $h > h^*$ and $M_1 \in \M_{d-h}$ contributes $\ll_q \sum_{h > h^*} q^{-h/2} \ll_q q^{-h^*/2}$.
+
+\emph{Region~III ($0 \le k \le K_0$, $h \le h^*$, and $\deg D_{\mathrm{sm}}^{\mathrm{all}}(F_1) > L_k$).}  Every monic squarefree $y$-smooth polynomial $D$ of degree $> L_k$ divides $q^{d-\deg D}$ elements of $\M_d(\Fq)$.  By Rankin's trick with $\alpha := (\ln R)/y$ and $\pi_q(j)q^{-j} \le 1/j$,
+\begin{align*}
+\frac{1}{q^d}\,\#\bigl\{F_1 \in \M_d(\Fq) : \deg D_{\mathrm{sm}}^{\mathrm{all}}(F_1) > L_k\bigr\}
+&\;\le\; e^{-\alpha L_k}\prod_{\deg P \le y}\bigl(1 + e^{\alpha\deg P}q^{-\deg P}\bigr) \\
+&\;\le\; e^e\,y\,\exp\bigl(-\alpha L_k + e\cdot e^{\alpha y}\bigr) .
+\end{align*}
+Since $L_k \ge 0.45 m$ and $\alpha y = \ln R$, this is at most $e^e m \exp(-0.45 R\ln R + eR) = O_{\varepsilon_0}(m^{-1})$.
+
+\emph{Region~IV (Good bulk: $0 \le k \le K_0$, $0 \le h \le h^*$, and $\deg D_{\mathrm{sm}}^{\mathrm{all}}(F_1) \le L_k$).}
+Because $(F + h_j^2)' = F_1^2$ is shared by all $L$ actual square shifts and $1 \le k \le K_0 \le d - \max_j\deg h_j$ (for even $n$; $\max_j\deg h_j < m$ for odd $n$), Double-Frobenius CRT localization (Theorem~4.1 of the companion release~\cite{CompanionChar2Collapse2026}, applied pairwise across $j \in I$ together with zero-extension for the hole indices $\ell \in J$, where $\mu^2(F+h_\ell^2) = 1 - \mathbf{1}_{\exists P:\,P^2 \mid F+h_\ell^2}$) factors the product over $P^e \parallel F_1$:
+\[
+\Bigl(\prod_{j \in I}\mu(F_0^2 + TF_1^2 + h_j^2)\Bigr)\Bigl(\prod_{\ell \in J}\mu^2(F_0^2 + TF_1^2 + h_\ell^2)\Bigr)
+\;=\; \prod_{P^e \parallel F_1}\chi_{P^e,F_1,I;\bfh}(A \bmod P^e, B \bmod P^e),
+\]
+where $F_0 = A^2 + TB^2$, and at every simple prime $P \mid D_1 D_2$ the factor $\chi_{P,F_1,I;\bfh}$ is the local character of Section~\ref{sec:core} with $D_P^2 \equiv F_1' \pmod P$ (which is nonvanishing because $P \parallel F_1$ and every irreducible $P \in \Fq[T]$ is separable; on $P \mid D_1$, Leibniz's rule gives $F_1' \equiv c_0 D_1' D_2 G_0 H \pmod P$, which depends only on $D_2 \bmod P$).
+
+Writing $F_0 = A^2 + TB^2$ places $(A,B)$ in an affine box $(A_0 + V_{m_A})\times(B_0 + V_{m_B})$ with $(m_A,m_B) = (\lceil m/2\rceil,\lfloor m/2\rfloor)$ for even $n = 2m$ and $(\lfloor m/2\rfloor + 1, \lceil m/2\rceil)$ for odd $n = 2m+1$.  Fixing $(a_H,b_H) \in (\Fq[T]/(H))^2$ restricts $(A,B)$ to affine translates of $U_H := H V_{m_A-h}$ and $V_H := H V_{m_B-h}$ inside $R_1 := \Fq[T]/(M_1)$ ($|R_1| = q^{d-h}$), which embed injectively since $k \le m_B$.  Under the pairing $\langle x,y\rangle_{M_1} := \Tr_{\Fq/\Ftwo}(\Res_\infty(\frac{xy}{M_1}\,dT))$, their orthogonal complements $U_H^\perp = H^{-1}V_{d-m_A}$ and $V_H^\perp = H^{-1}V_{d-m_B}$ have dimensions $d - m_A$ and $d - m_B$ independent of $h$.  Applying two-dimensional Plancherel on $R_1^2$ on each $(a_H,b_H)$ class and summing over the $q^{2h}$ classes gives the exact prefactor $q^{2h}\cdot q^{d-h} = q^{d+h}$.  Because $a := \deg D_1 \le \deg D_{\mathrm{sm}}^{\mathrm{all}}(F_1) \le L_k \le \min(d - m_A, d - m_B)$ and $\gcd(M_1' H, D_1) = 1$, the frequency projection $(u_0,v_0) \in V_{d-m_A}\times V_{d-m_B} \mapsto (u_0/(M_1'H), v_0/(M_1'H))_{P \mid D_1}$ is surjective with uniform fibers.  Bounding $g_P \le |P|$ on $P \mid G_0$ (product $\le q^{\deg\Delta(\bfh)}$), $\|g_P\|_\infty \le M$ on $P \mid D_2$ (product $\le M^{\omega(D_2)} \le M^{R+1}$), and averaging over the surjective $D_1$-coordinates yields the per-$F_1$ Plancherel bound
+\begin{equation}
+\label{eq:per-F1-plancherel}
+\bigl|S(F_1;n)\bigr|
+\;\le\; q^{d+h}\,q^{\deg\Delta(\bfh)}\,M^{R+1} \prod_{P \mid D_1} w_P\bigl(D_P(D_2 \bmod D_1)\bigr),
+\end{equation}
+where $w_P(D_P) := \E_{u,v}[g_{P,I;\bfh}^{(D_P)}(u,v)] \in [0,1]$ (by Parseval and Cauchy--Schwarz, $\E[g_{P,I;\bfh}^{(D_P)}] \le (\E[(g_{P,I;\bfh}^{(D_P)})^2])^{1/2} \le 1$ for every $P \nmid \Delta(\bfh)$ and every $D_P \in E_P^\times$).
+
+Now fix $c_0, k, h, H, G_0$ and $D_1$ (with $a = \deg D_1 \le L_k$), and set $N := \deg D_2 = d - h - \deg G_0 - a$.  By the definition of $L_k$,
+\[
+N - a \;=\; d - h - \deg G_0 - 2a \;\ge\; 4y + 1,
+\]
+so $B = \lfloor(N-a)/2\rfloor \ge 2y$.  Dropping the squarefree and coprimality-to-$\Delta(\bfh)H$ conditions on $D_2$ can only increase the nonnegative sum over $D_2 \in \M_N(\Fq)$ $y$-rough.  For fixed $c_0, D_1, G_0, H$, the weight $W(c) := \prod_{P \mid D_1} w_P(D_P(c)) \ge 0$ is \emph{constant on each unit class} $c \in (\Fq[T]/D_1)^\times$, and because $D_1$ is squarefree and coprime to $G_0 H$ while $x \mapsto x^2$ is bijective on each $E_P^\times$, the map $c \mapsto (D_P(c))_{P \mid D_1}$ is a bijection $(\Fq[T]/D_1)^\times \xrightarrow{\sim} \prod_{P \mid D_1} E_P^\times$.  Applying Proposition~\ref{prop:selberg}\textup{(iii)} therefore gives
+\[
+\sum_{\substack{D_2 \in \M_N(\Fq) \\ D_2\ y\text{-rough}}} W(D_2 \bmod D_1)
+\;\le\; 2\,q^N \prod_{\deg P \le y}\Bigl(1 - \frac{1}{|P|}\Bigr) \prod_{P \mid D_1}\overline{w}_P,
+\qquad
+\overline{w}_P := \frac{1}{|P|-1}\sum_{D_P \in E_P^\times} w_P(D_P) .
+\]
+Next, summing over all monic squarefree $y$-smooth $D_1$ with $\deg D_1 \le L_k$ (and dropping the degree cutoff by nonnegativity) gives
+\[
+\sum_{\substack{D_1\ y\text{-smooth sqfree} \\ \deg D_1 \le L_k}} q^N \prod_{P \mid D_1}\overline{w}_P
+\;\le\; q^{d - h - \deg G_0}\prod_{\deg P \le y}\Bigl(1 + \frac{\overline{w}_P}{|P|}\Bigr) .
+\]
+Multiplying by the Selberg roughness factor and using $(1 - |P|^{-1})(1 + \overline{w}_P |P|^{-1}) \le 1 - (1-\overline{w}_P)|P|^{-1} \le \exp(-(1-\overline{w}_P)/|P|)$, together with $\overline{w}_P \le 1$ for all $P$ and $\overline{w}_P \le \bar c$ on $\mathcal{P}_{\mathrm{good}}$ for $\deg P \ge d_0$, we obtain
+\[
+\prod_{\deg P \le y}\Bigl(1 - \frac{1}{|P|}\Bigr)\Bigl(1 + \frac{\overline{w}_P}{|P|}\Bigr)
+\;\le\; \exp\!\left(-\sum_{\substack{d_0 \le \deg P \le y \\ P \in \mathcal{P}_{\mathrm{good}}}}\frac{1 - \bar c}{|P|}\right)
+\;\ll_{q,\bfh}\; y^{-\rho(1-\bar c)} .
+\]
+Multiplying by the Plancherel prefactor $q^{d+h}q^{\deg\Delta(\bfh)}M^{R+1}$ in~\eqref{eq:per-F1-plancherel}, the factors $q^{+h}$ and $q^{-h}$ cancel identically!  Summing over $H \in \M_h^{\mathrm{sqfull}}$ ($O_q(q^{h/2})$ choices), $0 \le h \le h^*$, $G_0 \mid \Delta(\bfh)$ ($O_{\bfh}(1)$ choices), $c_0 \in \Fq^\times$ and $0 \le k \le K_0$, and dividing by $q^n$ (noting $q^{2d}/q^{2m} = q^{-2k}$ for even $n$ and $q^{2m}/q^{2m+1} = q^{-1}$ for odd $n$) yields
+\[
+\text{Contrib.\ IV}
+\;\ll_{q,\bfh,L}\; q^{h^*/2}\,M^R\,y^{-\rho(1-\bar c)} .
+\]
+
+Finally, combining Regions~I--IV with our choice of $h^*$ balances Region~II ($q^{-h^*/2}$) against Region~IV ($q^{h^*/2}M^R y^{-\rho(1-\bar c)}$), bounding both by $O_{q,\bfh,L}(M^{R/2} y^{-\rho(1-\bar c)/2})$.  Since $R = \varepsilon_0 \ln m$, $y = \lfloor m/R \rfloor$, and $\varepsilon_0 \ln M < \varepsilon/2$, we have $M^{R/2} y^{-\rho(1-\bar c)/2} \ll_{q,\bfh,L,\varepsilon} n^{-\rho(1-\bar c)/2 + \varepsilon}$, proving~\eqref{eq:global-assembly}.
+\end{proof}
+
+Applying Theorem~\ref{thm:global-assembly} to the local bounds of Sections~\ref{sec:route1a} and~\ref{sec:route1b} (where $J = \varnothing$ and $\delta = \tau_4 - 1 = 1$, giving $1 - c_P \ge \delta/(4(M+1)^2)$ for all sufficiently large $q_P$) yields the exact exponent formulas:
+\begin{equation}
+\label{eq:kappa-general}
+\kappa \;=\; \frac{\rho(1-\bar c)}{2}
+\;=\; \frac{\rho\delta}{8(M+1)^2}
+\qquad\text{when }\overline c_P \le c_P,
+\end{equation}
+and
+\begin{equation}
+\label{eq:kappa-general-cbar}
+\kappa \;=\; \frac{\rho\delta}{12(M+1)^2}
+\qquad\text{when }\overline c_P \le \frac{2c_P + 1}{3} .
+\end{equation}
+Substituting the $L^\infty$ budgets $M_4 = 20$, $M_4^{\mathrm{sq}} = 16$, $M_{2s}^{\mathrm{sq}} = 12s-8$, and $M_{2s} = 14s-8$ gives
+\[
+\kappa_4 = \frac{1}{8\cdot 21^2} = \frac{1}{3528},\qquad
+\kappa_4^{\mathrm{sq}} = \frac{1}{8\cdot 17^2} = \frac{1}{2312},
+\]
+\[
+\kappa_{2s}^{\mathrm{sq}} = \frac{1}{8(12s-7)^2},
+\qquad
+\kappa_{2s} = \frac{\rho(\bfh)}{12(14s-7)^2} .
+\]
+
+\begin{remark}
+\label{rem:sieve-preserves}
+Replacing the naive Chinese-remainder step by Proposition~\ref{prop:selberg} preserves every exponent identically: the per-class roughness factor $\prod_{\deg P \le y}(1-|P|^{-1})$ pairs directly with the smooth-divisor Euler product $\prod_{\deg P \le y}(1+\overline{w}_P/|P|)$ to produce $y^{-\rho(1-\bar c)}$, with no loss in $\rho$ or in $1 - \bar c$.  The price is that one obtains a global weighted upper bound rather than an exact equidistribution statement.
+\end{remark}
+
+\subsection{Proof of Corollary~\ref{cor:evenmoments}}
+\label{sec:proof-cor}
+
+\begin{proof}[Proof of Corollary~\ref{cor:evenmoments}]
+First we evaluate $|\M_n^{\mathrm{adm}}(\Fq;\bfh^2)|$.  For $n \ge \max(4q, 2\max_j\deg h_j + 1)$, set $z := \lfloor \log_q(n/4) \rfloor \ge 1$ and $P_{\le z} := \prod_{\deg P \le z} P$.  Then $\deg P_{\le z} = \sum_{d=1}^z d\,\pi_q(d) \le \sum_{d=1}^z q^d \le 2q^z \le n/2$, so $2\deg P_{\le z} \le n$.  At each prime $P$, the set of forbidden residue classes $\{h_j^2 \bmod P^2 : 1 \le j \le L\}$ has cardinality $\nu_{\bfh^2}(P) < |P| < |P|^2$ by~\eqref{eq:local-adm}.  By CRT modulo $P_{\le z}^2$, the set $A_z$ of $F \in \M_n(\Fq)$ satisfying $P^2 \nmid (F + h_j^2)$ for all $1 \le j \le L$ and all $\deg P \le z$ has exact cardinality $|A_z| = q^n\prod_{\deg P \le z}(1 - \nu_{\bfh^2}(P)/|P|^2)$.  Every $F \in A_z \setminus \M_n^{\mathrm{adm}}(\Fq;\bfh^2)$ is divisible modulo $P^2$ by $F + h_j^2 \equiv 0$ for some $1 \le j \le L$ and some prime $P$ with $z < \deg P \le \lfloor n/2 \rfloor$; each pair $(j,P)$ contributes exactly $q^{n - 2\deg P}$ polynomials in $\M_n(\Fq)$ (separately for even $n = 2m$ where $F_1 = 0$ is excluded from $\M_n^{\mathrm{adm}}$ at primes dividing $F_0 + h_j$ with $\deg P \le n/2$), giving
+\[
+\frac{|A_z \setminus \M_n^{\mathrm{adm}}(\Fq;\bfh^2)|}{q^n}
+\;\le\; L \sum_{z < \deg P \le n/2} |P|^{-2}
+\;\le\; L \sum_{d > z} \pi_q(d)\,q^{-2d}
+\;\le\; L \sum_{d > z} q^{-d}
+\;=\; O_{q,L}\bigl(n^{-1}\bigr) .
+\]
+Combining with $\prod_{\deg P > z}(1 - \nu_{\bfh^2}(P)/|P|^2)^{-1} = 1 + O_{q,L}(n^{-1})$ yields
+\[
+\frac{|\M_n^{\mathrm{adm}}(\Fq;\bfh^2)|}{q^n} \;=\; c_q(\bfh^2) + O_{q,L}\bigl(n^{-1}\bigr),
+\qquad c_q(\bfh^2) := \prod_P\left(1 - \frac{\nu_{\bfh^2}(P)}{|P|^2}\right) > 0 .
+\]
+
+For any $F \in \M_n^{\mathrm{adm}}(\Fq;\bfh^2)$ we have $\mu(F+h_j^2) \in \{\pm 1\}$ and $\mu^2(F+h_j^2) = 1$, so expanding $S_L(F)^{2k}$ and the antipodal-pair indicator $\mathbf{1}[\boldsymbol{\mu}(F) \in \{\bfeps,-\bfeps\}] = 2^{-(L-1)}\prod_{j=2}^{L}(1 + \epsilon_1\epsilon_j\mu(F+h_1^2)\mu(F+h_j^2))$ yields linear combinations of the constant term (multiplied by $\prod_{\ell=1}^{L}\mu^2(F+h_\ell^2)$) and the \emph{holed} even-order correlations
+\[
+C_{E;\bfh}(n) \;:=\; \frac{1}{q^n}\sum_{F \in \M_n(\Fq)}\Bigl(\prod_{j \in E}\mu(F+h_j^2)\Bigr)\Bigl(\prod_{\ell \in J}\mu^2(F+h_\ell^2)\Bigr)
+\]
+over nonempty even subsets $E \subset \{1,\dots,L\}$, with $J := \{1,\dots,L\}\setminus E$.  It therefore suffices to prove power-saving cancellation $C_{E;\bfh}(n) \ll_{q,\bfh,\varepsilon} n^{-\kappa_E + \varepsilon}$ ($\kappa_E > 0$) for every nonempty even subset $E$.
+
+\emph{Case~\textup{(a)} ($E$ has a nonzero translation period $\delta \in \Fq[T]\setminus\{0\}$).}
+For every prime $P \nmid \Delta(\bfh)\delta$ (which has logarithmic density $\rho = 1$) and every $D \in E_P^\times$, the unholed local character $\chi_{P,E}$ is invariant under translation in the nonzero direction $(\delta_{00},\delta_{01}) \bmod P$, so its two-dimensional Walsh transform is supported in the orthogonal half-space of size $q_P^2/2$.  Parseval and Cauchy--Schwarz give $\E_{u,v}[g_{P,E}^{(D)}] \le \sqrt{\frac{1}{2}(1 - |E|/q_P)} < 1/\sqrt{2}$.  Applying Proposition~\ref{prop:hole}\textup{(ii)}--\textup{(iii)} to restore the $|J| = L - |E|$ holes gives $\|g_{P,E;\bfh}^{(D)}\|_\infty \le M_{|E|} + |J|$ and
+\[
+\E_{u,v}\bigl[g_{P,E;\bfh}^{(D)}(u,v)\bigr]
+\;\le\; \frac{1}{\sqrt{2}} + \sqrt{\frac{|J|}{q_P}}
+\;\le\; \frac{3}{4} \;<\; 1
+\]
+for every $D \in E_P^\times$ and all sufficiently large $q_P \ge Q_1(L)$.  Theorem~\ref{thm:global-assembly} (with $\rho = 1$, $\bar c = 3/4$, and $M = M_{|E|} + |J|$) then gives $C_{E;\bfh}(n) \ll_{q,\bfh,\varepsilon} n^{-1/8+\varepsilon}$.
+
+\emph{Case~\textup{(b)} ($(h_j)_{j \in E}$ satisfies Theorem~\ref{thm:main4pt}, Theorem~\ref{thm:puresquare} or Theorem~\ref{thm:witness}).}
+By the corresponding local monodromy theorem, there is a set $\mathcal{P}_{\mathrm{good}}(E)$ of logarithmic density $\rho_E > 0$ and a constant $\bar c_E \in (0,1)$ such that the unholed $D$-averaged $L^1$ norm satisfies $\overline{c}_{P,E} \le \bar c_E < 1$ for all $P \in \mathcal{P}_{\mathrm{good}}(E)$ of sufficiently large degree.  By Proposition~\ref{prop:hole}\textup{(ii)}--\textup{(iii)}, adding the $|J|$ holes preserves the uniform $L^\infty$ bound $\|g_{P,E;\bfh}^{(D)}\|_\infty \le M_{|E|} + |J|$ and perturbs the $D$-averaged $L^1$ norm by at most $\sqrt{|J|/q_P}$:
+\[
+\overline{c}_{P,E;\bfh} \;\le\; \overline{c}_{P,E} + \sqrt{\frac{|J|}{q_P}} \;\le\; \frac{1 + \bar c_E}{2} \;<\; 1
+\]
+for all $P \in \mathcal{P}_{\mathrm{good}}(E)$ with $q_P \ge Q_1(L,\bfh)$.  Theorem~\ref{thm:global-assembly} then yields $C_{E;\bfh}(n) \ll_{q,\bfh,\varepsilon} n^{-\kappa_E + \varepsilon}$ with $\kappa_E = \rho_E(1-\bar c_E)/4 > 0$.
+
+Dividing by $|\M_n^{\mathrm{adm}}(\Fq;\bfh^2)|/q^n = c_q(\bfh^2) + O_{q,L}(n^{-1})$ proves~\eqref{eq:rademacher-moments} (with $\kappa(L,k) := \min_{|E|\le 2k}\kappa_E \le 1/8 < 1$) and shows that every antipodal pair $\{\bfeps,-\bfeps\} \in \{\pm 1\}^L/\{\pm 1\}$ satisfies
+\[
+d_{\bfeps}(n) + d_{-\bfeps}(n) \;=\; 2^{-(L-1)} + O_{q,\bfh,\varepsilon}\bigl(n^{-\kappa(L)+\varepsilon}\bigr),
+\]
+where $d_{\bfeps}(n)$ denotes the proportion of $F \in \M_n^{\mathrm{adm}}(\Fq;\bfh^2)$ realizing $\bfeps$.  Hence
+\[
+\max\bigl(\limsup_n d_{\bfeps}(n),\; \limsup_n d_{-\bfeps}(n)\bigr)
+\;\ge\; \frac{1}{2}\cdot 2^{-(L-1)}
+\;=\; 2^{-L}
+\]
+for every antipodal pair $\{\bfeps,-\bfeps\}$; in particular, for all sufficiently large $n$ at least one representative of each of the $2^{L-1}$ pairs is realized, giving at least $2^{L-1}$ distinct sign patterns in $\{\pm 1\}^L$.
+\end{proof}
+
+\section{Computational census and Lean~4.36 verification}
+\label{sec:census}
+
+\subsection{Exhaustive spectra}
+\label{sec:spectra}
+
+The accompanying pure-standard-library verification suite computes $758$ exact local spectra: $452$ over $\Ftwo[T]$ using all $38$ monic irreducibles of degrees $3$ through $7$, and $306$ over $\Ffour[T]$ using all $26$ monic irreducibles of degrees $2$ and $3$.  Ten of the $768$ nominal spectra are degenerate because of a shift collision modulo $P$; they are reported rather than silently discarded.
+
+The census establishes the following empirical facts, which are consistent with, but not substitutes for, the theorems proved above.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Among the $584$ spectra that are parallelogram-free modulo $P$, $580$ satisfy $\min v_2(W) < v_2(q_P)$, that is, they possess an explicit frequency $(u,w)$ with $W(u,w)/q_P \notin \Z$.  The four exceptions all sit at the smallest modulus $q_P = 8$; Proposition~\ref{prop:rho1} removes them by passing to $\F_{64}$.
+\item The $2$-adic histogram is geometric: at $q_P = 128$ the counts are
+\[
+v_2 = 4:8192,\quad 5:4096,\quad 6:2044,\quad 7:1017,\quad 8:225 ,
+\]
+so the deficit $v_2(q_P) - \min v_2$ grows with $q_P$.
+\item For genuinely parallelogram-free six-point tuples, the finite-field census provides empirical evidence toward $\E[g_P^4] \approx 3$: the observed mean deficit $|\E[g_P^4]-3|$ falls from $1.848$ to $0.975$ to $0.484$ to $0.267$ at $q_P = 16, 32, 64, 128$ (this is finite-field numerical evidence, not a proved asymptotic), while the squared six-point control containing a parallelogram stays at $5.38688$ at $q_P = 128$ with $\Sigma_{\mathrm{off}} = +2.66166$.
+\item The uniform bounds $M_{2s} = 14s-8$ and $M_{2s}^{\mathrm{sq}} = 12s-8$ hold on all $758$ spectra with no violation.  The value $M_4 = 6$ that appeared in an earlier draft is $14s-8$ at $s = 1$, that is, $M_2$; it is violated by $24$ of the $444$ four-point spectra, the largest observed value being $8$.
+\item All three pinch inequalities of Proposition~\ref{prop:pinch} hold on all $758$ spectra with no violation.
+\end{enumerate}
+
+\subsection{A correction to the tangent-line heuristic}
+\label{sec:u0}
+
+A structural heuristic suggested that the global minimum of $v_2(W(u,w))$ is always attained on the line $u = 0$.  In the census this holds on all $584$ parallelogram-free spectra, and the line $w = 0$ works on $582$ of them, while the single point $W(0,0)$ works on $344$.  However, the heuristic is false in general.  Over
+\[
+\F_{16} \;=\; \Ftwo[z]/(z^4+z+1)
+\]
+with polynomial bit encoding, take
+\[
+\bfeta = (0,1,2,6), \qquad \bfbeta = 0, \qquad D = 4 .
+\]
+Then $e_1 = J_4(\bfeta) = 5$, and direct summation gives
+\[
+W(0,w) \in \{0,16\} \quad\text{for every } w,
+\qquad\text{while}\qquad
+W(4,0) = 24 .
+\]
+Thus the minimum valuation on the tangent line is $4$, whereas the minimum over the whole plane is $3$.  The corresponding statement for the pure $\Ftwo$-subspace four-point control is that it is integral on $64/64$ spectra, while the squared six-point control, which also contains a parallelogram, is integral on only $5/64$ and reaches a non-integral fraction of $0.5$.  Small Walsh support therefore gives only an $L^1$ contraction and never implies integrality.
+
+\subsection{Lean~4.36 and Python verification}
+\label{sec:lean}
+
+The accompanying formalization is a Lean~4.36 package with Mathlib as its only dependency.  It contains three modules and an axiom audit:
+\begin{itemize}
+\item \texttt{Part1FourthMomentPinch} --- $17$ headline theorems, covering the pointwise and exact fourth-moment pinches, the integer Walsh form, the sharp parametric Chebyshev quartic, the zero-$L^\infty$ sixth-moment pinch, the characteristic-$2$ three-diagonal-plane identity, the $\PGL_2(\Ftwo)$ fixation of $X^2+XY+Y^2$, the characteristic-$2$ affine impossibility for mixed quadratics, the M\"obius obstruction for $T^2+T+1$, the hole-perturbation $L^1$ bound and the positivity of the pinch exponent.
+\item \texttt{Part2MonodromyGap} --- $15$ headline theorems, covering the Walsh integrality divisibility criterion, the $2$-adic valuation drop, the base-$4$ digit automaton uniqueness, the translation invariance of $J_4$, the implication $J_4 = 0 \Rightarrow$ a primitive cube root of unity, the fourth-moment equality $\tau_4 = 1 \iff \pm 1$, the uniqueness of the double-weight sphere, the Cartan fiber fourth-moment bound, the universal Cartan coset gap, the $d_4 = 3$ dimension separation, the $A_4 \triangleleft S_4$ odd-coset trap, the assembled fourth- and sixth-moment pinches and the positivity of the unconditional exponents.
+\item \texttt{Part3UpgradesAndSieve} --- $33$ headline theorems, covering the finite Cauchy--Schwarz and block Cauchy--Schwarz inequalities, the weighted block average, the strengthened universal bound $\tau_4 \ge 2$ and its $\SU(2)$ sharpness, the exact values $\kappa_4 = 1/3528$ and $\kappa_4^{\mathrm{sq}} = 1/2312$ and their relation to the preliminary value, the unweighted per-class Selberg--Markov truncation bound and exact $48 \le 48$ check together with the coset-averaged weight bound, the normalized sixth-moment pinch under $\E[g^2] \le 1$ (with its zero-denominator characterization and $g \equiv 2$ loophole closure), the Riemann--Hurwitz break-$\le 1$ conclusion, the pure-square block-count divisibility, the half-space support cardinality, the half-space Parseval $L^1$ bounds including $L^1 \le 1/\sqrt{2}$, and the $e_1 = 0$ odd-$r$ non-vanishing of $J_4$.
+\item \texttt{AxiomsCheck} --- one \texttt{\#print axioms} line for each of the $65$ headline theorems.
+\end{itemize}
+All $65$ supporting headline theorems compile with zero errors, zero incomplete proofs and no custom axioms; the source-level axiom audit reports only subsets of the standard Lean axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} ($58$ theorems use all three, $2$ use \texttt{\{propext, Quot.sound\}}, $4$ use \texttt{propext} alone, and $1$ depends on no axioms at all).
+
+The Python suite (\texttt{run\_all\_fast.py}, $13$ suite passes and $191$ exact assertions across $6$ verification checks in \texttt{verify\_fruit2\_r2\_checks.py}) contains the three original probes together with a dedicated verification script that re-checks the modulus-$3$ Kummer counterexample of Remark~\ref{rem:C1-counterexample}, the generic-rank-$11$ calculation of Remark~\ref{rem:w0-rankdrop}, the failure of Chinese-remainder equidistribution and the exact unweighted per-class Selberg bound $q^{N-a}/G_{D_1}(B)$ of Proposition~\ref{prop:selberg} ($48 \le 48$, plus class-constant weight factoring and $\pi_q(n)q^{-n} \le 1/n$), the removal of the four $q_P = 8$ exceptions by constant-field extension to $\F_{64}$ (with actual $\bfbeta$ values giving $3{,}088$ and $3{,}152$ non-integral frequencies), the $\F_{16}$ counterexample of Section~\ref{sec:u0}, and four explicit R2/R3 boundary guards: the non-admissible $\Ftwo[T]$ tuple $(0,1,T,T+1+T^2)$ modulo $T^2$, $J_4(0,1,\omega,\omega^2)=0$ over $\Ffour$ versus non-vanishing over $\F_8$ and $\F_{32}$, the exact Parseval hole identity $\|\Delta\|_2^2 = |J|/q_P$, and the sixth-moment pinch over $109$ vectors (including zero-denominator and $g \equiv 2$ refutation checks).
+
+\begin{remark}
+\label{rem:lean-scope}
+The formalization does \emph{not} formalize Deligne's Weil~II, Laumon's Fourier transform, the normal-surface specialization, or the global Chowla theorem.  It formalizes the supporting algebraic identities, the Cartan Cauchy--Schwarz inequality underlying $\tau_4 \ge 2$, the Selberg--Markov truncation estimate, the Riemann--Hurwitz inequality for break-$\le 1$ covers, the fourth- and sixth-moment pinches, the base-$4$ digit automaton and the arithmetic exponent statements.  The geometric and cohomological content of Sections~\ref{sec:core} and~\ref{sec:route1b} is carried by the proofs in the text.
+\end{remark}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

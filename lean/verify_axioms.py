@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""
+verify_axioms.py -- source-level axiom audit for the Char2Monodromy Lean 4.36 package.
+
+For each of Char2Monodromy/Part1FourthMomentPinch.lean, Part2MonodromyGap.lean and
+Part3UpgradesAndSieve.lean this script
+
+  1. strips any leading UTF-8 BOM,
+  2. appends one `#print axioms <name>` line per headline theorem,
+  3. compiles the augmented source through
+
+         lake -d <mathlib-project> env lean --stdin
+
+     (read-only use of the prebuilt Mathlib project; nothing is written to it),
+  4. asserts: process exit code 0, zero `error:` diagnostics, zero `sorryAx`
+     occurrences anywhere in the output, and every reported axiom lies inside
+     {propext, Classical.choice, Quot.sound}.
+
+Usage
+-----
+    python -B -I verify_axioms.py --project <path-to-mathlib-lake-project>
+
+The Mathlib project may also be supplied through the environment variable
+CHAR2_MONODROMY_MATHLIB_PROJECT.  Exit code 0 iff every check passes.
+"""
+
+import argparse
+import os
+import re
+import subprocess
+import sys
+import time
+
+ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# ---------------------------------------------------------------- theorem lists
+
+PART1 = [
+    "pointwise_fourth_moment_pinch_ineq",
+    "fourth_moment_l1_pinch_exact",
+    "fourth_moment_l1_pinch",
+    "fourth_moment_l1_pinch_int",
+    "chebyshev_quartic_pinch",
+    "sixth_moment_l1_pinch_raw",
+    "sixth_moment_l1_pinch",
+    "char2_p1_eq_p4_iff",
+    "char2_diag_iff",
+    "char2_three_diagonal_planes_exact",
+    "char2_three_diagonal_planes_indicator",
+    "pgl2_f2_fixes_binary_quadratic",
+    "pgl2_f2_card_eq_six",
+    "char2_mixed_deg2_affine_impossibility",
+    "mobius_odd_shift_impossibility_f2",
+    "hole_perturbation_l1_bound",
+    "pinch_exponent_positive",
+]
+
+PART2 = [
+    "walsh_integrality_dvd",
+    "two_adic_valuation_drop_non_integral",
+    "base4_digit_automaton_uniqueness",
+    "j4_translation_invariance_char2",
+    "j4_zero_forces_cube_root_of_unity",
+    "fourth_moment_eq_one_iff_pm_one",
+    "sphere_double_weight_unique",
+    "cartan_fiber_fourth_moment_ge",
+    "universal_cartan_coset_gap",
+    "d4_eq_three_distinct_dims",
+    "a4_s4_odd_coset_trap",
+    "wave84a_fourth_moment_pinch_assembled",
+    "crt_d_coset_averaging_bound",
+    "wave84a_unconditional_exponents_pos",
+    "wave84a_sixth_moment_pinch_assembled",
+]
+
+PART3 = [
+    "finset_cauchy_schwarz",
+    "cartan_block_cauchy_schwarz",
+    "weighted_block_average_cs",
+    "tau4_universal_ge_two",
+    "tau4_eq_two_single_block",
+    "kappa_formula_pos",
+    "kappa4_upgrade_exact",
+    "kappa4_sq_upgrade_exact",
+    "kappa4_old_and_upgrade_relation",
+    "selberg_markov_truncation",
+    "coset_averaged_weight_ge_third",
+    "riemann_hurwitz_break_le_one",
+    "riemann_hurwitz_break_le_one_dvd",
+    "pure_square_block_divides_five",
+    "pure_square_block_system_trivial",
+    "half_space_support_card",
+    "support_cauchy_schwarz",
+    "half_space_parseval_l1_cleared",
+    "half_space_parseval_l1_sq_le_half",
+    "half_space_parseval_l1_le_inv_sqrt_two",
+    "j4_tuple_zero_a_b_a_plus_b",
+    "char2_quad_zero_iff_cube_root",
+    "char2_j4_e1_zero_nonvanishing",
+    "char2_j4_e1_zero_nonvanishing_zmod2",
+    # R2/R3 precision fixes (Wave 86-B)
+    "selberg_per_class_markov_bound",
+    "selberg_per_class_bound_exact_48",
+    "sixth_moment_pinch_cross",
+    "sixth_moment_pinch_normalized",
+    "pinch_divided_of_cross",
+    "sixth_moment_pinch_normalized_divided",
+    "sixth_moment_pinch_normalized_boundary",
+    "sixth_moment_pinch_zero_denominator",
+    "sixth_moment_pinch_g_two_loophole_closed",
+]
+
+MODULES = [
+    ("Char2Monodromy/Part1FourthMomentPinch.lean", "Char2Monodromy.Part1", PART1),
+    ("Char2Monodromy/Part2MonodromyGap.lean", "Char2Monodromy.Part2", PART2),
+    ("Char2Monodromy/Part3UpgradesAndSieve.lean", "Char2Monodromy.Part3", PART3),
+]
+
+AXIOM_LINE = re.compile(r"^'([^']+)' depends on axioms: \[(.*)\]\s*$")
+NOAXIOM_LINE = re.compile(r"^'([^']+)' does not depend on any axioms\s*$")
+ERROR_LINE = re.compile(r"^.*error(\(.*\))?:", re.IGNORECASE)
+
+
+def run_lean(project, source_bytes):
+    """Compile `source_bytes` with `lake -d <project> env lean --stdin`."""
+    if os.name == "nt":
+        cmd = ["cmd", "/c", "lake", "-d", project, "env", "lean", "--stdin"]
+    else:
+        cmd = ["lake", "-d", project, "env", "lean", "--stdin"]
+    proc = subprocess.run(cmd, input=source_bytes,
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    return proc.returncode, proc.stdout.decode("utf-8", "replace")
+
+
+def audit_module(project, rel_path, namespace, theorems):
+    path = os.path.join(HERE, rel_path)
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    if raw.startswith(b"\xef\xbb\xbf"):
+        raw = raw[3:]
+    text = raw.decode("utf-8")
+
+    tail = "\n\n-- appended by verify_axioms.py\n"
+    for name in theorems:
+        tail += "#print axioms %s.%s\n" % (namespace, name)
+    payload = (text + tail).encode("utf-8")
+
+    t0 = time.time()
+    rc, out = run_lean(project, payload)
+    dt = time.time() - t0
+
+    failures = []
+    reported = {}
+    # Lean wraps long `#print axioms` reports over several lines (the closing `]`
+    # then lands on a continuation line), so rejoin indented continuation lines
+    # before applying the single-line regexes below.
+    joined = []
+    for raw in out.splitlines():
+        if raw[:1] in (" ", "\t") and joined:
+            joined[-1] = joined[-1] + " " + raw.strip()
+        else:
+            joined.append(raw.strip())
+    for s in joined:
+        m = AXIOM_LINE.match(s)
+        if m:
+            reported[m.group(1)] = [a.strip() for a in m.group(2).split(",") if a.strip()]
+            continue
+        m0 = NOAXIOM_LINE.match(s)
+        if m0:
+            reported[m0.group(1)] = []
+            continue
+        if s.startswith("<stdin>") and ERROR_LINE.match(s):
+            failures.append("diagnostic: " + s)
+    if rc != 0:
+        failures.append("non-zero exit code %d" % rc)
+    if "sorryAx" in out:
+        failures.append("sorryAx detected")
+    if "sorry" in text:
+        # source-level `sorry` keyword guard (comments are stripped first)
+        stripped = re.sub(r"/-.*?-/", "", text, flags=re.S)
+        stripped = re.sub(r"--[^\n]*", "", stripped)
+        if re.search(r"\bsorry\b", stripped):
+            failures.append("`sorry` present in source")
+
+    expected = ["%s.%s" % (namespace, n) for n in theorems]
+    missing = [n for n in expected if n not in reported]
+    if missing:
+        failures.append("no axiom report for: " + ", ".join(missing))
+
+    bad = []
+    for name in expected:
+        for ax in reported.get(name, []):
+            if ax not in ALLOWED_AXIOMS:
+                bad.append("%s -> %s" % (name, ax))
+    if bad:
+        failures.append("disallowed axioms: " + "; ".join(bad))
+
+    print("=" * 78)
+    print("MODULE  %s" % rel_path)
+    print("  exit code            : %d" % rc)
+    print("  wall time            : %.2f s" % dt)
+    print("  headline theorems    : %d" % len(theorems))
+    print("  axiom reports parsed : %d" % len(reported))
+    for name in expected:
+        print("    %-58s %s" % (name, "[" + ", ".join(reported.get(name, ["?"])) + "]"
+                               if name in reported else "MISSING"))
+    if failures:
+        print("  RESULT               : FAIL")
+        for f in failures:
+            print("    - " + f)
+    else:
+        print("  RESULT               : PASS (0 errors, 0 sorryAx, axioms within "
+              "{propext, Classical.choice, Quot.sound})")
+    return (not failures), len(reported)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
+    ap.add_argument("--project", default=os.environ.get(
+        "CHAR2_MONODROMY_MATHLIB_PROJECT", ""),
+        help="path to a prebuilt Lake project that requires Mathlib "
+             "(default: $CHAR2_MONODROMY_MATHLIB_PROJECT)")
+    args = ap.parse_args()
+    if not args.project or not os.path.isdir(args.project):
+        sys.stderr.write(
+            "error: pass --project <path-to-mathlib-lake-project> "
+            "(or set CHAR2_MONODROMY_MATHLIB_PROJECT)\n")
+        return 2
+
+    total_theorems = 0
+    ok = True
+    for rel_path, namespace, theorems in MODULES:
+        good, n = audit_module(args.project, rel_path, namespace, theorems)
+        ok = ok and good
+        total_theorems += n
+
+    print("=" * 78)
+    print("TOTAL HEADLINE THEOREMS AUDITED : %d" % total_theorems)
+    print("OVERALL                         : %s" % ("PASS" if ok else "FAIL"))
+    print("EXIT=%d" % (0 if ok else 1))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

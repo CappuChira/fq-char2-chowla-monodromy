@@ -1,0 +1,138 @@
+# Full-Space Characteristic-$2$ Chowla Cancellation for Generic Four-Point and Higher-Order Square-Shift Tuples
+
+Independently runnable research package (citing two proof inputs — the elementary square-parallelogram theorem and Double-Frobenius localization lemma — from the pinned companion release [`fq-char2-full-chowla-collapse` `v1.1.1`](https://github.com/CappuChira/fq-char2-full-chowla-collapse/releases/tag/v1.1.1), Zenodo DOI [`10.5281/zenodo.24795303`](https://doi.org/10.5281/zenodo.24795303), concept DOI `10.5281/zenodo.24787714`) with an arXiv-ready `amsart` manuscript proving unconditional full-space Chowla cancellation over $\mathbb{F}_q[T]$ in characteristic $2$ for **generic actual square-shift tuples** $\prod_{j=1}^{2s}\mu(F + h_j^2)$ — including **every** pairwise distinct four-tuple of square shifts over $\mathbb{F}_2[T]$ — accompanied by a pure-standard-library Python verification suite and a Lean 4.36 repository verifying supporting algebraic, Cartan–Cauchy–Schwarz, Selberg–Markov, Riemann–Hurwitz, base-$4$, and pinch theorems (`0 sorry`, standard axioms).
+
+## Plain-Language Overview
+
+Over a finite field $\mathbb{F}_q$ the polynomial Möbius function $\mu(F)$ is $+1$ on a squarefree polynomial with an even number of irreducible factors, $-1$ on one with an odd number, and $0$ when $F$ has a repeated factor. The **Chowla conjecture** predicts that the signs $\mu(F + H_j)$ behave like uncorrelated fair coin flips as the degree $n = \deg F$ grows.
+
+In odd characteristic, fixed-$q$ Chowla theorems require large fields (for example $q > 685{,}090\,p^2$ in Sawin–Shusterman 2022) and sophisticated $\ell$-adic cohomology, while characteristic $2$ had previously been proved only in the opposite large-$q$ limit (Carmon 2015). The companion release `fq-char2-full-chowla-collapse` turned characteristic $2$ into an engine and proved unconditional full-space cancellation by purely elementary methods for every shift of degree $\le 1$, every four-point square parallelogram and every $2^d$-point square hypercube. It stalls, however, on **generic** square-shift tuples such as $(0,1,T^2,T^4)$ (shift parameters $(0,1,T,T^2)$): the local Walsh spectrum is then non-integral, so no polynomial root-count identity is available and elementary Cauchy–Schwarz stalls at $1$.
+
+This repository closes the generic four-point square-shift problem unconditionally (for arbitrary shift parameters $h_j = h_{00,j}^2 + T h_{01,j}^2$, with $\boldsymbol{\beta} = (h_{01,j})$ possibly nonzero) and, under an explicit modulus-$3$ Kummer condition over $\overline{\mathbb{F}_q(T)}$, the generic fourth-power shift problem ($\boldsymbol{\beta} = 0$, $h_j^2 = h_{00,j}^4$) in every even order.
+
+---
+
+## Main Proved Theorems
+
+Let $q = 2^r$ ($r \ge 1$, **including $q = 2$**), let $\mathcal{M}_n(\mathbb{F}_q)$ denote the monic polynomials of degree $n$ ($|\mathcal{M}_n(\mathbb{F}_q)| = q^n$), let $\mathbf{h} = (h_1,\dots,h_{2s}) \in \mathbb{F}_q[T]^{2s}$ be pairwise distinct shift parameters with actual square shifts $h_j^2$, and let $e_1(\mathbf{h})$, $J_4(\mathbf{h}) = e_2(\mathbf{h})^2 + e_1(\mathbf{h})e_3(\mathbf{h}) \in \mathbb{F}_q[T]$ be the elementary symmetric invariants of a four-tuple.
+
+| Theorem | Scope (actual square shifts $F + h_j^2$) | Proved quantitative rate |
+| --- | --- | --- |
+| **Theorem 1.1(i)** | Full $\mathcal{M}_n(\mathbb{F}_q)$ four-point **square parallelogram** Chowla ($e_1(\mathbf{h}) = 0 \iff \sum h_j^2 = 0$), companion elementary theory | $\dfrac{1}{q^n}\Bigl|\sum_{F}\prod_{j=1}^4\mu(F+h_j^2)\Bigr| \ll_{q,\mathbf{h},\varepsilon} n^{-1/4+\varepsilon}$ |
+| **Theorem 1.1(ii)** | Full $\mathcal{M}_n(\mathbb{F}_q)$ four-point square-shift Chowla for **every** non-parallelogram, non-equianharmonic four-tuple ($\boldsymbol{\beta}$ arbitrary); $J_4(\mathbf{h}) \ne 0$ is automatic when $r$ is odd | $\ll_{q,\mathbf{h},\varepsilon} n^{-\kappa_4+\varepsilon}$, **$\kappa_4 = 1/3528$** |
+| **Theorem 1.1(ii), fourth powers** | Same, when every parameter $h_j = h_{00,j}^2$ is a square ($\boldsymbol{\beta} = 0$, so actual shifts $h_j^2 = h_{00,j}^4$ are fourth powers) | **$\kappa_4^{\mathrm{sq}} = 1/2312$** |
+| **Theorem 1.2** | Universal Cartan–coset fourth-moment gap for **any** infinite compact irreducible $K \subset U(N)$ and any normalizing $f$ with real traces | **$\tau_4(K,f) \ge 2$**, sharp at $\mathrm{SU}(2)$ and at the odd coset $O(4)\setminus SO(4)$ |
+| **Theorem 1.3** | Full $\mathcal{M}_n(\mathbb{F}_q)$ $2s$-point **fourth-power shift** ($\boldsymbol{\beta} = 0$) Chowla, all $2s \ge 4$, under modulus-$3$ Kummer translation-freeness over $\overline{\mathbb{F}_q(T)}$ (unnecessary for non-parallelogram $2s = 4$) | $\ll_{q,\mathbf{h},s,\varepsilon} n^{-\kappa_{2s}^{\mathrm{sq}}+\varepsilon}$, **$\kappa_{2s}^{\mathrm{sq}} = \dfrac{1}{8(12s-7)^2}$** |
+| **Theorem 1.4** | Full $\mathcal{M}_n(\mathbb{F}_q)$ $2s$-point **general square-shift** ($\boldsymbol{\beta} \neq 0$) Chowla, $2s \ge 6$, given one good-reduction witness prime with special-fiber compatibility (infinite monodromy for $\ge 2/3$ of $D$) | $\ll_{q,\mathbf{h},s,\varepsilon} n^{-\kappa_{2s}+\varepsilon}$, **$\kappa_{2s} = \dfrac{\rho(\mathbf{h})}{12(14s-7)^2}$** |
+| **Corollary 1.5** | All even Rademacher moments and antipodal sign-pattern equidistribution on $\mathcal{M}_n^{\mathrm{adm}}(\mathbb{F}_q;\mathbf{h}^2)$ under local admissibility $\nu_{\mathbf{h}^2}(P) < |P|$ | $\mathbb{E}[S_L^{2k}] = \mathbb{E}[(\sum\varepsilon_j)^{2k}] + O(n^{-\kappa+\varepsilon})$; antipodal density $2^{-(L-1)}$; $\ge 2^{L-1}$ distinct patterns (at least one per pair has upper density $\ge 2^{-L}$) |
+
+---
+
+## The Three New Ingredients
+
+1. **Exact $2$-adic calculus and a base-$4$ digit automaton (Route 1A).** Exact valuations of the characteristic-$2$ cubic sum $S_3(a,b) = \sum_y \psi(ay^3+by)$ give exact Walsh congruences modulo $2^{m+1}$ and $2^{m+2}$. A closed-form base-$4$ digit automaton then evaluates the three decisive sums $S_0, S_1, S_2$ exactly, with $S_0 \neq 0$, $S_1 \neq 0$ and $S_2 = 0$, producing a non-integral Frobenius trace for **all** $D \in E^\times$. Passing to an even absolute degree constant extension with $|E'| > 2(D(2)+12)$ removes every small-modulus exception and yields prime density $\rho = 1$, turning the preliminary exponent $1/63504$ into $1/3528$.
+2. **Normal-surface specialization and order-$3$ complex reflection theory (Route 1B).** The specialization to $w = 0$ is carried out through the normalization of a normal surface and proper base change, with no finite-étale section or lissity hypothesis (even when generic ranks match at $11 = 11$). Imprimitivity is excluded via order-$3$ block-permutation rigidity at $u = 0$ and a direct Riemann–Hurwitz computation ($2g - 2 = -2|G| + (|G|/e)d_\infty$ with $d_\infty \le 2e - 1 - t$), and the Shephard–Todd classification of primitive groups generated by order-$3$ reflections ($G_4, G_5, G_{20}, G_{25}, G_{32}$, excluding higher-order groups such as $G_{16}$) rules out all ranks $r \ge 5$. The modulus-$3$ Kummer condition over $\overline{\mathbb{F}_q(T)}$ specializes outside finitely many primes by Chevalley's theorem and cannot be weakened to pole translation-freeness (explicit degree-$14$ counterexample over $\mathbb{F}_4$).
+3. **A universal Cartan–coset fourth-moment gap.** For any infinite compact irreducible $K \subset U(N)$, Clifford theory plus strict convexity of the maximal-norm weight sphere isolates a unique Cartan component in each $W_i^{\otimes 2}$, and a Cauchy–Schwarz inequality on the arithmetic coset gives $\mathbb{E}_g\sum_i a_i(g)^2 \ge 1$ on top of the constant projection. No classification of $K^\circ$ and no large-$q$ hypothesis is needed.
+
+The global assembly in Section 6 writes out the complete Double-Frobenius $L^1$-Plancherel mechanism, Rankin smooth-divisor tails, and the **uniform unweighted per-class Selberg upper-bound sieve** $S(N; D_1, c, y) \le q^{N-a}/G_{D_1}(B)$ on $D_2 \bmod D_1$ with $B = \lfloor(N-a)/2\rfloor \ge 2y$, factoring the class-constant local $L^1$ weights outside the per-class bound before summing over unit classes. This preserves every exponent identically.
+
+---
+
+## Honest Scope Boundaries
+
+* **Actual square shifts only.** All global correlations in Theorems 1.1, 1.3, 1.4 and Corollary 1.5 concern actual square shifts $F + h_j^2$ (allowing arbitrary parameters $h_j = h_{00,j}^2 + T h_{01,j}^2$ with $\boldsymbol{\beta} \neq 0$), so that $(F + h_j^2)' = F_1^2$ is shared across all $2s$ factors. Nonsquare mixed actual shifts $F + h_j$ (where $(F+h_j)' = (F_1+h_{01,j})^2 \neq F_1^2$) break the shared-$F_1$ factorization and remain outside the scope of this paper.
+* **Local admissibility and antipodal pairs in Corollary 1.5.** For un-squared shifts, local admissibility mod $P^2$ is strictly necessary (over $\mathbb{F}_2[T]$, $(0,1,T,T+1+T^2)$ exhausts all four residues mod $T^2$, forcing $\mathcal{M}_n^{\mathrm{adm}} = \varnothing$). Even-order correlations determine only the antipodal-pair sums $d_{\boldsymbol{\varepsilon}}(n) + d_{-\boldsymbol{\varepsilon}}(n) \to 2^{-(L-1)}$, yielding at least $2^{L-1}$ distinct patterns and upper density $\ge 2^{-L}$ for at least one representative per pair, not positivity of every individual sign pattern.
+* **The modulus-$3$ Kummer condition is not cosmetic.** Remark 1.5 (`rem:C1-counterexample`) exhibits an explicit degree-$14$ polynomial over $\mathbb{F}_4$ whose root set is translation-free over the algebraic closure but whose logarithmic derivative admits a nontrivial order-$2$ Artin–Schreier self-twist. For non-parallelogram four-point fourth-power tuples ($e_1 \neq 0$) the condition is unnecessary because $r_A^{\mathrm{mid}} = 5$ has no power-of-$2$ divisor $> 1$ (while parallelograms have $r_A^{\mathrm{mid}} = 4$ and are already proved by Theorem 1.1(i)).
+* **The witness criterion of Theorem 1.4 requires special-fiber compatibility.** Good reduction of the smooth projective curve model, an unramified étale $2$-torsion $\chi_3$-eigenspace that commutes with specialization to the special fiber, and finite étale boundary data for all reduced deleted unramified fibers (including infinity when $3 \mid m_\infty$) must be verified. The congruence guarantees infinite monodromy for at least $2/3$ of $D \in E_P^\times$ (leaving $1/3$ undecided). The $33/42$ census curves are empirical only.
+* **The computational census is empirical.** The finite-field numerical evidence toward $\mathbb{E}[g_P^4] \approx 3$ for parallelogram-free six-point tuples and $\min v_2 \approx \tfrac12\log_2 q_P$ comes from $584$ parallelogram-free spectra; it is empirical evidence, not a proved asymptotic.
+* **The Lean formalization does not formalize the geometry.** It covers the supporting algebraic identities, the Cartan Cauchy–Schwarz inequality, the Selberg–Markov truncation, the Riemann–Hurwitz inequality, the fourth- and sixth-moment pinches, the base-$4$ automaton and the exponent arithmetic. Deligne's Weil II, Laumon's Fourier transform, the normal-surface specialization and the global Chowla theorem are carried by the proofs in the text.
+
+---
+
+## Empirical Verification Census
+
+All local spectra are computed exactly in pure standard-library Python:
+
+* **$758$ exact spectra**: $452$ over $\mathbb{F}_2[T]$ using all $38$ monic irreducibles of degrees $3$–$7$, and $306$ over $\mathbb{F}_4[T]$ using all $26$ monic irreducibles of degrees $2$ and $3$. Ten degenerate spectra (shift collision modulo $P$) are reported, not discarded.
+* **Route 1A stress test**: $580$ of the $584$ parallelogram-free spectra satisfy $\min v_2(W) < v_2(q_P)$; all four exceptions sit at $q_P = 8$ and become non-integral upon passing to $\mathbb{F}_{64}$ ($m' = 3$, giving $3{,}088$ non-integral frequencies for the two mixed-parameter samples and $3{,}152$ for the two square-parameter samples with their actual $\boldsymbol{\beta}$-vectors).
+* **Base-$4$ automaton**: $126/126$ exact matches over $\mathbb{F}_2[T]$ and $52/52$ over $\mathbb{F}_4[T]$, with $125$ audits of $100\%$ $D$-coset coverage; $5{,}320$ exhaustive cubic-sum checks and $38{,}016$ exact $2$-adic Walsh congruence points, with zero mismatches.
+* **Fourth moments (empirical evidence)**: for parallelogram-free six-point tuples, the observed mean deficit $|\mathbb{E}[g_P^4] - 3|$ falls from $1.848$ to $0.975$ to $0.484$ to $0.267$ at $q_P = 16, 32, 64, 128$, while the squared control containing a parallelogram stays at $5.38688$.
+* **Uniform bounds**: $M_{2s} = 14s-8$ and $M_{2s}^{\mathrm{sq}} = 12s-8$ hold on all $758$ spectra with zero violations; all three pinch inequalities hold on all $758$ spectra.
+* **Tangent-line heuristic refuted**: over $\mathbb{F}_{16} = \mathbb{F}_2[z]/(z^4+z+1)$ with $\boldsymbol{\eta} = (0,1,2,6)$, $\boldsymbol{\beta} = 0$, $D = 4$, one has $W(0,w) \in \{0,16\}$ for every $w$ while $W(4,0) = 24$, so the minimum valuation on the line $u = 0$ is $4$ while the plane minimum is $3$.
+
+---
+
+## Verified Lean 4.36 Theorems
+
+All **$65$** supporting headline theorems (`17` + `15` + `33`) across the three modules (`Part1FourthMomentPinch`, `Part2MonodromyGap`, `Part3UpgradesAndSieve`, audited in `AxiomsCheck`) compile with **zero errors, zero incomplete proofs (`0 sorry`) and no custom axioms** under `leanprover/lean4:v4.36.0` + Mathlib (`58` use `[propext, Classical.choice, Quot.sound]`, `2` use `[propext, Quot.sound]`, `4` use `[propext]`, and `1` uses no axioms at all).
+
+| Module | Theorems | Content |
+| --- | --- | --- |
+| `Char2Monodromy/Part1FourthMomentPinch` | $17$ | Fourth-moment $L^1$ pinch (exact, rational and integer forms), sharp parametric Chebyshev quartic, zero-$L^\infty$ sixth-moment pinch (under $\mathbb{E}[g^2] \le 1$), characteristic-$2$ three-diagonal-plane identity, $\mathrm{PGL}_2(\mathbb{F}_2)$ fixation of $X^2+XY+Y^2$, characteristic-$2$ affine impossibility, Möbius obstruction, exact Parseval hole-perturbation bound, pinch-exponent positivity |
+| `Char2Monodromy/Part2MonodromyGap` | $15$ | Walsh integrality divisibility, $2$-adic valuation drop, base-$4$ automaton uniqueness, $J_4$ translation invariance and cube-root implication, $\tau_4 = 1 \iff \pm 1$, double-weight sphere uniqueness, Cartan fiber fourth moment, universal Cartan coset gap, $d_4 = 3$ dimension separation, $A_4 \triangleleft S_4$ trap, assembled fourth/sixth pinches, exponent positivity |
+| `Char2Monodromy/Part3UpgradesAndSieve` | $33$ | Finite and block Cauchy–Schwarz, weighted block average, **$\tau_4 \ge 2$** and its $\mathrm{SU}(2)$ sharpness, **$\kappa_4 = 1/3528$**, **$\kappa_4^{\mathrm{sq}} = 1/2312$**, unweighted per-class Selberg–Markov truncation bound ($48 \le 48$) and coset-averaged weight bound, normalized sixth-moment pinch under $\mathbb{E}[g^2] \le 1$ (zero-denominator characterization & $g \equiv 2$ loophole closed), Riemann–Hurwitz break-$\le 1$, pure-square block divisibility, half-space support and Parseval $L^1 \le 1/\sqrt{2}$, odd-$r$ $e_1 = 0$ non-vanishing of $J_4$ |
+| `Char2Monodromy/AxiomsCheck` | $65$ `#print axioms` | One `#print axioms` line per headline theorem |
+
+---
+
+## Repository Layout
+
+```text
+fq-char2-chowla-monodromy/
+├── README.md
+├── LICENSE
+├── CITATION.cff
+├── .gitignore
+├── check_latex_integrity.py                     # Static LaTeX / BibTeX / hygiene checker
+├── paper/
+│   ├── main.tex                                 # Complete publication-ready amsart manuscript
+│   ├── main.pdf                                 # Compiled PDF built cleanly from paper/main.tex
+│   └── refs.bib                                 # 30 live-verified references
+├── lean/                                        # Companion Lean 4.36 package (Char2Monodromy)
+│   ├── lean-toolchain
+│   ├── lakefile.toml
+│   ├── Char2Monodromy.lean
+│   ├── verify_axioms.py
+│   └── Char2Monodromy/
+│       ├── Part1FourthMomentPinch.lean
+│       ├── Part2MonodromyGap.lean
+│       ├── Part3UpgradesAndSieve.lean
+│       └── AxiomsCheck.lean
+└── python/                                      # Companion pure-stdlib verification suite
+    ├── run_all_fast.py
+    ├── verify_fruit2_r2_checks.py
+    ├── wave83b_generic_2s_full_chowla_probe.py
+    ├── wave84a_close_h4_probe.py
+    └── wave84b_2adic_and_6pt_probe.py
+```
+
+The `lean/` and `python/` directories are distributed as a companion package to this manuscript; the manuscript `paper/` cites only standard published/preprint literature plus two proof inputs from the pinned companion release [`fq-char2-full-chowla-collapse` `v1.1.1`](https://github.com/CappuChira/fq-char2-full-chowla-collapse/releases/tag/v1.1.1) (Zenodo DOI [`10.5281/zenodo.24795303`](https://doi.org/10.5281/zenodo.24795303), concept DOI `10.5281/zenodo.24787714`).
+
+---
+
+## Standalone Reproduction Instructions
+
+```bash
+# 1. Static integrity check of the manuscript (pure stdlib, < 1 s, EXIT=0)
+python -B -I check_latex_integrity.py
+
+# 2. Fast pure-stdlib Python verification suite (Python 3.10+, isolated mode: 13 [PASS] + 191 [OK], ~22 s)
+python -B -I python/run_all_fast.py
+
+# 3. Individual probes
+python -B -I python/wave83b_generic_2s_full_chowla_probe.py     # EXIT=0, ~9 s
+python -B -I python/wave84a_close_h4_probe.py                   # EXIT=0, ~1 s
+python -B -I python/wave84b_2adic_and_6pt_probe.py --offline    # EXIT=0, ~12 s
+python -B -I python/verify_fruit2_r2_checks.py                  # EXIT=0, 6 checks / 191 [OK], < 1 s
+
+# 4. Lean 4.36.0 build and axioms audit (requires elan / Lean v4.36.0 + built Mathlib; 65/65, 0 sorryAx)
+cd lean && lake build
+python -B -I verify_axioms.py --project <path-to-built-mathlib-lake-project>
+
+# 5. Compile the LaTeX manuscript
+cd paper && pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
+```
+
+## License
+
+MIT License. See `LICENSE`.
