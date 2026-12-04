@@ -3,3 +3,4 @@ import Char2Monodromy.Part2MonodromyGap
 import Char2Monodromy.Part3UpgradesAndSieve
 import Char2Monodromy.Part4PolySieveAndWitnesses
 import Char2Monodromy.Part5FiniteFieldCubicAndJ4
+import Char2Monodromy.Part6Base4AutomatonAndGlobalAssembly

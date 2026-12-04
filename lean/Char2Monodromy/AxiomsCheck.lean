@@ -3,7 +3,7 @@ import Char2Monodromy
 /-!
 # Char2Monodromy.AxiomsCheck
 
-Verifies that all 129 headline theorems across Parts 1-5 depend ONLY on Lean's
+Verifies that all 155 headline theorems across Parts 1-6 depend ONLY on Lean's
 standard axioms (`propext`, `Classical.choice`, `Quot.sound`) -- zero incomplete
 proofs (`sorryAx`), zero custom axioms, zero unverified compiler reductions.
 
@@ -160,3 +160,31 @@ it through `lake -d <mathlib-project> env lean --stdin`.
 #print axioms Char2Monodromy.Part5.j4_zero_forces_cube_root_of_unity
 #print axioms Char2Monodromy.Part5.odd_finrank_no_prim_cube_root
 #print axioms Char2Monodromy.Part5.j4_nonvanishing_odd_finrank_all_distinct
+
+-- Part 6: Finite-Field Base-4 Automaton, rho=1 Half-Plane, Selberg Markov/Assembly & Order-3 Reflections (26 headline theorems)
+#print axioms Char2Monodromy.Part6.frob_bijective_char2
+#print axioms Char2Monodromy.Part6.finite_field_sum_pow
+#print axioms Char2Monodromy.Part6.finite_field_sum_pow_char2
+#print axioms Char2Monodromy.Part6.base4_unique_path_all_threes
+#print axioms Char2Monodromy.Part6.base4_unique_path_S1
+#print axioms Char2Monodromy.Part6.base4_no_path_mod4_eq_two
+#print axioms Char2Monodromy.Part6.sum_digits_S0
+#print axioms Char2Monodromy.Part6.sum_digits_S1
+#print axioms Char2Monodromy.Part6.sum_digits_S2
+#print axioms Char2Monodromy.Part6.Qf_x0_ne_zero
+#print axioms Char2Monodromy.Part6.automaton_S0_sum
+#print axioms Char2Monodromy.Part6.automaton_S1_sum
+#print axioms Char2Monodromy.Part6.automaton_S2_sum
+#print axioms Char2Monodromy.Part6.base4_automaton_S0_exact
+#print axioms Char2Monodromy.Part6.base4_automaton_S1_exact
+#print axioms Char2Monodromy.Part6.base4_automaton_S2_eq_zero
+#print axioms Char2Monodromy.Part6.noncube_indicator_char2_exact
+#print axioms Char2Monodromy.Part6.rho1_Nnc_mod2_eq_trace_xi_S0
+#print axioms Char2Monodromy.Part6.rho1_Xnc_add_x0_Nnc_eq_xi_S1
+#print axioms Char2Monodromy.Part6.rho1_half_plane_nonintegral_count
+#print axioms Char2Monodromy.Part6.rho1_exists_good_nonintegral_point
+#print axioms Char2Monodromy.Part6.selberg_product_measure_markov
+#print axioms Char2Monodromy.Part6.euler_product_l1_exp_bound
+#print axioms Char2Monodromy.Part6.global_assembly_hstar_balance_and_kappas
+#print axioms Char2Monodromy.Part6.order3_cycle_block_codim_ge_two
+#print axioms Char2Monodromy.Part6.shephard_todd_order3_primitive_rank_le_four

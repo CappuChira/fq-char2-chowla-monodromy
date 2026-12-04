@@ -64,7 +64,7 @@ All local spectra are computed exactly in pure standard-library Python:
 
 ## Verified Lean 4.36 Theorems
 
-All **$129$** supporting headline theorems (`17` + `15` + `33` + `25` + `39`, expanding the pinned Zenodo `v1.0.0` `65`-theorem snapshot) across the five modules (`Part1FourthMomentPinch`, `Part2MonodromyGap`, `Part3UpgradesAndSieve`, `Part4PolySieveAndWitnesses`, `Part5FiniteFieldCubicAndJ4`, audited in `AxiomsCheck`) compile with **zero errors, zero incomplete proofs (`0 sorry`) and no custom axioms** under `leanprover/lean4:v4.36.0` + Mathlib (`119` use `[propext, Classical.choice, Quot.sound]`, `5` use `[propext, Quot.sound]`, `4` use `[propext]`, and `1` uses no axioms at all).
+All **$155$** supporting headline theorems (`17` + `15` + `33` + `25` + `39` + `26`, expanding the pinned Zenodo `v1.0.0` `65`-theorem snapshot) across the six modules (`Part1FourthMomentPinch`, `Part2MonodromyGap`, `Part3UpgradesAndSieve`, `Part4PolySieveAndWitnesses`, `Part5FiniteFieldCubicAndJ4`, `Part6Base4AutomatonAndGlobalAssembly`, audited in `AxiomsCheck`) compile with **zero errors, zero incomplete proofs (`0 sorry`) and no custom axioms** under `leanprover/lean4:v4.36.0` + Mathlib (`144` use `[propext, Classical.choice, Quot.sound]`, `5` use `[propext, Quot.sound]`, `4` use `[propext]`, and `2` use no axioms at all).
 
 | Module | Theorems | Content |
 | --- | --- | --- |
@@ -73,7 +73,8 @@ All **$129$** supporting headline theorems (`17` + `15` + `33` + `25` + `39`, ex
 | `Char2Monodromy/Part3UpgradesAndSieve` | $33$ | Finite and block Cauchy–Schwarz, weighted block average, **$\tau_4 \ge 2$** and its $\mathrm{SU}(2)$ sharpness, **$\kappa_4 = 1/3528$**, **$\kappa_4^{\mathrm{sq}} = 1/2312$**, unweighted per-class Selberg–Markov truncation bound ($48 \le 48$) and coset-averaged weight bound, normalized sixth-moment pinch under $\mathbb{E}[g^2] \le 1$ (zero-denominator characterization & $g \equiv 2$ loophole closed), Riemann–Hurwitz break-$\le 1$, pure-square block divisibility, half-space support and Parseval $L^1 \le 1/\sqrt{2}$, odd-$r$ $e_1 = 0$ non-vanishing of $J_4$ |
 | `Char2Monodromy/Part4PolySieveAndWitnesses` | $25$ | Finite-set unweighted Selberg sieve & class-constant weight factoring (Prop. 6.1), Cor. 1.5 CRT cutoff $z = \lfloor \log_q(n/4) \rfloor$ & $O_{q,L}(n^{-1})$ density tail, non-admissible $\mathbb{F}_2[T]$ tuple mod $T^2$, $\mathbb{F}_4$ parallelogram $J_4 = 0$, and the degree-14 Kummer self-twist counterexample (`rem:C1-counterexample`) |
 | `Char2Monodromy/Part5FiniteFieldCubicAndJ4` | $39$ | Genuine finite-field char-2 additive character orthogonality, exact odd/even-degree cubic exponential sums (`lem:cubic`), exact $2$-adic Walsh congruences mod $2^{m+1}$ & $2^{m+2}$ (`prop:walsh2adic`), and automatic $J_4$ non-vanishing in odd-degree extensions (`prop:J4`) |
-| `Char2Monodromy/AxiomsCheck` | $129$ `#print axioms` | One `#print axioms` line per headline theorem |
+| `Char2Monodromy/Part6Base4AutomatonAndGlobalAssembly` | $26$ | Closed-form base-$4$ digit automaton `prop:base4` ($S_0, S_1, S_2$), algebraic non-integrality half-plane theorem `prop:rho1` ($\rho = 1$), product-measure Markov bound `prop:selberg`(ii)–(iii) with global exponent chain `thm:global-assembly`, and order-$3$ pseudoreflection rank exclusion `prop:reflections` |
+| `Char2Monodromy/AxiomsCheck` | $155$ `#print axioms` | One `#print axioms` line per headline theorem |
 
 ---
 
@@ -101,6 +102,7 @@ fq-char2-chowla-monodromy/
 │       ├── Part3UpgradesAndSieve.lean
 │       ├── Part4PolySieveAndWitnesses.lean
 │       ├── Part5FiniteFieldCubicAndJ4.lean
+│       ├── Part6Base4AutomatonAndGlobalAssembly.lean
 │       └── AxiomsCheck.lean
 └── python/                                      # Companion pure-stdlib verification suite
     ├── run_all_fast.py
@@ -129,7 +131,7 @@ python -B -I python/wave84a_close_h4_probe.py                   # EXIT=0, ~1 s
 python -B -I python/wave84b_2adic_and_6pt_probe.py --offline    # EXIT=0, ~12 s
 python -B -I python/verify_fruit2_r2_checks.py                  # EXIT=0, 6 checks / 191 [OK], < 1 s
 
-# 4. Lean 4.36.0 build and axioms audit (requires elan / Lean v4.36.0 + built Mathlib; 129/129, 0 sorryAx)
+# 4. Lean 4.36.0 build and axioms audit (requires elan / Lean v4.36.0 + built Mathlib; 155/155, 0 sorryAx)
 cd lean && lake build
 python -B -I verify_axioms.py --project <path-to-built-mathlib-lake-project>
 

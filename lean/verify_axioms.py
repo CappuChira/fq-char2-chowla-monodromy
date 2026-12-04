@@ -3,8 +3,9 @@
 verify_axioms.py -- source-level axiom audit for the Char2Monodromy Lean 4.36 package.
 
 For each of Char2Monodromy/Part1FourthMomentPinch.lean, Part2MonodromyGap.lean,
-Part3UpgradesAndSieve.lean, Part4PolySieveAndWitnesses.lean, and
-Part5FiniteFieldCubicAndJ4.lean this script
+Part3UpgradesAndSieve.lean, Part4PolySieveAndWitnesses.lean,
+Part5FiniteFieldCubicAndJ4.lean, and Part6Base4AutomatonAndGlobalAssembly.lean
+this script
 
   1. strips any leading UTF-8 BOM,
   2. appends one `#print axioms <name>` line per headline theorem,
@@ -183,12 +184,42 @@ PART5 = [
     "j4_nonvanishing_odd_finrank_all_distinct",
 ]
 
+PART6 = [
+    "frob_bijective_char2",
+    "finite_field_sum_pow",
+    "finite_field_sum_pow_char2",
+    "base4_unique_path_all_threes",
+    "base4_unique_path_S1",
+    "base4_no_path_mod4_eq_two",
+    "sum_digits_S0",
+    "sum_digits_S1",
+    "sum_digits_S2",
+    "Qf_x0_ne_zero",
+    "automaton_S0_sum",
+    "automaton_S1_sum",
+    "automaton_S2_sum",
+    "base4_automaton_S0_exact",
+    "base4_automaton_S1_exact",
+    "base4_automaton_S2_eq_zero",
+    "noncube_indicator_char2_exact",
+    "rho1_Nnc_mod2_eq_trace_xi_S0",
+    "rho1_Xnc_add_x0_Nnc_eq_xi_S1",
+    "rho1_half_plane_nonintegral_count",
+    "rho1_exists_good_nonintegral_point",
+    "selberg_product_measure_markov",
+    "euler_product_l1_exp_bound",
+    "global_assembly_hstar_balance_and_kappas",
+    "order3_cycle_block_codim_ge_two",
+    "shephard_todd_order3_primitive_rank_le_four",
+]
+
 MODULES = [
     ("Char2Monodromy/Part1FourthMomentPinch.lean", "Char2Monodromy.Part1", PART1),
     ("Char2Monodromy/Part2MonodromyGap.lean", "Char2Monodromy.Part2", PART2),
     ("Char2Monodromy/Part3UpgradesAndSieve.lean", "Char2Monodromy.Part3", PART3),
     ("Char2Monodromy/Part4PolySieveAndWitnesses.lean", "Char2Monodromy.Part4", PART4),
     ("Char2Monodromy/Part5FiniteFieldCubicAndJ4.lean", "Char2Monodromy.Part5", PART5),
+    ("Char2Monodromy/Part6Base4AutomatonAndGlobalAssembly.lean", "Char2Monodromy.Part6", PART6),
 ]
 
 AXIOM_LINE = re.compile(r"^'([^']+)' depends on axioms: \[(.*)\]\s*$")
