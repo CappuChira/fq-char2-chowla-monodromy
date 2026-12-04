@@ -3,7 +3,7 @@ import Char2Monodromy
 /-!
 # Char2Monodromy.AxiomsCheck
 
-Verifies that all 56 headline theorems across Parts 1-3 depend ONLY on Lean's
+Verifies that all 129 headline theorems across Parts 1-5 depend ONLY on Lean's
 standard axioms (`propext`, `Classical.choice`, `Quot.sound`) -- zero incomplete
 proofs (`sorryAx`), zero custom axioms, zero unverified compiler reductions.
 
@@ -90,3 +90,73 @@ it through `lake -d <mathlib-project> env lean --stdin`.
 #print axioms Char2Monodromy.Part3.sixth_moment_pinch_normalized_boundary
 #print axioms Char2Monodromy.Part3.sixth_moment_pinch_zero_denominator
 #print axioms Char2Monodromy.Part3.sixth_moment_pinch_g_two_loophole_closed
+
+-- Part 4: Polynomial Sieve (Prop. 6.1, Cor. 1.5) and R2/R3 Polynomial Counterexamples
+--          (F_2 non-admissible tuple mod T^2, F_4 parallelogram J_4=0, deg-14 Kummer self-twist)
+--          (25 headline theorems)
+#print axioms Char2Monodromy.Part4.selberg_quadratic_expansion
+#print axioms Char2Monodromy.Part4.selberg_quadratic_majorant_finset
+#print axioms Char2Monodromy.Part4.selberg_crt_per_class_bound
+#print axioms Char2Monodromy.Part4.class_constant_weight_factoring
+#print axioms Char2Monodromy.Part4.sum_Icc_pow_le_two_mul
+#print axioms Char2Monodromy.Part4.crt_cutoff_degree_bound
+#print axioms Char2Monodromy.Part4.geom_sum_range_le
+#print axioms Char2Monodromy.Part4.geom_tail_bound
+#print axioms Char2Monodromy.Part4.admissible_density_tail_bound
+#print axioms Char2Monodromy.Part4.crt_admissible_defect_tail_bound
+#print axioms Char2Monodromy.Part4.f2_non_admissible_tuple_mod_T2
+#print axioms Char2Monodromy.Part4.f4_j4_parallelogram_vanishes
+#print axioms Char2Monodromy.Part4.kQ_natDegree
+#print axioms Char2Monodromy.Part4.kQ_monic
+#print axioms Char2Monodromy.Part4.kQ_derivative
+#print axioms Char2Monodromy.Part4.kQ_isCoprime
+#print axioms Char2Monodromy.Part4.kQ_squarefree
+#print axioms Char2Monodromy.Part4.kQ_comp_X_add_one
+#print axioms Char2Monodromy.Part4.kQ_kummer_self_twist
+#print axioms Char2Monodromy.Part4.kQ_shift_omega
+#print axioms Char2Monodromy.Part4.kQ_shift_omega_ne_zero
+#print axioms Char2Monodromy.Part4.kQ_translation_coeff_twelve
+#print axioms Char2Monodromy.Part4.kQ_translation_coeff_twelve_f4
+#print axioms Char2Monodromy.Part4.kQ_root_set_translation_free
+#print axioms Char2Monodromy.Part4.f4_deg14_kummer_self_twist
+
+-- Part 5: Finite-Field Characteristic-2 Cubic Sums, 2-Adic Walsh Congruences & J4 Non-Vanishing (39 headline theorems)
+#print axioms Char2Monodromy.Part5.frob_bijective_char2
+#print axioms Char2Monodromy.Part5.sqrtE_sq
+#print axioms Char2Monodromy.Part5.sqrtE_pow_two
+#print axioms Char2Monodromy.Part5.psi_add
+#print axioms Char2Monodromy.Part5.psi_zero
+#print axioms Char2Monodromy.Part5.psi_eq_one_sub_two_val
+#print axioms Char2Monodromy.Part5.psi_eq_one_or_neg_one
+#print axioms Char2Monodromy.Part5.trace_sq
+#print axioms Char2Monodromy.Part5.psi_sq
+#print axioms Char2Monodromy.Part5.psi_mul_sq
+#print axioms Char2Monodromy.Part5.sum_psi_eq_zero_of_ne_zero
+#print axioms Char2Monodromy.Part5.sum_psi_eq_card_of_zero
+#print axioms Char2Monodromy.Part5.sum_psi_mul
+#print axioms Char2Monodromy.Part5.coprime_three_two_pow_odd
+#print axioms Char2Monodromy.Part5.three_dvd_two_pow_even
+#print axioms Char2Monodromy.Part5.no_prim_cube_root_of_not_dvd_three
+#print axioms Char2Monodromy.Part5.exists_prim_cube_root_of_dvd_three
+#print axioms Char2Monodromy.Part5.cube_bijective_on_units
+#print axioms Char2Monodromy.Part5.exists_unique_cube_root
+#print axioms Char2Monodromy.Part5.trace_one_eq_zero_of_even
+#print axioms Char2Monodromy.Part5.cubic_sum_sq_polar
+#print axioms Char2Monodromy.Part5.cubic_sum_odd_degree_exact
+#print axioms Char2Monodromy.Part5.cubic_sum_even_degree_noncube
+#print axioms Char2Monodromy.Part5.cubic_sum_even_degree_cube
+#print axioms Char2Monodromy.Part5.S3_zero_eq
+#print axioms Char2Monodromy.Part5.S3_zero_term_modEq
+#print axioms Char2Monodromy.Part5.S3_odd_term_modEq
+#print axioms Char2Monodromy.Part5.oddT_shift
+#print axioms Char2Monodromy.Part5.walsh_odd_approx
+#print axioms Char2Monodromy.Part5.walsh_congr_odd_degree
+#print axioms Char2Monodromy.Part5.S3_even_term_modEq
+#print axioms Char2Monodromy.Part5.walsh_congr_even_degree_mod_2m1
+#print axioms Char2Monodromy.Part5.S3_even_diff_term_modEq
+#print axioms Char2Monodromy.Part5.walsh_diff_even_degree_mod_2m2
+#print axioms Char2Monodromy.Part5.e1_add_shift
+#print axioms Char2Monodromy.Part5.e2_add_shift
+#print axioms Char2Monodromy.Part5.j4_zero_forces_cube_root_of_unity
+#print axioms Char2Monodromy.Part5.odd_finrank_no_prim_cube_root
+#print axioms Char2Monodromy.Part5.j4_nonvanishing_odd_finrank_all_distinct

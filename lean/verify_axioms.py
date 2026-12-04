@@ -2,8 +2,9 @@
 """
 verify_axioms.py -- source-level axiom audit for the Char2Monodromy Lean 4.36 package.
 
-For each of Char2Monodromy/Part1FourthMomentPinch.lean, Part2MonodromyGap.lean and
-Part3UpgradesAndSieve.lean this script
+For each of Char2Monodromy/Part1FourthMomentPinch.lean, Part2MonodromyGap.lean,
+Part3UpgradesAndSieve.lean, Part4PolySieveAndWitnesses.lean, and
+Part5FiniteFieldCubicAndJ4.lean this script
 
   1. strips any leading UTF-8 BOM,
   2. appends one `#print axioms <name>` line per headline theorem,
@@ -112,10 +113,82 @@ PART3 = [
     "sixth_moment_pinch_g_two_loophole_closed",
 ]
 
+PART4 = [
+    "selberg_quadratic_expansion",
+    "selberg_quadratic_majorant_finset",
+    "selberg_crt_per_class_bound",
+    "class_constant_weight_factoring",
+    "sum_Icc_pow_le_two_mul",
+    "crt_cutoff_degree_bound",
+    "geom_sum_range_le",
+    "geom_tail_bound",
+    "admissible_density_tail_bound",
+    "crt_admissible_defect_tail_bound",
+    "f2_non_admissible_tuple_mod_T2",
+    "f4_j4_parallelogram_vanishes",
+    "kQ_natDegree",
+    "kQ_monic",
+    "kQ_derivative",
+    "kQ_isCoprime",
+    "kQ_squarefree",
+    "kQ_comp_X_add_one",
+    "kQ_kummer_self_twist",
+    "kQ_shift_omega",
+    "kQ_shift_omega_ne_zero",
+    "kQ_translation_coeff_twelve",
+    "kQ_translation_coeff_twelve_f4",
+    "kQ_root_set_translation_free",
+    "f4_deg14_kummer_self_twist",
+]
+
+PART5 = [
+    "frob_bijective_char2",
+    "sqrtE_sq",
+    "sqrtE_pow_two",
+    "psi_add",
+    "psi_zero",
+    "psi_eq_one_sub_two_val",
+    "psi_eq_one_or_neg_one",
+    "trace_sq",
+    "psi_sq",
+    "psi_mul_sq",
+    "sum_psi_eq_zero_of_ne_zero",
+    "sum_psi_eq_card_of_zero",
+    "sum_psi_mul",
+    "coprime_three_two_pow_odd",
+    "three_dvd_two_pow_even",
+    "no_prim_cube_root_of_not_dvd_three",
+    "exists_prim_cube_root_of_dvd_three",
+    "cube_bijective_on_units",
+    "exists_unique_cube_root",
+    "trace_one_eq_zero_of_even",
+    "cubic_sum_sq_polar",
+    "cubic_sum_odd_degree_exact",
+    "cubic_sum_even_degree_noncube",
+    "cubic_sum_even_degree_cube",
+    "S3_zero_eq",
+    "S3_zero_term_modEq",
+    "S3_odd_term_modEq",
+    "oddT_shift",
+    "walsh_odd_approx",
+    "walsh_congr_odd_degree",
+    "S3_even_term_modEq",
+    "walsh_congr_even_degree_mod_2m1",
+    "S3_even_diff_term_modEq",
+    "walsh_diff_even_degree_mod_2m2",
+    "e1_add_shift",
+    "e2_add_shift",
+    "j4_zero_forces_cube_root_of_unity",
+    "odd_finrank_no_prim_cube_root",
+    "j4_nonvanishing_odd_finrank_all_distinct",
+]
+
 MODULES = [
     ("Char2Monodromy/Part1FourthMomentPinch.lean", "Char2Monodromy.Part1", PART1),
     ("Char2Monodromy/Part2MonodromyGap.lean", "Char2Monodromy.Part2", PART2),
     ("Char2Monodromy/Part3UpgradesAndSieve.lean", "Char2Monodromy.Part3", PART3),
+    ("Char2Monodromy/Part4PolySieveAndWitnesses.lean", "Char2Monodromy.Part4", PART4),
+    ("Char2Monodromy/Part5FiniteFieldCubicAndJ4.lean", "Char2Monodromy.Part5", PART5),
 ]
 
 AXIOM_LINE = re.compile(r"^'([^']+)' depends on axioms: \[(.*)\]\s*$")
