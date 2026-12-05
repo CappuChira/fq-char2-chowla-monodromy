@@ -70,7 +70,7 @@ All local spectra are computed exactly in pure standard-library Python:
 
 ## Verified Lean 4.36 Theorems
 
-All **$196$** supporting headline theorems (`17` + `15` + `33` + `25` + `39` + `26` + `28` + `13`, expanding the pinned Zenodo `v1.0.0` `65`-theorem snapshot) across the eight modules (`Part1FourthMomentPinch`, `Part2MonodromyGap`, `Part3UpgradesAndSieve`, `Part4PolySieveAndWitnesses`, `Part5FiniteFieldCubicAndJ4`, `Part6Base4AutomatonAndGlobalAssembly`, `Part7HigherWalshAndSharpBounds`, `Part8EquianharmonicAndSixPointAutomaton`, audited in `AxiomsCheck`) compile with **zero errors, zero incomplete proofs (`0 sorry`) and no custom axioms** under `leanprover/lean4:v4.36.0` + Mathlib (`182` use `[propext, Classical.choice, Quot.sound]`, `8` use `[propext, Quot.sound]`, `4` use `[propext]`, and `2` use no axioms at all).
+All **$206$** supporting headline theorems (`17` + `15` + `33` + `25` + `39` + `26` + `28` + `13` + `10`, expanding the pinned Zenodo `v1.0.0` `65`-theorem snapshot) across the nine modules (`Part1FourthMomentPinch`, `Part2MonodromyGap`, `Part3UpgradesAndSieve`, `Part4PolySieveAndWitnesses`, `Part5FiniteFieldCubicAndJ4`, `Part6Base4AutomatonAndGlobalAssembly`, `Part7HigherWalshAndSharpBounds`, `Part8EquianharmonicAndSixPointAutomaton`, `Part9RowMomentsAndSixPointSymmetry`, audited in `AxiomsCheck`) compile with **zero errors, zero incomplete proofs (`0 sorry`) and no custom axioms** under `leanprover/lean4:v4.36.0` + Mathlib (`192` use `[propext, Classical.choice, Quot.sound]`, `8` use `[propext, Quot.sound]`, `4` use `[propext]`, and `2` use no axioms at all).
 
 | Module | Theorems | Content |
 | --- | --- | --- |
@@ -82,7 +82,8 @@ All **$196$** supporting headline theorems (`17` + `15` + `33` + `25` + `39` + `
 | `Char2Monodromy/Part6Base4AutomatonAndGlobalAssembly` | $26$ | Closed-form base-$4$ digit automaton `prop:base4` ($S_0, S_1, S_2$), algebraic non-integrality half-plane theorem `prop:rho1` ($\rho = 1$), product-measure Markov bound `prop:selberg`(ii)–(iii) with global exponent chain `thm:global-assembly`, and order-$3$ pseudoreflection rank exclusion `prop:reflections` |
 | `Char2Monodromy/Part7HigherWalshAndSharpBounds` | $28$ | Theorem E (`phiA_bijective`, `cubic_sum_noncube_exact`), all-$k$ $2$-adic Walsh difference congruence (`walsh_kfold_diff_congruence`), equianharmonic base-$4$ carry obstruction (`equianharmonic_base4_popcount_le`, `equianharmonic_normal_form_isCube`), char-$2$ derivative multiplicity (`char2_even_monic_zeroSet_le`, $z \le s - 1$), sharp $M_{2s}^{\mathrm{sq}} = 7s - 3$, $M_{2s} = 8s - 4$ and $\kappa_4 = 1/1352$, $\kappa_4^{\mathrm{sq}} = 1/1152$, plus wreath/tensor-cycle $\tau_4 = 2$ sharpness (`tensor_cycle_fixed_words_card_two`) |
 | `Char2Monodromy/Part8EquianharmonicAndSixPointAutomaton` | $13$ | Cube-stratum $\mathbb{F}_4$-hyperplane support `cubicSum_cube_support` (Lemma C.2), Walsh fibre decomposition `walsh_fibre_decomposition` (Lemma C.1), integer row formula `walsh_row_zero_int_formula` (Theorem W0), Theorem E non-integrality closure `equianharmonic_nonintegral_closure`, $2s=6$ carry path counts `sixPoint_carry_path_counts`, and $J_6$ / parity dictionary (`Htilde_coeff_three`, `sixPoint_parity_dictionary`) |
-| `Char2Monodromy/AxiomsCheck` | $196$ `#print axioms` | One `#print axioms` line per headline theorem |
+| `Char2Monodromy/Part9RowMomentsAndSixPointSymmetry` | $10$ | Cyclic cube-character bridge `chi3_eq_one_iff_isCube`, exact per-row second moment `walsh_row_second_moment`, integrality criterion `walsh_integrality_criterion`, level-$(m+1)$ bit formula `walsh_level_m1_bit`, $(L^2,L^4)$ moment-obstruction integral witnesses (`moment_obstruction_integral_witness`), and $6$-point vanishing/symmetry theorems (`sixPoint_xnc_vanishing_criterion`, `sixPoint_F4x_symmetry_vanishing`) |
+| `Char2Monodromy/AxiomsCheck` | $206$ `#print axioms` | One `#print axioms` line per headline theorem |
 
 ---
 
@@ -113,6 +114,7 @@ fq-char2-chowla-monodromy/
 │       ├── Part6Base4AutomatonAndGlobalAssembly.lean
 │       ├── Part7HigherWalshAndSharpBounds.lean
 │       ├── Part8EquianharmonicAndSixPointAutomaton.lean
+│       ├── Part9RowMomentsAndSixPointSymmetry.lean
 │       └── AxiomsCheck.lean
 └── python/                                      # Companion pure-stdlib verification suite
     ├── run_all_fast.py
@@ -149,7 +151,7 @@ python -B -I python/wave101b_equianharmonic_and_6pt_probe.py    # EXIT=0, ~17 s
 python -B -I python/wave100a_higher_walsh_probe.py              # EXIT=0, ~47 s (standalone heavy suite)
 python -B -I python/wave102b_density_and_j6_probe.py           # EXIT=0, ~75 s (standalone heavy suite)
 
-# 4. Lean 4.36.0 build and axioms audit (requires elan / Lean v4.36.0 + built Mathlib; 196/196, 0 sorryAx)
+# 4. Lean 4.36.0 build and axioms audit (requires elan / Lean v4.36.0 + built Mathlib; 206/206, 0 sorryAx)
 cd lean && lake build
 python -B -I verify_axioms.py --project <path-to-built-mathlib-lake-project>
 

@@ -3,7 +3,7 @@ import Char2Monodromy
 /-!
 # Char2Monodromy.AxiomsCheck
 
-Verifies that all 196 headline theorems across Parts 1-8 depend ONLY on Lean's
+Verifies that all 206 headline theorems across Parts 1-9 depend ONLY on Lean's
 standard axioms (`propext`, `Classical.choice`, `Quot.sound`) -- zero incomplete
 proofs (`sorryAx`), zero custom axioms, zero unverified compiler reductions.
 
@@ -235,3 +235,16 @@ it through `lake -d <mathlib-project> env lean --stdin`.
 #print axioms Char2Monodromy.Part8.Htilde_coeff_three
 #print axioms Char2Monodromy.Part8.ncInd_eq
 #print axioms Char2Monodromy.Part8.sixPoint_parity_dictionary
+
+-- Part 9: Cyclic Cube-Character Bridge, Exact Row Moments, Integrality Criterion,
+--          Moment Saturation Obstruction & 6-pt Symmetry Vanishing (10 headline theorems)
+#print axioms Char2Monodromy.Part9.chi3_eq_one_iff_isCube
+#print axioms Char2Monodromy.Part9.walsh_row_second_moment
+#print axioms Char2Monodromy.Part9.walsh_row_difference
+#print axioms Char2Monodromy.Part9.walsh_integrality_criterion
+#print axioms Char2Monodromy.Part9.walsh_level_m1_bit
+#print axioms Char2Monodromy.Part9.walsh_level_m1_u_independent
+#print axioms Char2Monodromy.Part9.moment_obstruction_integral_witness
+#print axioms Char2Monodromy.Part9.moment_obstruction_second_moment_witness
+#print axioms Char2Monodromy.Part9.sixPoint_xnc_vanishing_criterion
+#print axioms Char2Monodromy.Part9.sixPoint_F4x_symmetry_vanishing

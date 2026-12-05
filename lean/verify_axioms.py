@@ -5,8 +5,9 @@ verify_axioms.py -- source-level axiom audit for the Char2Monodromy Lean 4.36 pa
 For each of Char2Monodromy/Part1FourthMomentPinch.lean, Part2MonodromyGap.lean,
 Part3UpgradesAndSieve.lean, Part4PolySieveAndWitnesses.lean,
 Part5FiniteFieldCubicAndJ4.lean, Part6Base4AutomatonAndGlobalAssembly.lean,
-Part7HigherWalshAndSharpBounds.lean, and
-Part8EquianharmonicAndSixPointAutomaton.lean (196 headline theorems across Parts 1-8)
+Part7HigherWalshAndSharpBounds.lean,
+Part8EquianharmonicAndSixPointAutomaton.lean, and
+Part9RowMomentsAndSixPointSymmetry.lean (206 headline theorems across Parts 1-9)
 this script
 
   1. strips any leading UTF-8 BOM,
@@ -262,6 +263,19 @@ PART8 = [
     "sixPoint_parity_dictionary",
 ]
 
+PART9 = [
+    "chi3_eq_one_iff_isCube",
+    "walsh_row_second_moment",
+    "walsh_row_difference",
+    "walsh_integrality_criterion",
+    "walsh_level_m1_bit",
+    "walsh_level_m1_u_independent",
+    "moment_obstruction_integral_witness",
+    "moment_obstruction_second_moment_witness",
+    "sixPoint_xnc_vanishing_criterion",
+    "sixPoint_F4x_symmetry_vanishing",
+]
+
 MODULES = [
     ("Char2Monodromy/Part1FourthMomentPinch.lean", "Char2Monodromy.Part1", PART1),
     ("Char2Monodromy/Part2MonodromyGap.lean", "Char2Monodromy.Part2", PART2),
@@ -271,6 +285,7 @@ MODULES = [
     ("Char2Monodromy/Part6Base4AutomatonAndGlobalAssembly.lean", "Char2Monodromy.Part6", PART6),
     ("Char2Monodromy/Part7HigherWalshAndSharpBounds.lean", "Char2Monodromy.Part7", PART7),
     ("Char2Monodromy/Part8EquianharmonicAndSixPointAutomaton.lean", "Char2Monodromy.Part8", PART8),
+    ("Char2Monodromy/Part9RowMomentsAndSixPointSymmetry.lean", "Char2Monodromy.Part9", PART9),
 ]
 
 AXIOM_LINE = re.compile(r"^'([^']+)' depends on axioms: \[(.*)\]\s*$")
