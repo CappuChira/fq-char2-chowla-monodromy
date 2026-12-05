@@ -3,7 +3,7 @@ import Char2Monodromy
 /-!
 # Char2Monodromy.AxiomsCheck
 
-Verifies that all 155 headline theorems across Parts 1-6 depend ONLY on Lean's
+Verifies that all 183 headline theorems across Parts 1-7 depend ONLY on Lean's
 standard axioms (`propext`, `Classical.choice`, `Quot.sound`) -- zero incomplete
 proofs (`sorryAx`), zero custom axioms, zero unverified compiler reductions.
 
@@ -188,3 +188,34 @@ it through `lake -d <mathlib-project> env lean --stdin`.
 #print axioms Char2Monodromy.Part6.global_assembly_hstar_balance_and_kappas
 #print axioms Char2Monodromy.Part6.order3_cycle_block_codim_ge_two
 #print axioms Char2Monodromy.Part6.shephard_todd_order3_primitive_rank_le_four
+
+-- Part 7: Higher-Order 2-Adic Walsh Congruences, Equianharmonic Obstruction,
+--          Char-2 Derivative Multiplicity & Sharp L^inf Exponents (28 headline theorems)
+#print axioms Char2Monodromy.Part7.phiA_bijective
+#print axioms Char2Monodromy.Part7.cubic_sum_translate
+#print axioms Char2Monodromy.Part7.cubic_sum_noncube_exact
+#print axioms Char2Monodromy.Part7.cubic_sum_noncube_at_zero
+#print axioms Char2Monodromy.Part7.cubic_sum_sq_polar
+#print axioms Char2Monodromy.Part7.cubic_sum_even_degree_noncube
+#print axioms Char2Monodromy.Part7.cubic_sum_even_degree_cube
+#print axioms Char2Monodromy.Part7.prod_one_sub_psi_eq
+#print axioms Char2Monodromy.Part7.prod_one_sub_psi_even
+#print axioms Char2Monodromy.Part7.walshDiff_eq_sum
+#print axioms Char2Monodromy.Part7.kfold_term_modEq
+#print axioms Char2Monodromy.Part7.walsh_kfold_diff_congruence
+#print axioms Char2Monodromy.Part7.walsh_zero_diff_congruence
+#print axioms Char2Monodromy.Part7.equianharmonic_base4_not_dvd
+#print axioms Char2Monodromy.Part7.equianharmonic_base4_popcount_le
+#print axioms Char2Monodromy.Part7.equianharmonic_normal_form_isCube
+#print axioms Char2Monodromy.Part7.char2_finiteField_deriv_eq_sq
+#print axioms Char2Monodromy.Part7.char2_deriv_root_mult_even
+#print axioms Char2Monodromy.Part7.char2_even_monic_zeroSet_le
+#print axioms Char2Monodromy.Part7.sharp_M2s_sq_bound
+#print axioms Char2Monodromy.Part7.sharp_M2s_bound
+#print axioms Char2Monodromy.Part7.kappa4_conservative_upgrade
+#print axioms Char2Monodromy.Part7.kappa4_sq_conservative_upgrade
+#print axioms Char2Monodromy.Part7.kappa4_asymp_values
+#print axioms Char2Monodromy.Part7.kappa2s_sq_formula
+#print axioms Char2Monodromy.Part7.kappa2s_sq_values
+#print axioms Char2Monodromy.Part7.wreath_affine_coset_unique_fixed
+#print axioms Char2Monodromy.Part7.tensor_cycle_fixed_words_card_two

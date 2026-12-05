@@ -8,6 +8,8 @@ Executes, in order,
     wave84a_close_h4_probe.py
     wave84b_2adic_and_6pt_probe.py --offline
     verify_fruit2_r2_checks.py
+    wave100b_exponent_monodromy_probe.py
+    wave101b_equianharmonic_and_6pt_probe.py
 
 each in a fresh `python -B -I` subprocess, prints the exact suite pass counts and
 exits 0 iff every script exits 0 and every suite reports zero violations.
@@ -32,6 +34,10 @@ SUITES = [
      "Wave 84-B 2-adic & 6-point census (offline)"),
     ("verify_fruit2_r2_checks.py", [],
      "Fruit 2 R2 adversarial verification (all R1 counterexamples & fixes)"),
+    ("wave100b_exponent_monodromy_probe.py", [],
+     "Wave 100-B sharp L^inf / Swan exponent upgrade & tau4=2 counterexamples"),
+    ("wave101b_equianharmonic_and_6pt_probe.py", [],
+     "Wave 101-B equianharmonic c(w) up to q_P=4096 & 2s=6 automaton"),
 ]
 
 PASS_RE = re.compile(r"\[PASS\]")

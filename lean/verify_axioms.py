@@ -4,7 +4,8 @@ verify_axioms.py -- source-level axiom audit for the Char2Monodromy Lean 4.36 pa
 
 For each of Char2Monodromy/Part1FourthMomentPinch.lean, Part2MonodromyGap.lean,
 Part3UpgradesAndSieve.lean, Part4PolySieveAndWitnesses.lean,
-Part5FiniteFieldCubicAndJ4.lean, and Part6Base4AutomatonAndGlobalAssembly.lean
+Part5FiniteFieldCubicAndJ4.lean, Part6Base4AutomatonAndGlobalAssembly.lean,
+and Part7HigherWalshAndSharpBounds.lean (183 headline theorems across Parts 1-7)
 this script
 
   1. strips any leading UTF-8 BOM,
@@ -213,6 +214,37 @@ PART6 = [
     "shephard_todd_order3_primitive_rank_le_four",
 ]
 
+PART7 = [
+    "phiA_bijective",
+    "cubic_sum_translate",
+    "cubic_sum_noncube_exact",
+    "cubic_sum_noncube_at_zero",
+    "cubic_sum_sq_polar",
+    "cubic_sum_even_degree_noncube",
+    "cubic_sum_even_degree_cube",
+    "prod_one_sub_psi_eq",
+    "prod_one_sub_psi_even",
+    "walshDiff_eq_sum",
+    "kfold_term_modEq",
+    "walsh_kfold_diff_congruence",
+    "walsh_zero_diff_congruence",
+    "equianharmonic_base4_not_dvd",
+    "equianharmonic_base4_popcount_le",
+    "equianharmonic_normal_form_isCube",
+    "char2_finiteField_deriv_eq_sq",
+    "char2_deriv_root_mult_even",
+    "char2_even_monic_zeroSet_le",
+    "sharp_M2s_sq_bound",
+    "sharp_M2s_bound",
+    "kappa4_conservative_upgrade",
+    "kappa4_sq_conservative_upgrade",
+    "kappa4_asymp_values",
+    "kappa2s_sq_formula",
+    "kappa2s_sq_values",
+    "wreath_affine_coset_unique_fixed",
+    "tensor_cycle_fixed_words_card_two",
+]
+
 MODULES = [
     ("Char2Monodromy/Part1FourthMomentPinch.lean", "Char2Monodromy.Part1", PART1),
     ("Char2Monodromy/Part2MonodromyGap.lean", "Char2Monodromy.Part2", PART2),
@@ -220,6 +252,7 @@ MODULES = [
     ("Char2Monodromy/Part4PolySieveAndWitnesses.lean", "Char2Monodromy.Part4", PART4),
     ("Char2Monodromy/Part5FiniteFieldCubicAndJ4.lean", "Char2Monodromy.Part5", PART5),
     ("Char2Monodromy/Part6Base4AutomatonAndGlobalAssembly.lean", "Char2Monodromy.Part6", PART6),
+    ("Char2Monodromy/Part7HigherWalshAndSharpBounds.lean", "Char2Monodromy.Part7", PART7),
 ]
 
 AXIOM_LINE = re.compile(r"^'([^']+)' depends on axioms: \[(.*)\]\s*$")
