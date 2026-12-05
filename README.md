@@ -165,6 +165,11 @@ python -B -I verify_axioms.py --project <path-to-built-mathlib-lake-project>
 cd paper && pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
 ```
 
+## Contact
+
+- **Author:** HY Wang (Northeast Agricultural University, NEAU)
+- **Email:** `mianyuanchaofanhenhaochi@neau.edu.cn`
+
 ## License
 
 MIT License. See `LICENSE`.
