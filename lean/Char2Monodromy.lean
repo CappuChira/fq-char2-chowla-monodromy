@@ -7,3 +7,4 @@ import Char2Monodromy.Part6Base4AutomatonAndGlobalAssembly
 import Char2Monodromy.Part7HigherWalshAndSharpBounds
 import Char2Monodromy.Part8EquianharmonicAndSixPointAutomaton
 import Char2Monodromy.Part9RowMomentsAndSixPointSymmetry
+import Char2Monodromy.Part10LevelM2AndSixPointStrata

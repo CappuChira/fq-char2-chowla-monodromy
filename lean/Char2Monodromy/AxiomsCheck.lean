@@ -248,3 +248,18 @@ it through `lake -d <mathlib-project> env lean --stdin`.
 #print axioms Char2Monodromy.Part9.moment_obstruction_second_moment_witness
 #print axioms Char2Monodromy.Part9.sixPoint_xnc_vanishing_criterion
 #print axioms Char2Monodromy.Part9.sixPoint_F4x_symmetry_vanishing
+
+-- Part 10: Level-(m+2) Bit Identity, Polar Linearization, |E|/2 Density Lower Bound,
+--           J_6 = 0 Shift Identities, Parallelogram Criterion & 6-pt Power Sums (12 headline theorems)
+#print axioms Char2Monodromy.Part10.noncube_indicator_eq_chi_sum
+#print axioms Char2Monodromy.Part10.walsh_level_m2_bit
+#print axioms Char2Monodromy.Part10.walsh_level_m2_affine
+#print axioms Char2Monodromy.Part10.polar_form_of_Q
+#print axioms Char2Monodromy.Part10.polar_form_vanishes_iff_linear
+#print axioms Char2Monodromy.Part10.polar_form_eq_G2_vanishes_of_deg_lt
+#print axioms Char2Monodromy.Part10.nonintegral_density_lower_bound
+#print axioms Char2Monodromy.Part10.j6_shift_identity_e3
+#print axioms Char2Monodromy.Part10.j6_shift_identity_e5
+#print axioms Char2Monodromy.Part10.parallelogram_free_iff_shift_coprime
+#print axioms Char2Monodromy.Part10.sixPoint_power_sum_formulas
+#print axioms Char2Monodromy.Part10.sixPoint_S0_vanish_of_not_dvd_three

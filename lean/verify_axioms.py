@@ -276,6 +276,21 @@ PART9 = [
     "sixPoint_F4x_symmetry_vanishing",
 ]
 
+PART10 = [
+    "noncube_indicator_eq_chi_sum",
+    "walsh_level_m2_bit",
+    "walsh_level_m2_affine",
+    "polar_form_of_Q",
+    "polar_form_vanishes_iff_linear",
+    "polar_form_eq_G2_vanishes_of_deg_lt",
+    "nonintegral_density_lower_bound",
+    "j6_shift_identity_e3",
+    "j6_shift_identity_e5",
+    "parallelogram_free_iff_shift_coprime",
+    "sixPoint_power_sum_formulas",
+    "sixPoint_S0_vanish_of_not_dvd_three",
+]
+
 MODULES = [
     ("Char2Monodromy/Part1FourthMomentPinch.lean", "Char2Monodromy.Part1", PART1),
     ("Char2Monodromy/Part2MonodromyGap.lean", "Char2Monodromy.Part2", PART2),
@@ -286,6 +301,7 @@ MODULES = [
     ("Char2Monodromy/Part7HigherWalshAndSharpBounds.lean", "Char2Monodromy.Part7", PART7),
     ("Char2Monodromy/Part8EquianharmonicAndSixPointAutomaton.lean", "Char2Monodromy.Part8", PART8),
     ("Char2Monodromy/Part9RowMomentsAndSixPointSymmetry.lean", "Char2Monodromy.Part9", PART9),
+    ("Char2Monodromy/Part10LevelM2AndSixPointStrata.lean", "Char2Monodromy.Part10", PART10),
 ]
 
 AXIOM_LINE = re.compile(r"^'([^']+)' depends on axioms: \[(.*)\]\s*$")
