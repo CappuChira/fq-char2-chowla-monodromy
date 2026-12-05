@@ -26,10 +26,10 @@ Let $q = 2^r$ ($r \ge 1$, **including $q = 2$**), let $\mathcal{M}_n(\mathbb{F}_
 | **Theorem 1.4** | Full $\mathcal{M}_n(\mathbb{F}_q)$ $2s$-point **general square-shift** ($\boldsymbol{\beta} \neq 0$) Chowla, $2s \ge 6$, given one good-reduction witness prime with special-fiber compatibility (infinite monodromy for $\ge 2/3$ of $D$) | $\ll_{q,\mathbf{h},s,\varepsilon} n^{-\kappa_{2s}+\varepsilon}$, **$\kappa_{2s} = \dfrac{\rho(\mathbf{h})}{12(14s-7)^2}$** |
 | **Corollary 1.5** | All even Rademacher moments and antipodal sign-pattern equidistribution on $\mathcal{M}_n^{\mathrm{adm}}(\mathbb{F}_q;\mathbf{h}^2)$ under local admissibility $\nu_{\mathbf{h}^2}(P) < |P|$ | $\mathbb{E}[S_L^{2k}] = \mathbb{E}[(\sum\varepsilon_j)^{2k}] + O(n^{-\kappa+\varepsilon})$; antipodal density $2^{-(L-1)}$; $\ge 2^{L-1}$ distinct patterns (at least one per pair has upper density $\ge 2^{-L}$) |
 
-> **Ongoing post-`v1.0.0` research note (`paper/main.tex` remains at the pinned `v1.0.0` baseline above pending manuscript revision):** Recent exact computational & Lean 4.36 developments (`Wave 100-A/B`, `Wave 101-A/B`, formalized in `Part7HigherWalshAndSharpBounds.lean` and cross-checked in `python/wave100a_*`, `wave100b_*`, `wave101b_*`) establish:
+> **Ongoing post-`v1.0.0` research note (`paper/main.tex` remains at the pinned `v1.0.0` baseline above pending manuscript revision):** Recent exact computational & Lean 4.36 developments (`Wave 100-A/B`, `Wave 101-A/B`, `Wave 102-A/B`, formalized in `Part7HigherWalshAndSharpBounds.lean` and `Part8EquianharmonicAndSixPointAutomaton.lean` and cross-checked in `python/wave100a_*`, `wave100b_*`, `wave101b_*`, `wave102b_*`) establish:
 > - **Sharpened char-$2$ $L^\infty$ / Swan bounds and unconditional exponents (Proposition 1.1 & `Part7`)**: using $Q' = R^2$ ($\deg R \le s-1 \implies z \le s-1$) and exact Airy Swan reductions ($\mathrm{Swan}_{x_0} \le m_{x_0}/2$ for $\boldsymbol{\beta}=0$, $\le 2m_{x_0}-3$ for $\boldsymbol{\beta}\ne 0$), $M_{2s}^{\mathrm{sq}} = 7s - 3$ (`16 -> 11` at $s=2$) and $M_{2s} = 8s - 4$ (`20 -> 12`), sharpening the unconditional exponents to **$\kappa_4 = 1/1352$** (from `1/3528`), **$\kappa_4^{\mathrm{sq}} = 1/1152$** (from `1/2312`), **$\kappa_{2s}^{\mathrm{sq}} = 1/(8(7s-2)^2)$**, and **$\kappa_{2s} = \rho/(12(8s-3)^2)$** (all formal arithmetic & derivative multiplicity verified in `Part7HigherWalshAndSharpBounds.lean`).
-> - **Exact higher-order $2$-adic Walsh calculus (`Theorem A/B/D/E`)**: $k$-fold Walsh differences satisfy $\Delta_{u_1}\dots\Delta_{u_k} W(u_0,w) \equiv 2^{m+k} G_k(u_1,\dots,u_k) \pmod{2^{m+k+1}}$ for all $k \ge 0$ (`8,790,816` exact checks, `0` mismatches); in the equianharmonic stratum ($J_4 = 0, e_1 \ne 0$) the base-$4$ carry automaton yields $\deg_{\mathrm{ANF}}(\mathbf{1}_{\mathrm{nc}}) \le m$ and $k_{\min} \ge m$ (`117/117` spectra up to $q_P = 4096$, verified in `Part7.equianharmonic_base4_popcount_le`), explaining why difference-order bounds stall while direct $2$-adic level-$m+2$ non-integrality takes over for $m \ge 4$ (`0/69` mismatches on closed-form `c(w)`).
-> - **$2s = 6$ $3$-state base-$4$ carry automaton**: exact parity identities on `supp(H~) <= 8` (`55/55` spectra, `0` mismatches) with $k_{\min}(D) < m$ across all three primitive-root cubic cosets $\{1, g, g^2\}$ on `40/40` tested parallelogram-free spectra for $m \ge 3$.
+> - **Exact higher-order $2$-adic Walsh calculus, equianharmonic $\mathbb{F}_4$-hyperplane support & moment obstruction (`Theorem A–E` & `Part7`/`Part8`)**: $k$-fold Walsh differences satisfy $\Delta_{u_1}\dots\Delta_{u_k} W(u_0,w) \equiv 2^{m+k} G_k(u_1,\dots,u_k) \pmod{2^{m+k+1}}$ for all $k \ge 0$ (`8,790,816` exact checks, `0` mismatches); in $J_4 = 0, e_1 \ne 0$, `Part7` verifies $\deg_{\mathrm{ANF}}(\mathbf{1}_{\mathrm{nc}}) \le m$ and `Part8` formalizes the exact $\mathbb{F}_4$-hyperplane cube-stratum support `Tr_{E/\mathbb{F}_4}(b/c) = 0`, Walsh fibre decomposition, Theorem W0, and the Theorem E non-integrality closure route (`117/117` spectra up to $q_P=4096$, `69/69` exact `c(w)`). Wave 102-B further proves the exact per-row second moment, `m = 6` $(E^\times)^7$-coset rigidity (`#c_2 = 2340`, `F_8`-norm on `10/24`), and that 2nd/4th moment routes are obstructed by all-integral saturation.
+> - **$2s = 6$ $3$-state base-$4$ carry automaton & $J_6 = e_4^2 + e_3 e_5$ (`Part8` & `Wave 102-B`)**: `Part8` formalizes `Htilde_coeff_three` ($h_3 = e_1 e_5^2 + e_3 J_6$), path counts (`6*4^{m-1}-2`), and exact parity identities (`N_nc mod 2`, `X_nc`). Wave 102-B constructs `11` generic `J_6 = 0` (`\mathbb{F}_2[T]`) + `4` two-orbit (`\mathbb{F}_4[T], e_1=0`) 6-tuples, proving `X_nc(D) = 0 <=> S_1 = \chi_3(D) S_2` and disproving `S_0=0 => X_nc(D)!=0` (`m=3` failures on `e_1=0`), while `k_{\min}(D) < m` holds on `100%` of tested $m \ge 4$ spectra.
 > - **$\tau_4 = 2$ sharpness refinement (`Wave 100-B`)**: connected $K = \mathrm{SU}(2)^r$ on $(\mathbb{C}^2)^{\otimes r}$ with the cyclic outer tensor-slot permutation $f$ gives $\tau_4 = 2$ for arbitrarily large $N = 2^r$ (`Part7.tensor_cycle_fixed_words_card_two`), refuting any "$m = 1 \implies \tau_4 \ge 3$" strengthening without excluding outer automorphisms.
 
 ---
@@ -70,7 +70,7 @@ All local spectra are computed exactly in pure standard-library Python:
 
 ## Verified Lean 4.36 Theorems
 
-All **$183$** supporting headline theorems (`17` + `15` + `33` + `25` + `39` + `26` + `28`, expanding the pinned Zenodo `v1.0.0` `65`-theorem snapshot) across the seven modules (`Part1FourthMomentPinch`, `Part2MonodromyGap`, `Part3UpgradesAndSieve`, `Part4PolySieveAndWitnesses`, `Part5FiniteFieldCubicAndJ4`, `Part6Base4AutomatonAndGlobalAssembly`, `Part7HigherWalshAndSharpBounds`, audited in `AxiomsCheck`) compile with **zero errors, zero incomplete proofs (`0 sorry`) and no custom axioms** under `leanprover/lean4:v4.36.0` + Mathlib (`169` use `[propext, Classical.choice, Quot.sound]`, `8` use `[propext, Quot.sound]`, `4` use `[propext]`, and `2` use no axioms at all).
+All **$196$** supporting headline theorems (`17` + `15` + `33` + `25` + `39` + `26` + `28` + `13`, expanding the pinned Zenodo `v1.0.0` `65`-theorem snapshot) across the eight modules (`Part1FourthMomentPinch`, `Part2MonodromyGap`, `Part3UpgradesAndSieve`, `Part4PolySieveAndWitnesses`, `Part5FiniteFieldCubicAndJ4`, `Part6Base4AutomatonAndGlobalAssembly`, `Part7HigherWalshAndSharpBounds`, `Part8EquianharmonicAndSixPointAutomaton`, audited in `AxiomsCheck`) compile with **zero errors, zero incomplete proofs (`0 sorry`) and no custom axioms** under `leanprover/lean4:v4.36.0` + Mathlib (`182` use `[propext, Classical.choice, Quot.sound]`, `8` use `[propext, Quot.sound]`, `4` use `[propext]`, and `2` use no axioms at all).
 
 | Module | Theorems | Content |
 | --- | --- | --- |
@@ -81,7 +81,8 @@ All **$183$** supporting headline theorems (`17` + `15` + `33` + `25` + `39` + `
 | `Char2Monodromy/Part5FiniteFieldCubicAndJ4` | $39$ | Genuine finite-field char-2 additive character orthogonality, exact odd/even-degree cubic exponential sums (`lem:cubic`), exact $2$-adic Walsh congruences mod $2^{m+1}$ & $2^{m+2}$ (`prop:walsh2adic`), and automatic $J_4$ non-vanishing in odd-degree extensions (`prop:J4`) |
 | `Char2Monodromy/Part6Base4AutomatonAndGlobalAssembly` | $26$ | Closed-form base-$4$ digit automaton `prop:base4` ($S_0, S_1, S_2$), algebraic non-integrality half-plane theorem `prop:rho1` ($\rho = 1$), product-measure Markov bound `prop:selberg`(ii)–(iii) with global exponent chain `thm:global-assembly`, and order-$3$ pseudoreflection rank exclusion `prop:reflections` |
 | `Char2Monodromy/Part7HigherWalshAndSharpBounds` | $28$ | Theorem E (`phiA_bijective`, `cubic_sum_noncube_exact`), all-$k$ $2$-adic Walsh difference congruence (`walsh_kfold_diff_congruence`), equianharmonic base-$4$ carry obstruction (`equianharmonic_base4_popcount_le`, `equianharmonic_normal_form_isCube`), char-$2$ derivative multiplicity (`char2_even_monic_zeroSet_le`, $z \le s - 1$), sharp $M_{2s}^{\mathrm{sq}} = 7s - 3$, $M_{2s} = 8s - 4$ and $\kappa_4 = 1/1352$, $\kappa_4^{\mathrm{sq}} = 1/1152$, plus wreath/tensor-cycle $\tau_4 = 2$ sharpness (`tensor_cycle_fixed_words_card_two`) |
-| `Char2Monodromy/AxiomsCheck` | $183$ `#print axioms` | One `#print axioms` line per headline theorem |
+| `Char2Monodromy/Part8EquianharmonicAndSixPointAutomaton` | $13$ | Cube-stratum $\mathbb{F}_4$-hyperplane support `cubicSum_cube_support` (Lemma C.2), Walsh fibre decomposition `walsh_fibre_decomposition` (Lemma C.1), integer row formula `walsh_row_zero_int_formula` (Theorem W0), Theorem E non-integrality closure `equianharmonic_nonintegral_closure`, $2s=6$ carry path counts `sixPoint_carry_path_counts`, and $J_6$ / parity dictionary (`Htilde_coeff_three`, `sixPoint_parity_dictionary`) |
+| `Char2Monodromy/AxiomsCheck` | $196$ `#print axioms` | One `#print axioms` line per headline theorem |
 
 ---
 
@@ -111,6 +112,7 @@ fq-char2-chowla-monodromy/
 │       ├── Part5FiniteFieldCubicAndJ4.lean
 │       ├── Part6Base4AutomatonAndGlobalAssembly.lean
 │       ├── Part7HigherWalshAndSharpBounds.lean
+│       ├── Part8EquianharmonicAndSixPointAutomaton.lean
 │       └── AxiomsCheck.lean
 └── python/                                      # Companion pure-stdlib verification suite
     ├── run_all_fast.py
@@ -120,7 +122,8 @@ fq-char2-chowla-monodromy/
     ├── wave84b_2adic_and_6pt_probe.py
     ├── wave100a_higher_walsh_probe.py
     ├── wave100b_exponent_monodromy_probe.py
-    └── wave101b_equianharmonic_and_6pt_probe.py
+    ├── wave101b_equianharmonic_and_6pt_probe.py
+    └── wave102b_density_and_j6_probe.py
 ```
 
 The `lean/` and `python/` directories are distributed as a companion package to this manuscript; the manuscript `paper/` cites only standard published/preprint literature plus two proof inputs from the pinned companion release [`fq-char2-full-chowla-collapse` `v1.1.1`](https://github.com/CappuChira/fq-char2-full-chowla-collapse/releases/tag/v1.1.1) (Zenodo DOI [`10.5281/zenodo.24795303`](https://doi.org/10.5281/zenodo.24795303), concept DOI `10.5281/zenodo.24787714`).
@@ -144,8 +147,9 @@ python -B -I python/verify_fruit2_r2_checks.py                  # EXIT=0, 6 chec
 python -B -I python/wave100b_exponent_monodromy_probe.py        # EXIT=0, ~4 s
 python -B -I python/wave101b_equianharmonic_and_6pt_probe.py    # EXIT=0, ~17 s
 python -B -I python/wave100a_higher_walsh_probe.py              # EXIT=0, ~47 s (standalone heavy suite)
+python -B -I python/wave102b_density_and_j6_probe.py           # EXIT=0, ~75 s (standalone heavy suite)
 
-# 4. Lean 4.36.0 build and axioms audit (requires elan / Lean v4.36.0 + built Mathlib; 183/183, 0 sorryAx)
+# 4. Lean 4.36.0 build and axioms audit (requires elan / Lean v4.36.0 + built Mathlib; 196/196, 0 sorryAx)
 cd lean && lake build
 python -B -I verify_axioms.py --project <path-to-built-mathlib-lake-project>
 

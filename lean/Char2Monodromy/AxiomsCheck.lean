@@ -3,7 +3,7 @@ import Char2Monodromy
 /-!
 # Char2Monodromy.AxiomsCheck
 
-Verifies that all 183 headline theorems across Parts 1-7 depend ONLY on Lean's
+Verifies that all 196 headline theorems across Parts 1-8 depend ONLY on Lean's
 standard axioms (`propext`, `Classical.choice`, `Quot.sound`) -- zero incomplete
 proofs (`sorryAx`), zero custom axioms, zero unverified compiler reductions.
 
@@ -219,3 +219,19 @@ it through `lake -d <mathlib-project> env lean --stdin`.
 #print axioms Char2Monodromy.Part7.kappa2s_sq_values
 #print axioms Char2Monodromy.Part7.wreath_affine_coset_unique_fixed
 #print axioms Char2Monodromy.Part7.tensor_cycle_fixed_words_card_two
+
+-- Part 8: Cube-Stratum F_4-Hyperplane Support, Walsh Fibre Decomposition, Theorem W0,
+--          Equianharmonic Density Closure, 2s=6 Carry Automaton & J_6 Parity Dictionary (13 headline theorems)
+#print axioms Char2Monodromy.Part8.cubic_sum_sq_polar
+#print axioms Char2Monodromy.Part8.trace_mul_of_pow_four_eq
+#print axioms Char2Monodromy.Part8.sum_psi_fourSet
+#print axioms Char2Monodromy.Part8.cubicSum_cube_polar
+#print axioms Char2Monodromy.Part8.cubicSum_cube_support
+#print axioms Char2Monodromy.Part8.walsh_fibre_decomposition
+#print axioms Char2Monodromy.Part8.walsh_row_zero_int_formula
+#print axioms Char2Monodromy.Part8.equianharmonic_nonintegral_closure
+#print axioms Char2Monodromy.Part8.pathCount_eq_card
+#print axioms Char2Monodromy.Part8.sixPoint_carry_path_counts
+#print axioms Char2Monodromy.Part8.Htilde_coeff_three
+#print axioms Char2Monodromy.Part8.ncInd_eq
+#print axioms Char2Monodromy.Part8.sixPoint_parity_dictionary
