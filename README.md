@@ -149,7 +149,8 @@ fq-char2-chowla-monodromy/
     ├── wave119c_mu8_octic_and_2s24_28_probe.py
     ├── wave120b_ternary_gap_and_dual_f4_probe.py
     ├── wave120c_ternary_l2_n0_and_2s32_36_probe.py
-    └── wave121c_w8_all_odd_d_and_all_n_ternary_probe.py
+    ├── wave121c_w8_all_odd_d_and_all_n_ternary_probe.py
+    └── wave122c_w8_gl2_and_2s42_48_char3_probe.py
 ```
 
 The `lean/` and `python/` directories are distributed as a companion package to this manuscript; the manuscript `paper/` cites only standard published/preprint literature plus two proof inputs from the pinned companion release [`fq-char2-full-chowla-collapse` `v1.1.1`](https://github.com/CappuChira/fq-char2-full-chowla-collapse/releases/tag/v1.1.1) (Zenodo DOI [`10.5281/zenodo.24795303`](https://doi.org/10.5281/zenodo.24795303), concept DOI `10.5281/zenodo.24787714`).
@@ -196,6 +197,7 @@ python -B -I python/wave119c_mu8_octic_and_2s24_28_probe.py             # EXIT=0
 python -B -I python/wave120b_ternary_gap_and_dual_f4_probe.py           # EXIT=0, ~18 s (standalone suite)
 python -B -I python/wave120c_ternary_l2_n0_and_2s32_36_probe.py         # EXIT=0, ~16 s (standalone suite)
 python -B -I python/wave121c_w8_all_odd_d_and_all_n_ternary_probe.py   # EXIT=0, ~20 s (standalone suite)
+python -B -I python/wave122c_w8_gl2_and_2s42_48_char3_probe.py    # EXIT=0, ~24 s (standalone suite)
 
 # 4. Lean 4.36.0 build and axioms audit (requires elan / Lean v4.36.0 + built Mathlib; 218/218, 0 sorryAx)
 cd lean && lake build
