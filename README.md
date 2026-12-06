@@ -144,7 +144,8 @@ fq-char2-chowla-monodromy/
     ├── wave115c_char2_deg6_dispersion_probe.py
     ├── wave116c_deg8_odd2s12_dispersion_probe.py
     ├── wave117c_infinite_2s_and_char2_sieve_probe.py
-    └── wave118c_ternary_minor_arcs_and_infinite_2s_probe.py
+    ├── wave118c_ternary_minor_arcs_and_infinite_2s_probe.py
+    └── wave119c_mu8_octic_and_2s24_28_probe.py
 ```
 
 The `lean/` and `python/` directories are distributed as a companion package to this manuscript; the manuscript `paper/` cites only standard published/preprint literature plus two proof inputs from the pinned companion release [`fq-char2-full-chowla-collapse` `v1.1.1`](https://github.com/CappuChira/fq-char2-full-chowla-collapse/releases/tag/v1.1.1) (Zenodo DOI [`10.5281/zenodo.24795303`](https://doi.org/10.5281/zenodo.24795303), concept DOI `10.5281/zenodo.24787714`).
@@ -186,6 +187,7 @@ python -B -I python/wave115c_char2_deg6_dispersion_probe.py     # EXIT=0, ~12 s 
 python -B -I python/wave116c_deg8_odd2s12_dispersion_probe.py   # EXIT=0, ~14 s (standalone suite)
 python -B -I python/wave117c_infinite_2s_and_char2_sieve_probe.py # EXIT=0, ~5.3 s (standalone suite)
 python -B -I python/wave118c_ternary_minor_arcs_and_infinite_2s_probe.py # EXIT=0, ~15 s (standalone suite)
+python -B -I python/wave119c_mu8_octic_and_2s24_28_probe.py             # EXIT=0, ~14 s (standalone suite)
 
 # 4. Lean 4.36.0 build and axioms audit (requires elan / Lean v4.36.0 + built Mathlib; 218/218, 0 sorryAx)
 cd lean && lake build
