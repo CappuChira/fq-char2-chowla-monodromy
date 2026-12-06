@@ -140,7 +140,8 @@ fq-char2-chowla-monodromy/
     ├── wave111c_part11_and_bypasses_probe.py
     ├── wave112b_beyond_pgl2_and_r5_probe.py
     ├── wave113b_char2_e1e3_weyl_ap_probe.py
-    └── wave114b_char2_alls_and_theta_probe.py
+    ├── wave114b_char2_alls_and_theta_probe.py
+    └── wave115c_char2_deg6_dispersion_probe.py
 ```
 
 The `lean/` and `python/` directories are distributed as a companion package to this manuscript; the manuscript `paper/` cites only standard published/preprint literature plus two proof inputs from the pinned companion release [`fq-char2-full-chowla-collapse` `v1.1.1`](https://github.com/CappuChira/fq-char2-full-chowla-collapse/releases/tag/v1.1.1) (Zenodo DOI [`10.5281/zenodo.24795303`](https://doi.org/10.5281/zenodo.24795303), concept DOI `10.5281/zenodo.24787714`).
@@ -178,6 +179,7 @@ python -B -I python/wave111c_part11_and_bypasses_probe.py       # EXIT=0, ~1.8 s
 python -B -I python/wave112b_beyond_pgl2_and_r5_probe.py        # EXIT=0, ~34 s (standalone suite)
 python -B -I python/wave113b_char2_e1e3_weyl_ap_probe.py        # EXIT=0, ~12.5 s (standalone suite)
 python -B -I python/wave114b_char2_alls_and_theta_probe.py     # EXIT=0, ~12 s (standalone suite)
+python -B -I python/wave115c_char2_deg6_dispersion_probe.py     # EXIT=0, ~12 s (standalone suite)
 
 # 4. Lean 4.36.0 build and axioms audit (requires elan / Lean v4.36.0 + built Mathlib; 218/218, 0 sorryAx)
 cd lean && lake build
