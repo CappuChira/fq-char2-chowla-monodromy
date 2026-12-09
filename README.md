@@ -1,12 +1,40 @@
 # Full-Space Characteristic-$2$ Chowla Cancellation for Generic Four-Point and Higher-Order Square-Shift Tuples
 
+[![Part I · Main Repo: fq-char2-full-chowla-collapse](https://img.shields.io/badge/Part_I_%C2%B7_Main_Repo-fq--char2--full--chowla--collapse-1f6feb?style=for-the-badge&logo=github)](https://github.com/CappuChira/fq-char2-full-chowla-collapse)
+[![Part II · Monodromy & 2-adic Spectrum (This Repo)](https://img.shields.io/badge/Part_II_%C2%B7_Monodromy_%26_2--adic_Spectrum-This_Repo-8957e5?style=for-the-badge&logo=github)](https://github.com/CappuChira/fq-char2-chowla-monodromy)
+[![Char-3/9 Sibling · fq-char3-chowla-legendre](https://img.shields.io/badge/Char--3%2F9_Sibling-fq--char3--chowla--legendre-2da44e?style=for-the-badge&logo=github)](https://github.com/CappuChira/fq-char3-chowla-legendre)
+
+> [!IMPORTANT]
+> **Part II of the Characteristic-2 Chowla Program — Companion to [`fq-char2-full-chowla-collapse`](https://github.com/CappuChira/fq-char2-full-chowla-collapse)**
+>
+> **Which repository should I read?**
+> - Looking for the **strongest global quantitative Chowla rates** (purely elementary, all orders $L \ge 1$, arbitrary mixed shifts, up to $O_{q,\mathbf{h}}((\log n)^2/n^2)$ over every $\mathbb{F}_{2^r}[T]$, Liouville $\lambda$-Chowla, and four Crown-Jewel applications)? Go to [**Part I: `fq-char2-full-chowla-collapse`**](https://github.com/CappuChira/fq-char2-full-chowla-collapse) (**135 `Part*.lean` modules, 1,487 `#print axioms` declarations**).
+> - Looking for the **independent geometric monodromy route & fine local $2$-adic spectral theory** (universal compact-group Cartan coset fourth-moment gap $\tau_4(K,f) \ge 2$, exact higher-order $2$-adic Walsh calculus $\bmod 2^{m+k+1}$, closed-form base-$4$ carry automata, Deligne/Laumon + order-$3$ complex reflection monodromy, $2s=4,6,8$ spectral invariants $J_4, J_6$, and $\theta \in [2/3, 1)$ reversal-duality AP probes)? Stay in **Part II (this repo)** (**10 Lean 4.36 modules / 218 theorems** + 30+ Python probes).
+>
+> | Repository | Role & Method | Unique Contributions | Lean 4.36 Scope |
+> | :--- | :--- | :--- | :--- |
+> | **Part I — [`fq-char2-full-chowla-collapse`](https://github.com/CappuChira/fq-char2-full-chowla-collapse) *(main repo)*** | Purely elementary Frobenius splitting + 3-step norm annihilation + $T$-duality (zero $\ell$-adic geometry) | Strongest global rates: all-order arbitrary-shift $\mu$-Chowla over every $\mathbb{F}_{2^r}[T]$ (`Parts 1–28c`: $O_{q,\mathbf{h}}(n^{-1})$; extended via `Part29a–30c` to $O_{q,\mathbf{h}}((\log n)^2/n^2)$, prime-fibre $L^1$, moving-shift Goldbach/BDH & Gowers $U^s$ doubling), complete general-$L$ $\lambda$-Chowla, and 4 Crown-Jewel applications | **135 `Part*.lean` modules, 1,487 `#print axioms` declarations** in `AxiomsCheck.lean` |
+> | **Part II — [`fq-char2-chowla-monodromy`](https://github.com/CappuChira/fq-char2-chowla-monodromy) *(this repo)*** | Independent geometric monodromy & fine local $2$-adic spectral companion (branched from `v1.1.1`) | Independent theories **not in Part I**: universal compact-group Cartan coset fourth-moment gap $\tau_4(K,f) \ge 2$, exact higher-order $2$-adic Walsh calculus ($\bmod 2^{m+k+1}$), closed-form base-$4$ carry automata, Deligne/Laumon + order-$3$ complex reflection monodromy, $2s=4,6,8$ spectral invariants ($J_4, J_6$), and $\theta \in [2/3, 1)$ reversal-duality AP probes | **10 modules, 218 Lean 4.36 theorems** + 30+ Python probes |
+>
+> ```mermaid
+> flowchart LR
+>     F["Frobenius Splitting: F = F0^2 + T F1^2 (Char 2 Foundation)"]
+>     P1["Part I: fq-char2-full-chowla-collapse (Elementary Global Engine, 135 Lean Modules)"]
+>     P2["Part II: fq-char2-chowla-monodromy (Monodromy & 2-Adic Local Spectrum, 218 Theorems)"]
+>     F -->|"3-Step Annihilation + T-Duality (All Shifts, Exp 1 -> Exp 2)"| P1
+>     F -->|"Cartan tau4 >= 2 + Base-4 Automaton + Order-3 Reflections"| P2
+>     P1 <-->|"Pinned v1.1.1 Base & Independent Geometric Cross-Checks"| P2
+> ```
+>
+> *Sibling odd-characteristic project:* [`fq-char3-chowla-legendre`](https://github.com/CappuChira/fq-char3-chowla-legendre) proves unconditional characteristic-3/9 Legendre–Möbius cancellation (`597` Lean 4.36 theorems).
+
 Independently runnable research package (citing two proof inputs — the elementary square-parallelogram theorem and Double-Frobenius localization lemma — from the pinned companion release [`fq-char2-full-chowla-collapse` `v1.1.1`](https://github.com/CappuChira/fq-char2-full-chowla-collapse/releases/tag/v1.1.1), Zenodo DOI [`10.5281/zenodo.24795303`](https://doi.org/10.5281/zenodo.24795303), concept DOI `10.5281/zenodo.24787714`) with an arXiv-ready `amsart` manuscript proving unconditional full-space Chowla cancellation over $\mathbb{F}_q[T]$ in characteristic $2$ for **generic actual square-shift tuples** $\prod_{j=1}^{2s}\mu(F + h_j^2)$ — including **every** pairwise distinct four-tuple of square shifts over $\mathbb{F}_2[T]$ — accompanied by a pure-standard-library Python verification suite and a Lean 4.36 repository verifying supporting algebraic, Cartan–Cauchy–Schwarz, Selberg–Markov, Riemann–Hurwitz, base-$4$, and pinch theorems (`0 sorry`, standard axioms).
 
 ## Plain-Language Overview
 
 Over a finite field $\mathbb{F}_q$ the polynomial Möbius function $\mu(F)$ is $+1$ on a squarefree polynomial with an even number of irreducible factors, $-1$ on one with an odd number, and $0$ when $F$ has a repeated factor. The **Chowla conjecture** predicts that the signs $\mu(F + H_j)$ behave like uncorrelated fair coin flips as the degree $n = \deg F$ grows.
 
-In odd characteristic, fixed-$q$ Chowla theorems require large fields (for example $q > 685{,}090\,p^2$ in Sawin–Shusterman 2022) and sophisticated $\ell$-adic cohomology, while characteristic $2$ had previously been proved only in the opposite large-$q$ limit (Carmon 2015). The companion release `fq-char2-full-chowla-collapse` turned characteristic $2$ into an engine and proved unconditional full-space cancellation by purely elementary methods for every shift of degree $\le 1$, every four-point square parallelogram and every $2^d$-point square hypercube. It stalls, however, on **generic** square-shift tuples such as $(0,1,T^2,T^4)$ (shift parameters $(0,1,T,T^2)$): the local Walsh spectrum is then non-integral, so no polynomial root-count identity is available and elementary Cauchy–Schwarz stalls at $1$.
+In odd characteristic, fixed-$q$ Chowla theorems require large fields (for example $q > 685{,}090\,p^2$ in Sawin–Shusterman 2022) and sophisticated $\ell$-adic cohomology, while characteristic $2$ had previously been proved only in the opposite large-$q$ limit (Carmon 2015). The earlier `v1.1.1` release of [`fq-char2-full-chowla-collapse`](https://github.com/CappuChira/fq-char2-full-chowla-collapse) turned characteristic $2$ into an engine and proved unconditional full-space cancellation by purely elementary methods for every shift of degree $\le 1$, every four-point square parallelogram, and every $2^d$-point square hypercube. At that `v1.1.1` stage, the elementary Double-Frobenius method stalled on **generic** square-shift tuples such as $(0,1,T^2,T^4)$ (shift parameters $(0,1,T,T^2)$): the local Walsh spectrum is then non-integral, so no polynomial root-count identity is available and elementary Cauchy–Schwarz stalled at $1$. *(Subsequent elementary passes in the Part I main repository — three-step Frobenius-norm annihilation and $T$-duality, `Parts 24–30c` — later closed all arbitrary shifts over every $\mathbb{F}_{2^r}[T]$ up to $O_{q,\mathbf{h}}((\log n)^2/n^2)$; this Part II companion repository develops an independent geometric monodromy proof and a fine $2$-adic local spectral calculus.)*
 
 This repository closes the generic four-point square-shift problem unconditionally (for arbitrary shift parameters $h_j = h_{00,j}^2 + T h_{01,j}^2$, with $\boldsymbol{\beta} = (h_{01,j})$ possibly nonzero) and, under an explicit modulus-$3$ Kummer condition over $\overline{\mathbb{F}_q(T)}$, the generic fourth-power shift problem ($\boldsymbol{\beta} = 0$, $h_j^2 = h_{00,j}^4$) in every even order.
 

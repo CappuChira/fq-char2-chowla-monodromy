@@ -47,3 +47,12 @@ abstract: >-
   K in U(N), and a complete Double-Frobenius Plancherel global assembly using
   an exact unweighted per-class Selberg upper-bound sieve q^(N-a)/G_{D_1}(B)
   with class-constant local L^1 weights.
+references:
+  - type: software
+    title: "Elementary Full-Space Fixed-q Chowla Cancellation over F_{2^r}[T] via Frobenius-Split Quadratic Collapse and Double-Frobenius L^1-Plancherel"
+    authors:
+      - family-names: "Wang"
+        given-names: "HY"
+    doi: "10.5281/zenodo.24795303"
+    repository-code: "https://github.com/CappuChira/fq-char2-full-chowla-collapse"
+    url: "https://github.com/CappuChira/fq-char2-full-chowla-collapse"
