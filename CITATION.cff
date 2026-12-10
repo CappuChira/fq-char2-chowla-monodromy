@@ -4,12 +4,12 @@ message: "If you use this manuscript, the pure-Python verification suite, or the
 type: software
 authors:
   - family-names: "Wang"
-    given-names: "HY"
+    given-names: "Haoyu"
     affiliation: "Northeast Agricultural University (NEAU)"
     email: "mianyuanchaofanhenhaochi@neau.edu.cn"
 license: MIT
-version: "1.0.0"
-date-released: "2026-12-04"
+version: "1.1.0"
+date-released: "2026-12-10"
 keywords:
   - Chowla conjecture
   - function fields
@@ -29,17 +29,18 @@ abstract: >-
   cancellation over F_q[T] in characteristic 2 for generic actual square-shift
   tuples (F + h_j^2) that are out of reach of the elementary Frobenius-split
   machinery, accompanied by a pure-stdlib Python verification suite and a
-  Lean 4.36 repository verifying supporting algebraic, Cartan-Cauchy-Schwarz,
-  Selberg-Markov, Riemann-Hurwitz, base-4, and pinch theorems. For every
-  pairwise distinct four-tuple of square shifts over F_2[T], and more generally
-  whenever e_1(h) != 0 and J_4(h) != 0 (allowing arbitrary shift parameters
-  h_j = h_{00,j}^2 + T h_{01,j}^2), we prove full-space four-point cancellation
-  at the explicit rate O_{q,h,eps}(n^(-1/3528 + eps)), improved to
-  n^(-1/2312 + eps) for fourth-power shifts h_j^2 = h_{00,j}^4; the condition
-  J_4(h) != 0 is automatic whenever [F_q : F_2] is odd. For fourth-power shift
-  tuples of every even order 2s >= 4 satisfying an explicit modulus-3 Kummer
-  translation-freeness condition over the algebraic closure of F_q(T) we prove
-  rate n^(-1/(8(12s-7)^2) + eps). The proofs rest on an exact characteristic-2
+  Lean 4.36 repository verifying 218 supporting algebraic, Cartan-Cauchy-Schwarz,
+  Selberg-Markov, Riemann-Hurwitz, base-4, higher 2-adic Walsh, and pinch
+  theorems. For every pairwise distinct four-tuple of square shifts over
+  F_2[T], and more generally whenever e_1(h) != 0 and J_4(h) != 0 (allowing
+  arbitrary shift parameters h_j = h_{00,j}^2 + T h_{01,j}^2), we prove
+  full-space four-point cancellation at the explicit rate
+  O_{q,h,eps}(n^(-1/3528 + eps)), improved to n^(-1/2312 + eps) for
+  fourth-power shifts h_j^2 = h_{00,j}^4; the condition J_4(h) != 0 is
+  automatic whenever [F_q : F_2] is odd. For fourth-power shift tuples of every
+  even order 2s >= 4 satisfying an explicit modulus-3 Kummer translation-freeness
+  condition over the algebraic closure of F_q(T) we prove rate
+  n^(-1/(8(12s-7)^2) + eps). The proofs rest on an exact characteristic-2
   cubic-sum 2-adic valuation calculus with a closed-form base-4 digit
   automaton, a normal-surface specialization and order-3 complex reflection
   argument with a direct Riemann-Hurwitz computation, a universal Cartan-coset
@@ -49,10 +50,22 @@ abstract: >-
   with class-constant local L^1 weights.
 references:
   - type: software
-    title: "Elementary Full-Space Fixed-q Chowla Cancellation over F_{2^r}[T] via Frobenius-Split Quadratic Collapse and Double-Frobenius L^1-Plancherel"
+    title: "Chowla Correlations of the Mobius and Liouville Functions in F_q[T] over Finite Fields of Characteristic 2"
     authors:
       - family-names: "Wang"
-        given-names: "HY"
-    doi: "10.5281/zenodo.24795303"
+        given-names: "Haoyu"
+      - family-names: "Du"
+        given-names: "Changlong"
+        orcid: "https://orcid.org/0000-0002-2506-2270"
+    doi: "10.5281/zenodo.24787714"
     repository-code: "https://github.com/CappuChira/fq-char2-full-chowla-collapse"
     url: "https://github.com/CappuChira/fq-char2-full-chowla-collapse"
+  - type: software
+    title: "Mobius and Liouville estimates in characteristic two (Lean 4)"
+    authors:
+      - family-names: "Du"
+        given-names: "Changlong"
+        orcid: "https://orcid.org/0000-0002-2506-2270"
+    doi: "10.5281/zenodo.25012626"
+    repository-code: "https://github.com/429349613/fq-char2-superpoly-chowla"
+    url: "https://github.com/429349613/fq-char2-superpoly-chowla"
